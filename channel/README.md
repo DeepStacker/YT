@@ -108,3 +108,10 @@ because earlier Shorts lost 56% of viewers to a swipe. Plan: (1) search-led long
 `videos/outage-week`, the owner drags the 29 MB file into Studio; Claude then sets thumbnail, subtitles, chapters are in
 the description); (2) one Short a day at 6:30-9:30 pm IST; (3) the owner shares each video outside YouTube using
 `channel/share-posts.md`; (4) judge after 4-6 weeks of steady posting, not after 3 days.
+
+## Weekly numbers routine (from 2026-11-20)
+Every week (next: 2026-11-27): Claude opens Studio → Analytics → Advanced mode (28 days, by video: views, average
+percentage viewed, stayed to watch, subscribers), saves the table as JSON with each video's ID, and runs
+`python3 channel/metrics_import.py <table.json>`. That updates `docs/video-metrics.csv` and appends a dated row per video to
+`docs/video-metrics-history.csv`. Then re-read `docs/content-plan.md` §12 and adjust the next week's topics and the
+volume ramp (AGENTS.md, Publishing). Studio data lags about 2 days.

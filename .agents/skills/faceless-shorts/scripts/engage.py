@@ -16,6 +16,8 @@ Strategy gate (owner's rule, 2026-11-19): every video plans for attention, subsc
 Visual gate (scripted videos, 2026-11-19): the picture explains, not just the voice. A new scene at least every 9 s
 (wide) / 5 s (Short); at least 40 % of scenes are illustrated animations (anything but the text-only types below);
 never more than 2 text-only scenes in a row.
+Uniqueness gate (2026-11-20): the title and hook sentence must not be near copies (80 %+ word similarity) of another video
+in the same folder made in the last 7 days (YouTube refuses mass-produced, repetitive content).
 Story gate (long videos, 2026-11-20): "open_loop": true on a line in the first 20 % (a question the video promises to
 answer), "payoff": true on the line that answers it in the last 30 %, and "rehook": true at least every 90 s.
 With --estimate, timing comes from estimate.py (within 2 % of the real voice for Kokoro am_michael; pass --wps for other voices; rules that pass or
@@ -32,6 +34,7 @@ ASKS_COMMENT = re.compile(r'comment|कमेंट|comenta', re.I)
 STRATEGY_KEYS = ('audience', 'search', 'hook_number', 'why_views', 'earning', 'next')
 TEXT_SCENES = {'card', 'big', 'list', 'punch', 'cta', 'quote', 'versus', 'pills', 'note', 'doc', 'logo'}   # words on screen, no mechanism shown
 SCENE_GAP_S, LONG_SCENE_GAP_S, MIN_ILLUSTRATED, MAX_TEXT_RUN = 5.0, 9.0, 0.40, 2
+REPEAT_DAYS, REPEAT_SIM = 7, 0.8                          # no two videos in 7 days with near-identical titles or hooks (YouTube's repetitive-content rule, 2026-11-20)
 REHOOK_GAP_S = 90.0                                      # long videos: a story beat / re-hook at least every 90 s (owner's rule, 2026-11-20)
 
 
@@ -39,6 +42,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--estimate', action='store_true'); ap.add_argument('--wps', type=float)   # default: Kokoro am_michael 3.1 (2026-11-16, within 2 %); emotion engine 4.2 (gas-stations, 2026-11-20); times script "speed"
     a = ap.parse_args(); P = Path(a.project); S = json.loads((P / 'script.json').read_text())
     if a.estimate:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))   # works under python -I too
         from estimate import estimate
         wps = a.wps or (4.2 if S.get('engine') == 'emotion' else 3.1) * float(S.get('speed', 1.0))
         el, _, ed = estimate(S, wps); L = {'lines': el, 'duration': ed}
@@ -83,6 +87,20 @@ def main():
         hooks = [0.0] + sorted(at(i) for i, ln in enumerate(lines) if ln.get('rehook') or ln.get('open_loop')) + [dur]
         rg = max(b - a for a, b in zip(hooks, hooks[1:]))
         rule(rg <= REHOOK_GAP_S, f'story: a re-hook ("rehook": true: a story beat or new question) at least every {REHOOK_GAP_S:.0f} s (longest: {rg:.0f} s)')
+    # monetisation safety: YouTube refuses mass-produced / repetitive content, so compare with the other videos made in the
+    # last 7 days next to this one (same parent folder): title and hook sentence must not be near copies
+    import difflib, time
+    words = lambda t: re.sub(r'[^a-z0-9 ]', '', str(t).lower().replace('#shorts', '')).split()
+    sim = lambda a, b: difflib.SequenceMatcher(None, words(a), words(b)).ratio()
+    clash = []
+    for o in P.resolve().parent.glob('*/script.json'):
+        if o.parent == P.resolve() or time.time() - o.stat().st_mtime > REPEAT_DAYS * 86400: continue
+        try: OS = json.loads(o.read_text())
+        except ValueError: continue
+        if not OS.get('lines'): continue
+        for what, mine, theirs in (('title', S.get('title', ''), OS.get('title', '')), ('hook', lines[0]['text'], OS['lines'][0]['text'])):
+            if mine and theirs and sim(mine, theirs) >= REPEAT_SIM: clash.append(f'{what} like {o.parent.name}')
+    rule(not clash, 'unique: no near-copy of a title or hook from the last 7 days' + (f' ({"; ".join(clash)})' if clash else ''))
     if E.get('series'): rule(bool(ends) and E['series'].get('part', 0) >= 1, f'series part {E["series"].get("part")} of {E["series"].get("of")}: the end CTA points to the next part')
 
     print('\n'.join(notes + fails))

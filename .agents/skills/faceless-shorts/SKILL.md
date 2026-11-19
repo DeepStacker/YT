@@ -104,14 +104,23 @@ Every plan and script follows these, and `SKILL/scripts/py SKILL/scripts/engage.
    percentage viewed, subscribers gained) and compare against our own earlier videos, not outside "benchmarks".
 
 ## 3. Build
+Shortcut: `SKILL/scripts/py SKILL/scripts/build.py <proj>` runs steps 3-6 and the delivery files in order, stopping at the first
+failure (`--from` / `--to` a step). Publishing: `SKILL/scripts/py SKILL/scripts/youtube.py upload <proj> [--at <UTC>] [--playlist <name>]` (official API, full quality, scheduling;
+one-time setup in the file's header and `setup.sh --youtube`); `deliver.py` writes the description it uploads.
+Tests: `SKILL/scripts/py -m unittest discover -s SKILL/tests` (regression tests, seconds; run after changing any checker).
+`SKILL/scripts/cut_short.py <long> <id> <new>` cuts a 9:16 Short from the lines of a long scripted
+video tagged `"short": "<id>"`.
 1. `bash SKILL/scripts/new_video.sh <style> <short-name>` makes `~/faceless-shorts/<short-name>/` with only the video's own
    files: `script.json` (its `"style"` names the engine) and `src/shots.js`. The engine is shared: `SKILL/tools/capture.mjs`,
-   run from the video folder, serves the page, `src/core/*`, fonts and vendor files from `SKILL/styles/<style>/example`.
+   run from the video folder, serves the page, `src/core/*`, fonts and vendor files from `SKILL/styles/<style>/example`, falling
+   back to `SKILL/shared/` for the files every style uses (fonts, `vendor/` three.js, `src/core/lib.js`, `src/core/timing.js`).
    A new kit file goes in the video's `src/core/` (or into the engine when it's reusable); a same-path file overrides the engine's.
 2. Write `script.json` (lines + caps + gaps; see STYLE.md).
 3. Check the script first: `SKILL/scripts/py SKILL/scripts/engage.py <proj> --estimate` (instant, no voice needed; fix what fails).
    Then timing: `SKILL/scripts/py SKILL/scripts/voice.py <proj>` then `SKILL/scripts/py SKILL/scripts/words.py <proj>`
    (re-runs speak only the sentences that changed: `data/voice-cache/`)
+   then `SKILL/scripts/py SKILL/scripts/qa_voice.py <proj>` (VOICE OK: every line transcribed and compared word by word; it
+   catches a wrong word mid-sentence that the take checker, which checks only first and last words, lets through)
    (own recording: `words.py <proj> --audio their.m4a`; captions-only: `estimate.py <proj>`).
 4. Rewrite `src/shots.js`: one shot per line (or two for long lines), each placed with `cut(i)` and its key moments on
    words with `Wd('word', line)`. Reuse the kit (`src/core/kit.js`); add new components there, in the style's look.

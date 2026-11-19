@@ -5,7 +5,8 @@
   <name>.srt / <name>.vtt   closed captions, one cue per script line (the cut lines), wrapped at ~42 characters, so viewers
                             can switch them on/off and YouTube can auto-translate them (the burned-in captions can't)
   <name>.transcript.txt     the full narration as plain paragraphs (one per sentence group)
-  <name>.upload.txt         title, narration, the script's sources (and stock-footage credits): the base for the description
+  <name>.upload.txt         title, narration, the script's sources (and stock-footage credits)
+  <name>.description.txt    the YouTube description: script.json "upload.intro" (or the opening), chapters, source links, next, hashtags
 
 Run it after voice.py + words.py (or estimate.py); it reads script.json and data/lines.json. Any language.
 """
@@ -54,7 +55,16 @@ def main():
                                            ('\n\nCHAPTERS\n' + '\n'.join(chapters) if chapters else '') +
                                            ('\n\nSOURCES\n' + '\n'.join(f'- {x}' for x in src) if src else '') +
                                            ('\n\nFOOTAGE\n' + '\n'.join(f"- {c['provider']}: {c['author']} ({c['page']})" for c in clips) if clips else '') + '\n', encoding='utf-8')
-    print(f'{out}/{name}.srt · .vtt · .transcript.txt · .upload.txt ({len(cues)} caption cues)')
+    # the ready-to-paste YouTube description (also what youtube.py uploads): script.json "upload": { "intro", "hashtags" }
+    # (intro defaults to the opening narration), chapters, sources as "name: link", what comes next, hashtags; max 5000 chars
+    U = S.get('upload', {})
+    links = [f"{re.split(r'[,(:]', x)[0].strip()}: {u}" for x in src for u in re.findall(r'https?://\S+[^\s.,;)]', x)]
+    nxt = (S.get('strategy') or {}).get('next', '')
+    desc = '\n\n'.join(p for p in [U.get('intro') or paras[0], ('Chapters\n' + '\n'.join(chapters)) if chapters else '',
+                                   ('Sources\n' + '\n'.join(dict.fromkeys(links))) if links else '',
+                                   'Animations and reconstructions are illustrations.', f'Next: {nxt}' if nxt else '', U.get('hashtags', '')] if p)
+    (out / f'{name}.description.txt').write_text(desc[:4990] + '\n', encoding='utf-8')
+    print(f'{out}/{name}.srt · .vtt · .transcript.txt · .upload.txt · .description.txt ({len(cues)} caption cues)')
 
 
 if __name__ == '__main__':

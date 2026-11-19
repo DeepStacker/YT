@@ -1164,7 +1164,9 @@
     "to": 2026,
     "on": "fifty"
    },
-   "beat": "humour"
+   "beat": "humour",
+   "short": "hotdog",
+   "short_order": 0
   },
   {
    "text": "In twenty twenty six, its chief executive said the price won't change as long as he's around.",
@@ -1205,7 +1207,9 @@
     "by": "Jim Sinegal, as recalled by CEO Craig Jelinek (2018)",
     "on": "raise",
     "size": 66
-   }
+   },
+   "short": "hotdog",
+   "short_order": 1
   },
   {
    "text": "So Costco ended up making its own hot dogs, to keep the cost down.",
@@ -1218,7 +1222,9 @@
     "from": 1985,
     "to": 2026,
     "on": "own"
-   }
+   },
+   "short": "hotdog",
+   "short_order": 2
   },
   {
    "text": "It doesn't need to make money on the hot dog. It needs you to believe Costco is always the cheap place.",
@@ -1237,7 +1243,9 @@
     },
     "tilt": "right",
     "on": "believe"
-   }
+   },
+   "short": "hotdog",
+   "short_order": 3
   },
   {
    "text": "And every time you believe that, you renew the card.",
@@ -1248,7 +1256,9 @@
     "kick": "THE PAYOFF",
     "title": "You renew the card",
     "on": "renew"
-   }
+   },
+   "short": "hotdog",
+   "short_order": 4
   },
   {
    "text": "It plays the same game with its four ninety nine rotisserie chicken.",
@@ -1741,7 +1751,9 @@
     "from": 1985,
     "to": 2026,
     "on": "losing"
-   }
+   },
+   "short": "hotdog",
+   "short_order": 5
   },
   {
    "text": "It doesn't matter. Every cheap hot dog tells you the card is worth it, and that's the key to the whole business.",

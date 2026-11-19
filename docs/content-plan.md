@@ -202,3 +202,24 @@ Queue (every hook number must be re-checked against the primary filing or source
 7. OpenAI's losses (reported figures only, labelled as reported).
 8. Starbucks app float, Apple's 30% cut, Nvidia, Netflix/Spotify, dollar stores, BNPL, gyms, car washes/vending (unranked; no demand evidence).
 Shorts with one number each: Delta vs AmEx, McDonald's rent, the gas pump's 39% of profit, overdraft fees, OpenAI's burn.
+
+## 12. What is working (first channel read, 2026-11-20; Studio, 28 days to 18 Nov + realtime)
+Small numbers (297 views in 28 days), so these are signals to test, not proof. Re-read after 2-4 more weeks.
+| video | type | views | avg viewed | stayed (Shorts) | subs |
+|---|---|---|---|---|---|
+| GTA 6 leaked from a hotel room (Dark File 05) | trending + dark story Short | **110 in first 48 h** | (not in yet) | | |
+| Your AI question used 5 drops of water | bright Short, one number | 73 | 47.8% | 55.8% | 0 |
+| The $80 billion loss that wasn't | bright Short | 68 | 33.5% | 36.8% | 0 |
+| Dark File 04 Binance | dark story Short | 36 | 58.7% | 46.0% | 0 |
+| Dark File 01 chatbot love | dark story Short, loop | 20 | **98.1%** (rewatched) | 35.3% | 0 |
+| Dark File 02 deepfake call | dark story Short | 17 | 34.1% | **76.5%** | **1** |
+| Dark File 03 Air Canada | dark story Short | 10 | 49.3% | 60.0% | 0 |
+| Long videos (8 min: outage, AI water, AI bubble, ChatGPT guesses) | 16:9 | 4-14 each | 6-24% | | 0 |
+| Company AI makes things up (3 min) | 16:9 | 13 | 50.3% | | 0 |
+
+What it says:
+1. **Shorts bring almost all views; long videos get almost none yet** (search 4%, suggested 82%). Long videos need traffic sent to them: Related-video links from Shorts (after ID verification), end screens, playlists.
+2. **A trending topic told as a dark true story beat everything** (GTA 6: 3x the best earlier Short in 2 days). Timely mass-interest topic + our tech/money angle + story format is the best bet for Shorts.
+3. **Dark File stories hold attention better** than bright explainers (stayed 46-77% vs 37-56%; DF01 rewatched to 98%). Keep the story/loop format for Shorts; bright money Shorts must use story beats too.
+4. **8-minute videos lose viewers early** (6-24% viewed, about 1:40 average). Absolute watch time was similar to the 3-minute video, so length alone isn't the problem: the first 60 s is. Long videos now have the story gate (open loop, re-hooks); also check the 30 s retention graph on every long video.
+Focus for the next 2 weeks: (a) one Short a day, mostly trending-topic dark stories in tech/AI/money, plus Shorts cut from each long video; (b) money long videos as stories (Costco next), each fed by its Shorts; (c) re-read these numbers on 2026-12-04.

@@ -26,24 +26,23 @@
  ],
  "lines": [
   {
-   "text": "Half of Costco's profit doesn't come from anything it sells.",
+   "text": "Costco makes about two cents on every dollar of stuff it sells.",
    "hook": true,
    "beat": "surprise",
    "emotion": "dramatic",
-   "caps": "*Half | of Costco's profit | isn't from | what it *sells.",
+   "caps": "About *2 cents | on every *dollar.",
    "scene": {
     "type": "punch",
     "lines": [
-     "HALF",
-     "THE PROFIT",
-     "ISN'T SOLD"
+     "2¢",
+     "PER $1"
     ],
     "bg": "blue",
     "hi": 0
    }
   },
   {
-   "text": "It comes from the card in your wallet.",
+   "text": "Its real money comes from the card in your wallet.",
    "beat": "shock",
    "emotion": "intense",
    "scene": {

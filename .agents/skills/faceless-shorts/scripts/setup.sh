@@ -3,6 +3,7 @@
 #   checks Node.js 22+, ffmpeg, Chrome · builds the private Python env in ~/.faceless-shorts/venv
 #   (numpy, scipy, kokoro-onnx, faster-whisper) · downloads the Kokoro voice (~340 MB) and Whisper small.en (~0.5 GB)
 #   bash setup.sh --emotion   also installs the optional emotion voice engine (Chatterbox) in ~/.faceless-shorts/venv-emotion
+#   bash setup.sh --youtube   also installs the YouTube API client (scripts/youtube.py: full-quality upload, scheduling, stats)
 set -u
 ok=1; say() { printf '%-12s %s\n' "$1" "$2"; }
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -31,6 +32,11 @@ if [ -x "$PY" ]; then
   if "$PY" -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8')" >/dev/null 2>&1; then say whisper "ok (small.en)"; else say whisper "model download FAILED (re-run setup.sh)"; ok=0; fi
 else say python-env "MISSING: install Python 3.10+ (python.org) or uv (docs.astral.sh/uv)"; ok=0; fi
 # Optional emotion engine (Chatterbox, MIT): its own env so torch never disturbs the Kokoro env. ~3 GB with models.
+if [ "${1:-}" = "--youtube" ] && [ -x "${PY:-}" ]; then
+  if command -v uv >/dev/null; then uv pip install --python "$PY" -q google-api-python-client google-auth-oauthlib >/dev/null 2>&1
+  else "$PY" -m pip install -q google-api-python-client google-auth-oauthlib >/dev/null 2>&1; fi
+  "$PY" -c "import googleapiclient, google_auth_oauthlib" 2>/dev/null && say youtube-api "ok (next: scripts/py scripts/youtube.py auth)" || { say youtube-api "FAILED"; ok=0; }
+fi
 if [ "${1:-}" = "--emotion" ]; then
   EV="$FH/venv-emotion"
   if [ ! -x "$EV/bin/python" ]; then if command -v uv >/dev/null; then uv venv --python 3.11 "$EV" >/dev/null 2>&1; elif [ -n "$PYBIN" ]; then $PYBIN -m venv "$EV"; fi; fi

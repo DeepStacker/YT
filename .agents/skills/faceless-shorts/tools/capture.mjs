@@ -26,6 +26,7 @@ const STYLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'script.json'), 'utf8')
 const ENGINE = STYLE ? path.join(SKILL, 'styles', STYLE, 'example') : null;   // no "style": a self-contained (older) project
 if (ENGINE && !fs.existsSync(ENGINE)) { console.error(`script.json "style": no engine at ${ENGINE}`); process.exit(2); }
 const OWN = /^\/?(script\.json|data\/|src\/shots\.js)/;   // the video's own content: never taken from the engine's example
+const SHARED = path.join(SKILL, 'shared');   // files every style uses (fonts, three.js, src/core/lib.js + timing.js), kept once: the last fallback after the video and its style
 const FPS = +(process.env.FPS || 30);
 const JOBS = +(process.env.JOBS || 4);   // browsers rendering at once in `video` (measured: see docs/build-speed.md)
 const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
@@ -42,7 +43,7 @@ function serve(port = 0) {
   return new Promise((res) => {
     const srv = http.createServer((req, r) => {
       const u = decodeURIComponent(req.url.split('?')[0]), rel = u === '/' ? 'index.html' : u.replace(/^\/+/, '');
-      const f = (OWN.test(rel) || !ENGINE ? [ROOT] : [ROOT, ENGINE]).map((b) => [b, path.join(b, rel)])
+      const f = (OWN.test(rel) || !ENGINE ? [ROOT] : [ROOT, ENGINE, SHARED]).map((b) => [b, path.join(b, rel)])
         .find(([b, p]) => p.startsWith(b) && fs.existsSync(p) && !fs.statSync(p).isDirectory())?.[1];
       if (!f) { r.writeHead(404); r.end(); return; }
       r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });

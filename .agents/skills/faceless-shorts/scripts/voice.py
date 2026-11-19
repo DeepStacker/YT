@@ -90,26 +90,32 @@ def take_checker(code):
     return hear
 
 
+def norm(s):
+    return re.sub(r'[^\w]', '', s.lower())
+
+
+def collapse(toks):
+    """Whisper writes "twenty five million dollars" as "$25 million": a run of number words or digits becomes one "#"
+    token, and currency words are dropped. toks: [(normalised word, start, end)]; the script and the heard words are
+    collapsed the same way before they are compared (clean_take here, qa_voice.py)."""
+    isnum = lambda w: w in NUM_WORDS - {'million', 'billion'} or w[:1].isdigit()   # "12th", "25"
+    out = []
+    for w, s, e in toks:
+        if w in ('dollar', 'dollars', 'cent', 'cents', 'percent'): continue   # Whisper writes $0.59 / 65%
+        # "two hundred AND ninety seven", "eleven POINT seven": joiners inside a spoken number belong to it (Whisper
+        # writes 297 / 11.7). Both sides collapse the same way, so absorbing is safe.
+        if w in ('and', 'point') and out and out[-1][0] == '#': out[-1] = ('#', out[-1][1], e); continue
+        if isnum(w):
+            if out and out[-1][0] == '#': out[-1] = ('#', out[-1][1], e); continue
+            w = '#'
+        out.append((w, s, e))
+    return out
+
+
 def clean_take(x, text, heard):
     """The emotion engine sometimes repeats a phrase or adds a stray word after the sentence, and the old fixed-threshold
     trim then chopped that junk mid-sound. Cut the take from just before its first word to just after the first point
     where the sentence's last words are heard, with short fades. None = first or last words missing (retake)."""
-    # Whisper writes "twenty five million dollars" as "$25 million": compare a run of number words or digits as one
-    # "#" token on both sides, and drop currency words
-    norm = lambda s: re.sub(r'[^\w]', '', s.lower())
-    isnum = lambda w: w in NUM_WORDS - {'million', 'billion'} or w[:1].isdigit()   # "12th", "25"
-    def collapse(toks):
-        out = []
-        for w, s, e in toks:
-            if w in ('dollar', 'dollars'): continue
-            # "two hundred AND ninety seven", "eleven POINT seven": joiners inside a spoken number belong to it (Whisper
-            # writes 297 / 11.7). Both the script and the heard words collapse the same way, so absorbing is safe.
-            if w in ('and', 'point') and out and out[-1][0] == '#': out[-1] = ('#', out[-1][1], e); continue
-            if isnum(w):
-                if out and out[-1][0] == '#': out[-1] = ('#', out[-1][1], e); continue
-                w = '#'
-            out.append((w, s, e))
-        return out
     exp = [w for w, _, _ in collapse([(norm(w), 0, 0) for w in text.split() if norm(w)])]
     hw = collapse([(norm(w), s, e) for w, s, e in heard if norm(w)])
     if not exp or not hw: return None
@@ -256,6 +262,8 @@ def main():
     ap.add_argument('project', nargs='?'); ap.add_argument('--list', action='store_true'); ap.add_argument('--download', action='store_true')
     ap.add_argument('--voice'); ap.add_argument('--speed', type=float)
     a = ap.parse_args()
+    if sys.platform == 'darwin':   # a long run must not stall when the Mac sleeps (a 2-hour stall on 2026-11-19); ends with this process
+        import subprocess; subprocess.Popen(['caffeinate', '-i', '-s', '-w', str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if a.list:
         for k, v in GOOD.items(): print(f'{k:12s} {v}')
         return

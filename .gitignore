@@ -32,3 +32,9 @@ videos/*/review/
 videos/*/renders/
 videos/style-examples/
 **/data/voice-cache/
+
+# YouTube API credentials live in ~/.faceless-shorts; never commit a copy
+**/youtube-client.json
+**/youtube-token.json
+**/client_secret*.json
+youtube-stats.json

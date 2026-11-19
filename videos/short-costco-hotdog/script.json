@@ -1,0 +1,188 @@
+{
+ "style": "inside-out",
+ "look": "bold",
+ "lang": "en-us",
+ "engine": "emotion",
+ "emotion": "neutral",
+ "seed": 7,
+ "music": "bed",
+ "title": "Costco's $1.50 Hot Dog Loses Money on Purpose #shorts",
+ "lead": 0.2,
+ "outro": 0.8,
+ "gap": 0.2,
+ "strategy": {
+  "audience": "US/UK/AU adults who shop at Costco or warehouse clubs, curious about everyday money",
+  "search": "how does Costco make money; Costco membership fee profit; Costco hot dog $1.50 why",
+  "hook_number": "About half of Costco's operating profit ($5.9B of $11.7B, FY2026) is membership fees; under 4,000 items; it sells goods before paying for them",
+  "why_views": "Costco is a mass-market brand with a hidden mechanism (fees not goods), the pattern behind top business-economics videos (Wendover 7-12M); the $1.50 hot dog is a famous curiosity",
+  "earning": "Finance/retail topic, US/UK/AU audience; personal-finance advice (is the Executive card worth it) attracts high-CPM finance ads",
+  "next": "the long video 'How Costco Actually Makes Money (It's Not What It Sells)' (Related video link)"
+ },
+ "sources": [
+  "Costco Q4 and fiscal 2026 results, 8-K Exhibit 99.1, 24 Sept 2026 (52 weeks to 30 Aug 2026): net sales $297,247M; membership fees $5,907M (FY2025 $5,323M); operating income $11,685M (FY2025 $10,383M); net income $9,226M; 939 warehouses: https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm",
+  "Costco fiscal 2026 Form 10-K, filed 7 Oct 2026: 84.1M paid members, 150.4M cardholders, 42.3M Executive members; renewal rate 92.3% in the US and Canada, 89.8% worldwide: https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "Fee rise effective 1 Sept 2024: Gold Star $60 to $65, Executive $120 to $130, reward cap $1,250 (NBC/CNBC): https://www.nbcchicago.com/news/business/money-report/costco-hikes-membership-fee-for-the-first-time-since-2017/3485783/",
+  "Hot dog combo $1.50 since 1985; CEO Ron Vachris, March 2026: the price will not change 'as long as I'm around' (Fortune): https://fortune.com/2026/03/21/costco-hot-dog-price-1-50-ceo-confirms/ ; Axios, 2 May 2026, water option added at the same price: https://axios.com/2026/05/02/costco-hot-dog-combo-options-water",
+  "'About two cents per dollar' = (operating income $11,685M minus membership fees $5,907M) / net sales $297,247M = 1.9%: our arithmetic from the release, a simplification that treats the fees as nearly all profit, as analysts commonly do.",
+  "Costco FY2026 10-K: fewer than 4,000 active SKUs per warehouse; gross margin 11.09%; Executive members about 75.2% of net sales; 774 gas stations, gasoline 11% of net sales; inventories $19,324M vs accounts payable $22,591M, 'often sell inventory before we are required to pay for it'; membership fees recognized ratably over the membership year; 355,000 employees; average US hourly rate about $33: https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "Walmart supercenter items: reported 120,000-150,000+ SKUs (Fortune 2016; varies): https://fortune.com/2016/04/13/walmart-amazon-channel-advisor/",
+  "Markup cap ~14% branded / ~15% Kirkland: reported by secondary sources (RetailWire, Yahoo Finance), not stated by Costco; the video says 'according to many reports': https://retailwire.com/discussion/why-havent-retailers-replicated-kirklands-success/",
+  "History: first Costco opened in Seattle in Sept 1983 (Jim Sinegal, Jeffrey Brotman); merged with Price Club (founded 1976) in 1993: https://www.foxbusiness.com/retail/history-costco",
+  "Sinegal hot dog quote as recalled by Craig Jelinek (2018), via Fox Business, 25 Feb 2024: https://www.foxbusiness.com/lifestyle/why-costco-hot-dogs-have-kept-1-50-price-tag-since-1985",
+  "Lincoln Premium Poultry, about $450M, Fremont, Nebraska, opened 2019: https://thehustle.co/the-economics-of-costco-rotisserie-chicken",
+  "Member scanners 2024, CEO Ron Vachris: a 'slight lift' in sign-ups and renewals (Business Insider): https://businessinsider.nl/costco-says-its-new-member-id-scanners-at-entrances-are-good-for-business-and-shoppers-too",
+  "Turnover far below retail average: WSJ via Becker's: https://www.beckershospitalreview.com/workforce/what-health-system-leaders-can-learn-from-costcos-7-turnover-rate/",
+  "Executive 2% reward capped at $1,250 a year (Costco): https://www.costco.com/executive-rewards.html",
+  "Fee rise 1 Sept 2024 (first since June 2017); Costco had typically raised fees about every five and a half years (NBC/Dow Jones): https://www.nbcchicago.com/news/business/money-report/costco-hikes-membership-fee-for-the-first-time-since-2017/3485783/",
+  "Costco FY2026 10-K: digitally-enabled comparable sales +21%, digitally-enabled sales (incl. Travel) 11% of net sales; regular dividends $2,458M ($5.54/share); special dividend $15/share in FY2024 ($6,655M); Kirkland Signature 'a growing portion of our overall sales'.",
+  "Price Club founded 1976 in San Diego by Sol and Robert Price; Sinegal worked for Sol Price before co-founding Costco (Wikipedia, Costco): https://en.wikipedia.org/wiki/Costco",
+  "Renewal what-if (92% to 82%, about a tenth of fee income, about $0.6B) is our rough arithmetic on FY2026 fees of $5.9B, not a Costco figure.",
+  "Hot dog losing money: then-CEO Craig Jelinek recalled telling Sinegal 'We are losing our rear ends' on it (Fortune): https://fortune.com/article/costco-promises-hot-dog-drink-combo-will-always-be-1-50 . The Saturday trip is a storytelling frame; the receipt items are illustrations.",
+  "Sunk cost effect: a standard behavioural-economics idea (Arkes and Blumer, 1985); applied to membership fees as an explanation, not a Costco claim.",
+  "Rotisserie chicken lost profit estimate ($30-40M a year), reported by Money citing the Seattle Times; an estimate, not a Costco figure: https://money.com/costco-rotisserie-chickens-cheap/"
+ ],
+ "cut_from": "costco",
+ "lines": [
+  {
+   "text": "Costco's hot dog has cost a dollar fifty since nineteen eighty five.",
+   "emotion": "neutral",
+   "caps": "*$1.50 | since *1985.",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "$1.50",
+     "SINCE",
+     "1985"
+    ],
+    "bg": "red",
+    "hi": 0
+   },
+   "beat": "humour",
+   "hook": true
+  },
+  {
+   "text": "Its co-founder reportedly said, raise the hot dog price and I will kill you.",
+   "emotion": "neutral",
+   "beat": "humour",
+   "scene": {
+    "type": "hotdog",
+    "mood": "shock",
+    "kicker": "THE PRICE",
+    "price": "$1.50",
+    "from": 1985,
+    "to": 2026,
+    "on": "raise"
+   }
+  },
+  {
+   "text": "So Costco ended up making its own hot dogs, to keep the cost down.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "hotdog",
+    "mood": "calm",
+    "kicker": "MADE IN-HOUSE",
+    "price": "$1.50",
+    "from": 1985,
+    "to": 2026,
+    "on": "own"
+   }
+  },
+  {
+   "text": "It doesn't need hot dog profit. It needs you to believe Costco is the cheap place.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "scale",
+    "mood": "point",
+    "kicker": "THE POINT",
+    "left": {
+     "label": "Profit on a hot dog",
+     "icon": "hotdog"
+    },
+    "right": {
+     "label": "\"Costco is cheap\""
+    },
+    "tilt": "right",
+    "on": "believe"
+   }
+  },
+  {
+   "text": "Because cheap hot dogs make the sixty five dollar membership feel worth it.",
+   "emotion": "dramatic",
+   "beat": "awe",
+   "scene": {
+    "type": "card3d",
+    "mood": "point",
+    "kicker": "THE REAL PRODUCT",
+    "title": "MEMBER",
+    "chips": [
+     {
+      "text": "$65 A YEAR",
+      "on": "sixty",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Did you know that? Tell me in the comments.",
+   "cta": "mid",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "text": "I had no idea...",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "And every time you believe that, you renew the card.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "loop",
+    "mood": "point",
+    "kicker": "THE LOOP",
+    "centre": "THE CARD",
+    "nodes": [
+     {
+      "label": "Cheap hot dog",
+      "on": "believe"
+     },
+     {
+      "label": "\"Worth it\"",
+      "on": "renew"
+     },
+     {
+      "label": "You renew",
+      "on": "card"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Costco's former boss said they were losing money on every one.",
+   "emotion": "dramatic",
+   "beat": "surprise",
+   "scene": {
+    "type": "quote",
+    "mood": "shock",
+    "text": "We are losing our rear ends.",
+    "by": "Craig Jelinek, former Costco CEO, on the $1.50 hot dog",
+    "on": "losing",
+    "size": 72
+   }
+  },
+  {
+   "text": "The full story is on my channel. Subscribe if you want more explained like this.",
+   "cta": "end",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "kind": "subscribe",
+    "mood": "point",
+    "next": "FULL VIDEO ON THE CHANNEL",
+    "on": "Subscribe"
+   }
+  }
+ ]
+}
