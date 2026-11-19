@@ -1,0 +1,1938 @@
+{
+ "style": "inside-out",
+ "title": "How Costco Actually Makes Money (It's Not What It Sells)",
+ "short_title": "How Costco makes money",
+ "format": "wide",
+ "look": "bold",
+ "lang": "en-us",
+ "engine": "emotion",
+ "speed": 0.93,
+ "emotion": "neutral",
+ "seed": 7,
+ "lead": 0.3,
+ "outro": 1.5,
+ "gap": 0.45,
+ "music": "bed",
+ "thumb": {
+  "big": "HALF",
+  "sub": "of the profit is the card",
+  "bg": "#1D5FB4",
+  "scene": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "SALES",
+     "value": 297,
+     "text": "$297B",
+     "color": "grey"
+    },
+    {
+     "label": "MEMBER FEES",
+     "value": 5.9,
+     "text": "$5.9B",
+     "color": "red"
+    }
+   ]
+  },
+  "t": 5
+ },
+ "chapters": [
+  {
+   "title": "The half",
+   "line": 0
+  },
+  {
+   "title": "Where Costco came from",
+   "line": 3
+  },
+  {
+   "title": "The numbers",
+   "line": 9
+  },
+  {
+   "title": "Fewer items, bigger deals",
+   "line": 17
+  },
+  {
+   "title": "Paid before it pays",
+   "line": 24
+  },
+  {
+   "title": "The card is the product",
+   "line": 29
+  },
+  {
+   "title": "The fee rise",
+   "line": 32
+  },
+  {
+   "title": "Why people renew",
+   "line": 37
+  },
+  {
+   "title": "The $1.50 hot dog",
+   "line": 52
+  },
+  {
+   "title": "The $4.99 chicken",
+   "line": 54
+  },
+  {
+   "title": "Paying people more",
+   "line": 57
+  },
+  {
+   "title": "The gas stations",
+   "line": 68
+  },
+  {
+   "title": "Dividends and the risk",
+   "line": 72
+  },
+  {
+   "title": "What it means for you",
+   "line": 69
+  },
+  {
+   "title": "The key",
+   "line": 84
+  },
+  {
+   "title": "The answer",
+   "line": 81
+  }
+ ],
+ "sources": [
+  "Costco Q4 and fiscal 2026 results, 8-K Exhibit 99.1, 24 Sept 2026 (52 weeks to 30 Aug 2026): net sales $297,247M; membership fees $5,907M (FY2025 $5,323M); operating income $11,685M (FY2025 $10,383M); net income $9,226M; 939 warehouses: https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm",
+  "Costco fiscal 2026 Form 10-K, filed 7 Oct 2026: 84.1M paid members, 150.4M cardholders, 42.3M Executive members; renewal rate 92.3% in the US and Canada, 89.8% worldwide: https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "Fee rise effective 1 Sept 2024: Gold Star $60 to $65, Executive $120 to $130, reward cap $1,250 (NBC/CNBC): https://www.nbcchicago.com/news/business/money-report/costco-hikes-membership-fee-for-the-first-time-since-2017/3485783/",
+  "Hot dog combo $1.50 since 1985; CEO Ron Vachris, March 2026: the price will not change 'as long as I'm around' (Fortune): https://fortune.com/2026/03/21/costco-hot-dog-price-1-50-ceo-confirms/ ; Axios, 2 May 2026, water option added at the same price: https://axios.com/2026/05/02/costco-hot-dog-combo-options-water",
+  "'About two cents per dollar' = (operating income $11,685M minus membership fees $5,907M) / net sales $297,247M = 1.9%: our arithmetic from the release, a simplification that treats the fees as nearly all profit, as analysts commonly do.",
+  "Costco FY2026 10-K: fewer than 4,000 active SKUs per warehouse; gross margin 11.09%; Executive members about 75.2% of net sales; 774 gas stations, gasoline 11% of net sales; inventories $19,324M vs accounts payable $22,591M, 'often sell inventory before we are required to pay for it'; membership fees recognized ratably over the membership year; 355,000 employees; average US hourly rate about $33: https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "Walmart supercenter items: reported 120,000-150,000+ SKUs (Fortune 2016; varies): https://fortune.com/2016/04/13/walmart-amazon-channel-advisor/",
+  "Markup cap ~14% branded / ~15% Kirkland: reported by secondary sources (RetailWire, Yahoo Finance), not stated by Costco; the video says 'according to many reports': https://retailwire.com/discussion/why-havent-retailers-replicated-kirklands-success/",
+  "History: first Costco opened in Seattle in Sept 1983 (Jim Sinegal, Jeffrey Brotman); merged with Price Club (founded 1976) in 1993: https://www.foxbusiness.com/retail/history-costco",
+  "Sinegal hot dog quote as recalled by Craig Jelinek (2018), via Fox Business, 25 Feb 2024: https://www.foxbusiness.com/lifestyle/why-costco-hot-dogs-have-kept-1-50-price-tag-since-1985",
+  "Lincoln Premium Poultry, about $450M, Fremont, Nebraska, opened 2019: https://thehustle.co/the-economics-of-costco-rotisserie-chicken",
+  "Member scanners 2024, CEO Ron Vachris: a 'slight lift' in sign-ups and renewals (Business Insider): https://businessinsider.nl/costco-says-its-new-member-id-scanners-at-entrances-are-good-for-business-and-shoppers-too",
+  "Turnover far below retail average: WSJ via Becker's: https://www.beckershospitalreview.com/workforce/what-health-system-leaders-can-learn-from-costcos-7-turnover-rate/",
+  "Executive 2% reward capped at $1,250 a year (Costco): https://www.costco.com/executive-rewards.html",
+  "Fee rise 1 Sept 2024 (first since June 2017); Costco had typically raised fees about every five and a half years (NBC/Dow Jones): https://www.nbcchicago.com/news/business/money-report/costco-hikes-membership-fee-for-the-first-time-since-2017/3485783/",
+  "Costco FY2026 10-K: digitally-enabled comparable sales +21%, digitally-enabled sales (incl. Travel) 11% of net sales; regular dividends $2,458M ($5.54/share); special dividend $15/share in FY2024 ($6,655M); Kirkland Signature 'a growing portion of our overall sales'.",
+  "Price Club founded 1976 in San Diego by Sol and Robert Price; Sinegal worked for Sol Price before co-founding Costco (Wikipedia, Costco): https://en.wikipedia.org/wiki/Costco",
+  "Renewal what-if (92% to 82%, about a tenth of fee income, about $0.6B) is our rough arithmetic on FY2026 fees of $5.9B, not a Costco figure.",
+  "Hot dog losing money: then-CEO Craig Jelinek recalled telling Sinegal 'We are losing our rear ends' on it (Fortune): https://fortune.com/article/costco-promises-hot-dog-drink-combo-will-always-be-1-50 . The Saturday trip is a storytelling frame; the receipt items are illustrations.",
+  "Sunk cost effect: a standard behavioural-economics idea (Arkes and Blumer, 1985); applied to membership fees as an explanation, not a Costco claim.",
+  "Rotisserie chicken lost profit estimate ($30-40M a year), reported by Money citing the Seattle Times; an estimate, not a Costco figure: https://money.com/costco-rotisserie-chickens-cheap/"
+ ],
+ "lines": [
+  {
+   "text": "About half of Costco's profit doesn't come from anything it sells.",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps": "About *half | of Costco's profit | isn't from | what it *sells.",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "text": "HALF",
+    "color": "red",
+    "size": 300,
+    "sub": "of Costco's profit isn't from what it sells",
+    "on": "half"
+   }
+  },
+  {
+   "text": "It comes from the plastic card in your wallet, the membership.",
+   "beat": "shock",
+   "emotion": "intense",
+   "scene": {
+    "type": "card3d",
+    "mood": "shock",
+    "kicker": "THE REAL PRODUCT",
+    "title": "MEMBER",
+    "chips": [
+     {
+      "text": "THE CARD IN YOUR WALLET",
+      "on": "card",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "In this video, how little Costco makes on what it sells, why the card is the real product, and the hot dog that explains everything.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "list",
+    "mood": "point",
+    "kicker": "IN THIS VIDEO",
+    "items": [
+     {
+      "text": "How little it makes on goods",
+      "on": "little"
+     },
+     {
+      "text": "Why the card is the product",
+      "on": "card"
+     },
+     {
+      "text": "The $1.50 hot dog",
+      "on": "hot"
+     }
+    ]
+   },
+   "beat": "tension"
+  },
+  {
+   "text": "And stay to the end, because the cheapest thing in the building, a dollar fifty hot dog, turns out to be the key to the whole business.",
+   "emotion": "dramatic",
+   "beat": "tension",
+   "caps": "Stay to the end: | the *$1.50 hot dog | is the *key.",
+   "open_loop": true,
+   "scene": {
+    "type": "hotdog",
+    "mood": "think",
+    "kicker": "REMEMBER THIS",
+    "price": "$1.50",
+    "from": 1985,
+    "to": 2026,
+    "on": "fifty"
+   }
+  },
+  {
+   "text": "All of this goes back to nineteen eighty three, when Jim Sinegal and Jeffrey Brotman opened the first Costco in Seattle.",
+   "emotion": "neutral",
+   "caps": "*1983. | The first Costco, | in *Seattle.",
+   "scene": {
+    "type": "timeline",
+    "mood": "think",
+    "kicker": "WHERE COSTCO CAME FROM",
+    "events": [
+     {
+      "year": 1983,
+      "label": "First Costco, Seattle",
+      "on": "nineteen"
+     }
+    ]
+   },
+   "beat": "surprise"
+  },
+  {
+   "text": "Ten years later, it merged with Price Club, the store that pioneered the warehouse club.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "timeline",
+    "mood": "think",
+    "kicker": "1993",
+    "events": [
+     {
+      "year": 1983,
+      "label": "Costco opens"
+     },
+     {
+      "year": 1993,
+      "label": "Merges with Price Club",
+      "on": "Price"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Price Club was started in San Diego in nineteen seventy six by Sol Price, and Sinegal had worked for him for years.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "timeline",
+    "mood": "think",
+    "kicker": "THE IDEA",
+    "events": [
+     {
+      "year": 1976,
+      "label": "Sol Price opens Price Club",
+      "on": "nineteen"
+     },
+     {
+      "year": 1983,
+      "label": "Sinegal starts Costco",
+      "on": "Sinegal"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The idea was simple. Charge a fee to get in, then sell everything close to cost.",
+   "emotion": "neutral",
+   "beat": "awe",
+   "scene": {
+    "type": "scale",
+    "mood": "point",
+    "kicker": "THE ORIGINAL IDEA",
+    "left": {
+     "label": "Fee to get in"
+    },
+    "right": {
+     "label": "Prices near cost"
+    },
+    "tilt": "left",
+    "on": "cost"
+   }
+  },
+  {
+   "text": "Today there are nine hundred and thirty nine Costco warehouses around the world.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "*939 | warehouses | worldwide.",
+   "scene": {
+    "type": "many",
+    "mood": "shock",
+    "kicker": "COSTCO WAREHOUSES, 2026",
+    "icon": "store",
+    "counter": {
+     "to": 939,
+     "label": "WAREHOUSES WORLDWIDE (10-K)"
+    }
+   }
+  },
+  {
+   "text": "Picture a Saturday at Costco. You pull in, show your card at the door, and grab a giant cart.",
+   "emotion": "warm",
+   "beat": "relief",
+   "rehook": true,
+   "scene": {
+    "type": "gate",
+    "mood": "happy",
+    "kicker": "A SATURDAY AT COSTCO",
+    "sign": "SCAN YOUR CARD"
+   }
+  },
+  {
+   "text": "Let's start with the numbers from Costco's own annual report.",
+   "beat": "tension",
+   "emotion": "calm",
+   "scene": {
+    "type": "doc",
+    "mood": "think",
+    "title": "ANNUAL REPORT 2026",
+    "rows": 6,
+    "hl": 2
+   }
+  },
+  {
+   "text": "Last year, Costco's sales were about two hundred and ninety seven billion dollars.",
+   "emotion": "neutral",
+   "caps": "Sales: | about *$297 billion.",
+   "scene": {
+    "type": "cash",
+    "mood": "think",
+    "kicker": "COSTCO, FISCAL 2026",
+    "items": [
+     {
+      "label": "SALES",
+      "value": 297,
+      "text": "$297B",
+      "on": "sales"
+     }
+    ]
+   },
+   "beat": "tension"
+  },
+  {
+   "text": "Its operating profit was about eleven point seven billion.",
+   "emotion": "neutral",
+   "caps": "Operating profit: | about *$11.7 billion.",
+   "scene": {
+    "type": "big",
+    "mood": "think",
+    "text": "$11.7B",
+    "size": 240,
+    "sub": "operating income, fiscal 2026",
+    "on": "eleven"
+   }
+  },
+  {
+   "text": "And membership fees brought in about five point nine billion. That's roughly half.",
+   "beat": "shock",
+   "emotion": "dramatic",
+   "caps": "Membership fees: | about *$5.9 billion. | Roughly *half.",
+   "scene": {
+    "type": "bars",
+    "mood": "shock",
+    "kicker": "FISCAL 2026",
+    "items": [
+     {
+      "label": "OPERATING PROFIT",
+      "value": 11.7,
+      "text": "$11.7B",
+      "color": "yellow",
+      "on": "membership"
+     },
+     {
+      "label": "MEMBERSHIP FEES",
+      "value": 5.9,
+      "text": "$5.9B",
+      "color": "red",
+      "on": "five"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Take the fees out, and the profit on everything else is about two cents for every dollar you spend.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps": "Without the fees: | about *2 cents | per *dollar.",
+   "scene": {
+    "type": "grid100",
+    "mood": "shock",
+    "kicker": "WITHOUT THE FEES",
+    "n": 2,
+    "label": "~2¢ PROFIT PER $1 OF GOODS",
+    "on": "two",
+    "color": "red"
+   }
+  },
+  {
+   "text": "Two cents. That's why the prices feel so low. Costco barely marks anything up.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "receipt",
+    "mood": "happy",
+    "kicker": "A TRIP TO COSTCO (ILLUSTRATION)",
+    "items": [
+     [
+      "Paper towels",
+      "$$"
+     ],
+     [
+      "Coffee beans",
+      "$$"
+     ],
+     [
+      "Rotisserie chicken",
+      "$"
+     ],
+     [
+      "Tires x4",
+      "$$$"
+     ]
+    ],
+    "total": "$$$",
+    "stamp": {
+     "text": "BARELY MARKED UP",
+     "on": "barely"
+    }
+   }
+  },
+  {
+   "text": "Costco's gross margin, what it keeps after paying for the goods, was only about eleven percent last year.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "Gross margin: | only about *11%.",
+   "scene": {
+    "type": "grid100",
+    "mood": "think",
+    "kicker": "FISCAL 2026, ALL SALES",
+    "n": 11,
+    "label": "~11¢ GROSS MARGIN PER $1",
+    "on": "eleven",
+    "color": "yellow"
+   }
+  },
+  {
+   "text": "Now you're inside. The shelves tower over you, but the choice is surprisingly small.",
+   "emotion": "warm",
+   "beat": "surprise",
+   "rehook": true,
+   "scene": {
+    "type": "tip",
+    "mood": "think",
+    "icon": "cart",
+    "title": "Huge aisles, few choices",
+    "on": "choice"
+   }
+  },
+  {
+   "text": "So how can it sell that cheaply and still make money? The first trick is to sell fewer things.",
+   "emotion": "neutral",
+   "beat": "tension",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "TRICK ONE",
+    "title": "Sell fewer things",
+    "on": "fewer"
+   }
+  },
+  {
+   "text": "A Costco warehouse carries fewer than four thousand items.",
+   "emotion": "neutral",
+   "caps": "Fewer than | *4,000 items.",
+   "scene": {
+    "type": "bars",
+    "mood": "shock",
+    "kicker": "ITEMS ON SALE",
+    "items": [
+     {
+      "label": "COSTCO WAREHOUSE",
+      "value": 4000,
+      "text": "<4,000",
+      "color": "red",
+      "on": "four"
+     },
+     {
+      "label": "WALMART SUPERCENTER",
+      "value": 120000,
+      "text": "100,000+",
+      "color": "grey",
+      "on": "Walmart"
+     }
+    ],
+    "note": "Costco 10-K 2026 · Walmart: reported, varies by store"
+   }
+  },
+  {
+   "text": "A Walmart supercenter can carry well over a hundred thousand.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "Walmart: | well over | *100,000."
+  },
+  {
+   "text": "With fewer items, Costco buys each one in enormous amounts, and suppliers cut the price to win that order.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "math",
+    "mood": "point",
+    "kicker": "WHY FEWER ITEMS WIN",
+    "rows": [
+     {
+      "text": "Fewer items",
+      "on": "fewer"
+     },
+     {
+      "text": "× enormous orders",
+      "on": "enormous"
+     }
+    ],
+    "result": {
+     "text": "= lower prices",
+     "on": "price"
+    }
+   }
+  },
+  {
+   "text": "And according to many reports, Costco caps its markup at around fourteen percent, and fifteen for its own Kirkland brand.",
+   "emotion": "neutral",
+   "caps": "A markup cap: | about *14%, | *15% for Kirkland.",
+   "scene": {
+    "type": "receipt",
+    "mood": "point",
+    "kicker": "THE MARKUP (REPORTED)",
+    "items": [
+     [
+      "Branded goods",
+      "~14%"
+     ],
+     [
+      "Kirkland Signature",
+      "~15%"
+     ]
+    ],
+    "total": "capped",
+    "stamp": {
+     "text": "MARKUP CAP (REPORTED)",
+     "on": "fourteen"
+    }
+   }
+  },
+  {
+   "text": "Its own brand, Kirkland Signature, is what Costco's report calls a growing part of its sales.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card3d",
+    "mood": "point",
+    "kicker": "COSTCO'S OWN BRAND",
+    "title": "KIRKLAND",
+    "chips": [
+     {
+      "text": "A GROWING PART OF SALES",
+      "on": "growing",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "At the checkout, you pay for a cart full of goods that Costco may not have paid for yet.",
+   "emotion": "dramatic",
+   "beat": "shock",
+   "rehook": true,
+   "scene": {
+    "type": "receipt",
+    "mood": "shock",
+    "kicker": "THE CHECKOUT",
+    "items": [
+     [
+      "Paper towels",
+      "$$"
+     ],
+     [
+      "Coffee beans",
+      "$$"
+     ],
+     [
+      "Chicken",
+      "$"
+     ],
+     [
+      "TV",
+      "$$$"
+     ]
+    ],
+    "total": "PAID",
+    "stamp": {
+     "text": "COSTCO HASN'T PAID YET",
+     "on": "yet"
+    }
+   }
+  },
+  {
+   "text": "The second trick is about timing.",
+   "emotion": "neutral",
+   "beat": "tension",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "TRICK TWO",
+    "title": "Timing",
+    "on": "timing"
+   }
+  },
+  {
+   "text": "Costco usually sells its goods before it has to pay its suppliers for them.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "flow",
+    "mood": "point",
+    "kicker": "THE TIMING",
+    "nodes": [
+     {
+      "icon": "doc",
+      "label": "Goods arrive",
+      "on": "sells"
+     },
+     {
+      "icon": "user",
+      "label": "You buy them",
+      "on": "before"
+     },
+     {
+      "icon": "db",
+      "label": "Then Costco pays",
+      "on": "pay"
+     }
+    ]
+   }
+  },
+  {
+   "text": "At the end of last year, it held about nineteen billion dollars of stock, but owed its suppliers about twenty two and a half billion.",
+   "emotion": "neutral",
+   "beat": "shock",
+   "caps": "Stock: *$19.3 billion. | Owed: *$22.6 billion.",
+   "scene": {
+    "type": "cash",
+    "mood": "shock",
+    "kicker": "AUGUST 30, 2026",
+    "items": [
+     {
+      "label": "STOCK ON SHELVES",
+      "value": 19.3,
+      "text": "$19.3B",
+      "on": "nineteen"
+     },
+     {
+      "label": "OWED TO SUPPLIERS",
+      "value": 22.6,
+      "text": "$22.6B",
+      "on": "twenty"
+     }
+    ]
+   }
+  },
+  {
+   "text": "In effect, suppliers help pay for the shelves. Costco's own report says it often sells inventory before it has to pay for it.",
+   "emotion": "neutral",
+   "beat": "awe",
+   "scene": {
+    "type": "quote",
+    "mood": "shock",
+    "text": "We often sell inventory before we are required to pay for it.",
+    "by": "Costco annual report (10-K), 2026",
+    "on": "report",
+    "size": 68
+   }
+  },
+  {
+   "text": "But the most important payment of your whole trip happened before you even walked in.",
+   "emotion": "dramatic",
+   "beat": "surprise",
+   "rehook": true,
+   "scene": {
+    "type": "card3d",
+    "mood": "shock",
+    "kicker": "BEFORE YOU WALKED IN",
+    "title": "MEMBER",
+    "chips": [
+     {
+      "text": "THE REAL PAYMENT",
+      "on": "payment",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So where does the real money come from? You pay it before you buy anything.",
+   "beat": "tension",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "THE REAL MONEY",
+    "title": "You pay it before you shop",
+    "on": "before"
+   }
+  },
+  {
+   "text": "A basic membership in America costs sixty five dollars a year, and the executive one costs a hundred and thirty.",
+   "emotion": "neutral",
+   "caps": "Basic: *$65 a year. | Executive: *$130.",
+   "scene": {
+    "type": "card3d",
+    "mood": "point",
+    "kicker": "WHAT THE CARD COSTS (US)",
+    "title": "MEMBER",
+    "chips": [
+     {
+      "text": "GOLD STAR $65",
+      "on": "sixty",
+      "color": "ink"
+     },
+     {
+      "text": "EXECUTIVE $130",
+      "on": "thirty",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Costco has about eighty four million paid members.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps": "About *84 million | paid *members.",
+   "scene": {
+    "type": "gate",
+    "mood": "shock",
+    "kicker": "PAID MEMBERS",
+    "sign": "MEMBERS ONLY",
+    "counter": {
+     "from": 0,
+     "to": 84100000,
+     "label": "PAID MEMBERS, 2026"
+    }
+   }
+  },
+  {
+   "text": "And about half of them pay for the executive card.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "grid100",
+    "mood": "point",
+    "kicker": "PAID MEMBERS, 2026",
+    "n": 50,
+    "label": "42.3M OF 84.1M ARE EXECUTIVE",
+    "on": "half",
+    "color": "blue"
+   }
+  },
+  {
+   "text": "Those executive members make about three quarters of all Costco's sales.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "About *three quarters | of all sales.",
+   "scene": {
+    "type": "grid100",
+    "mood": "shock",
+    "kicker": "SHARE OF COSTCO'S SALES",
+    "n": 75,
+    "label": "~75% OF SALES (10-K)",
+    "on": "three",
+    "color": "red"
+   }
+  },
+  {
+   "text": "That fee costs Costco almost nothing to deliver, so nearly all of it is profit.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "split",
+    "mood": "happy",
+    "kicker": "WHERE YOUR FEE GOES",
+    "top": "$65 FEE",
+    "items": [
+     {
+      "label": "Costco's cost",
+      "text": "small",
+      "color": "grey",
+      "on": "deliver"
+     },
+     {
+      "label": "Profit",
+      "text": "nearly all",
+      "color": "green",
+      "on": "profit"
+     }
+    ]
+   },
+   "beat": "relief"
+  },
+  {
+   "text": "And Costco books each fee slowly, month by month across the year, so the money arrives smoothly.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "math",
+    "mood": "think",
+    "kicker": "HOW THE FEE IS BOOKED",
+    "rows": [
+     {
+      "text": "$65 a year",
+      "on": "fee"
+     },
+     {
+      "text": "÷ 12 months",
+      "on": "month"
+     }
+    ],
+    "result": {
+     "text": "≈ $5.42 a month",
+     "on": "smoothly"
+    }
+   }
+  },
+  {
+   "text": "In September twenty twenty four, Costco raised the fee for the first time since twenty seventeen.",
+   "emotion": "neutral",
+   "caps": "*2024: | the first rise | since *2017.",
+   "scene": {
+    "type": "timeline",
+    "mood": "think",
+    "kicker": "THE FEE (US, GOLD STAR)",
+    "events": [
+     {
+      "year": 2017,
+      "label": "Raised to $60",
+      "on": "seventeen"
+     },
+     {
+      "year": 2024,
+      "label": "Raised to $65",
+      "on": "September"
+     }
+    ]
+   }
+  },
+  {
+   "text": "It had usually raised it about every five and a half years.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "big",
+    "mood": "think",
+    "text": "5.5 yrs",
+    "size": 220,
+    "sub": "usual gap between fee rises (reported)",
+    "on": "five"
+   }
+  },
+  {
+   "text": "Members barely blinked. Fee income grew about eleven percent last year, to five point nine billion dollars.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "Fee income: | up about *11%.",
+   "scene": {
+    "type": "bars",
+    "mood": "shock",
+    "kicker": "MEMBERSHIP FEES",
+    "items": [
+     {
+      "label": "FISCAL 2025",
+      "value": 5.32,
+      "text": "$5.3B",
+      "color": "grey",
+      "on": "Members"
+     },
+     {
+      "label": "FISCAL 2026",
+      "value": 5.91,
+      "text": "$5.9B",
+      "color": "green",
+      "on": "eleven"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Think about that. The store is the reason you pay. The card is the product.",
+   "beat": "awe",
+   "emotion": "intense",
+   "scene": {
+    "type": "scale",
+    "mood": "point",
+    "kicker": "WHAT COSTCO REALLY SELLS",
+    "left": {
+     "label": "The store"
+    },
+    "right": {
+     "label": "The card"
+    },
+    "tilt": "right",
+    "on": "card"
+   }
+  },
+  {
+   "text": "Would you pay just to walk into a shop? Tell me in the comments.",
+   "cta": "mid",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "text": "I pay because...",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "And here's where it gets clever. Paying a fee changes how you shop.",
+   "emotion": "neutral",
+   "rehook": true,
+   "scene": {
+    "type": "scale",
+    "mood": "think",
+    "kicker": "THE PSYCHOLOGY",
+    "left": {
+     "label": "\"I already paid\""
+    },
+    "right": {
+     "label": "\"So I shop here\""
+    },
+    "tilt": "right",
+    "on": "shop"
+   },
+   "beat": "awe"
+  },
+  {
+   "text": "Psychologists call it the sunk cost effect. Once you've paid, you want to get your money's worth.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "scene": {
+    "type": "math",
+    "mood": "think",
+    "kicker": "THE SUNK COST EFFECT",
+    "rows": [
+     {
+      "text": "You paid $65",
+      "on": "paid"
+     },
+     {
+      "text": "so you come back",
+      "on": "worth"
+     }
+    ],
+    "result": {
+     "text": "to get it back",
+     "on": "money's"
+    }
+   }
+  },
+  {
+   "text": "And because Costco makes only about two cents on the goods, it wants you coming back, not squeezed on every sale.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "scale",
+    "mood": "point",
+    "kicker": "WHAT COSTCO WANTS",
+    "left": {
+     "label": "Squeeze each sale"
+    },
+    "right": {
+     "label": "Keep you coming back"
+    },
+    "tilt": "right",
+    "on": "back"
+   }
+  },
+  {
+   "text": "But a fee only works if people keep paying it, every single year.",
+   "beat": "tension",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "THE CATCH",
+    "title": "People have to keep paying",
+    "on": "keep"
+   }
+  },
+  {
+   "text": "In America and Canada, about ninety two percent of members renew.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps": "About *92% | of members | *renew.",
+   "scene": {
+    "type": "grid100",
+    "mood": "shock",
+    "kicker": "US AND CANADA, 2026",
+    "n": 92,
+    "label": "92 OF EVERY 100 MEMBERS RENEW",
+    "on": "ninety",
+    "color": "green"
+   }
+  },
+  {
+   "text": "That's money Costco can count on before the year even starts.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card",
+    "mood": "happy",
+    "kick": "PREDICTABLE",
+    "title": "Money before the year starts",
+    "on": "count"
+   }
+  },
+  {
+   "text": "In twenty twenty four, Costco put card scanners at its entrances, and its chief executive said they gave a slight lift to sign ups and renewals.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "gate",
+    "mood": "point",
+    "kicker": "2024: SCAN TO ENTER",
+    "sign": "SCAN YOUR CARD",
+    "counter": {
+     "from": 0,
+     "to": 84100000,
+     "label": "PAID MEMBERS, 2026"
+    }
+   }
+  },
+  {
+   "text": "Costco is growing online too. Sales through its apps and website grew about twenty one percent last year.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "bars",
+    "mood": "point",
+    "kicker": "DIGITAL SALES GROWTH, 2026",
+    "items": [
+     {
+      "label": "DIGITALLY ENABLED SALES",
+      "value": 21,
+      "text": "+21%",
+      "color": "blue",
+      "on": "twenty"
+     }
+    ],
+    "note": "comparable sales, Costco 10-K"
+   }
+  },
+  {
+   "text": "They're now about eleven percent of everything it sells.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "grid100",
+    "mood": "point",
+    "kicker": "SHARE OF SALES, 2026",
+    "n": 11,
+    "label": "~11% DIGITAL (INCL. TRAVEL)",
+    "on": "eleven",
+    "color": "blue"
+   }
+  },
+  {
+   "text": "And to keep you renewing, Costco keeps prices low, even when it could charge more.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "loop",
+    "mood": "point",
+    "kicker": "THE LOOP",
+    "centre": "COSTCO",
+    "nodes": [
+     {
+      "label": "Members renew",
+      "on": "renewing"
+     },
+     {
+      "label": "Low prices",
+      "on": "prices"
+     },
+     {
+      "label": "Fees pay the bills",
+      "on": "charge"
+     }
+    ]
+   },
+   "beat": "surprise"
+  },
+  {
+   "text": "Low prices keep members, and members pay for the low prices.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "loop",
+    "mood": "point",
+    "kicker": "THE LOOP",
+    "centre": "COSTCO",
+    "nodes": [
+     {
+      "label": "Low prices",
+      "on": "Low"
+     },
+     {
+      "label": "Members stay",
+      "on": "keep"
+     },
+     {
+      "label": "Fees pay for it",
+      "on": "pay"
+     }
+    ]
+   }
+  },
+  {
+   "text": "It's a loop, and it's very hard for anyone else to copy.",
+   "beat": "awe",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "WHY IT WORKS",
+    "title": "A loop that's hard to copy",
+    "on": "copy"
+   }
+  },
+  {
+   "text": "On the way out, you stop at the food court.",
+   "emotion": "warm",
+   "rehook": true,
+   "scene": {
+    "type": "store",
+    "mood": "happy",
+    "kicker": "THE FOOD COURT",
+    "items": [
+     {
+      "icon": "hotdog",
+      "label": "Hot dog",
+      "on": "food"
+     },
+     {
+      "icon": "drink",
+      "label": "Drink",
+      "on": "court"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Which brings us to the most famous price in retail, the hot dog.",
+   "beat": "humour",
+   "emotion": "calm",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "THE",
+     "$1.50",
+     "HOT DOG"
+    ],
+    "bg": "red",
+    "hi": 1
+   }
+  },
+  {
+   "text": "A hot dog and a drink at Costco has cost a dollar fifty since nineteen eighty five.",
+   "emotion": "neutral",
+   "caps": "*$1.50 | since *1985.",
+   "scene": {
+    "type": "hotdog",
+    "mood": "happy",
+    "kicker": "SINCE 1985",
+    "price": "$1.50",
+    "from": 1985,
+    "to": 2026,
+    "on": "fifty"
+   },
+   "beat": "humour"
+  },
+  {
+   "text": "In twenty twenty six, its chief executive said the price won't change as long as he's around.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "quote",
+    "mood": "point",
+    "text": "The hot dog price will not change as long as I'm around.",
+    "on": "chief",
+    "by": "Ron Vachris, Costco CEO, March 2026",
+    "size": 72
+   }
+  },
+  {
+   "text": "The price has an even older defender, Costco's co-founder, Jim Sinegal.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "timeline",
+    "mood": "think",
+    "kicker": "THE DEFENDER",
+    "events": [
+     {
+      "year": 1983,
+      "label": "Jim Sinegal co-founds Costco",
+      "on": "Sinegal"
+     }
+    ]
+   }
+  },
+  {
+   "text": "His successor says Sinegal told him, if you raise the hot dog price, I will kill you. Figure it out.",
+   "emotion": "neutral",
+   "beat": "humour",
+   "scene": {
+    "type": "quote",
+    "mood": "shock",
+    "text": "If you raise the effing hot dog, I will kill you. Figure it out.",
+    "by": "Jim Sinegal, as recalled by CEO Craig Jelinek (2018)",
+    "on": "raise",
+    "size": 66
+   }
+  },
+  {
+   "text": "So Costco ended up making its own hot dogs, to keep the cost down.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "hotdog",
+    "mood": "calm",
+    "kicker": "MADE IN-HOUSE",
+    "price": "$1.50",
+    "from": 1985,
+    "to": 2026,
+    "on": "own"
+   }
+  },
+  {
+   "text": "It doesn't need to make money on the hot dog. It needs you to believe Costco is always the cheap place.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "scale",
+    "mood": "happy",
+    "kicker": "THE POINT",
+    "left": {
+     "label": "Profit on a hot dog",
+     "icon": "hotdog"
+    },
+    "right": {
+     "label": "\"Costco is cheap\""
+    },
+    "tilt": "right",
+    "on": "believe"
+   }
+  },
+  {
+   "text": "And every time you believe that, you renew the card.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "card",
+    "mood": "point",
+    "kick": "THE PAYOFF",
+    "title": "You renew the card",
+    "on": "renew"
+   }
+  },
+  {
+   "text": "It plays the same game with its four ninety nine rotisserie chicken.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "The *$4.99 | rotisserie *chicken.",
+   "scene": {
+    "type": "hotdog",
+    "mood": "point",
+    "kicker": "THE $4.99 CHICKEN",
+    "icon": "chicken",
+    "price": "$4.99",
+    "from": 2026,
+    "to": 2026,
+    "on": "ninety"
+   }
+  },
+  {
+   "text": "To protect that price, Costco built its own four hundred and fifty million dollar chicken operation in Nebraska, which opened in twenty nineteen.",
+   "emotion": "neutral",
+   "beat": "shock",
+   "caps": "Its own *$450 million | chicken operation.",
+   "scene": {
+    "type": "cash",
+    "mood": "shock",
+    "kicker": "FREMONT, NEBRASKA, 2019",
+    "items": [
+     {
+      "label": "COSTCO'S OWN CHICKEN OPERATION",
+      "value": 450,
+      "text": "$450M",
+      "on": "four"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Reports have estimated that keeping the chicken this cheap costs Costco tens of millions of dollars a year in lost profit.",
+   "emotion": "dramatic",
+   "beat": "shock",
+   "scene": {
+    "type": "cash",
+    "mood": "shock",
+    "kicker": "THE PRICE OF CHEAP CHICKEN (ESTIMATE)",
+    "items": [
+     {
+      "label": "PROFIT GIVEN UP EACH YEAR",
+      "value": 35,
+      "text": "$30-40M",
+      "on": "tens"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Cheap chicken and cheap hot dogs keep you coming back, and you rarely leave with just one thing.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "store",
+    "mood": "point",
+    "kicker": "THE PAYOFF",
+    "items": [
+     {
+      "icon": "chicken",
+      "label": "Chicken",
+      "on": "chicken"
+     },
+     {
+      "icon": "hotdog",
+      "label": "Hot dog",
+      "on": "hot"
+     },
+     {
+      "icon": "snacks",
+      "label": "Everything else",
+      "on": "leave"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Here's something unusual for a discount store. Costco pays its workers well.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "UNUSUAL",
+    "title": "It pays workers well",
+    "on": "well"
+   },
+   "rehook": true
+  },
+  {
+   "text": "Its annual report puts the average hourly pay in the United States at about thirty three dollars.",
+   "emotion": "neutral",
+   "caps": "Average pay: | about *$33 | an hour.",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "text": "$33/hr",
+    "size": 220,
+    "sub": "average US hourly pay (Costco 10-K, 2026)",
+    "on": "thirty"
+   }
+  },
+  {
+   "text": "And it has about three hundred and fifty five thousand employees.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "many",
+    "mood": "point",
+    "kicker": "COSTCO EMPLOYEES, 2026",
+    "icon": "person",
+    "counter": {
+     "to": 355000,
+     "label": "EMPLOYEES WORLDWIDE (10-K)"
+    }
+   }
+  },
+  {
+   "text": "People who are paid more tend to stay, and the Wall Street Journal has reported that Costco's staff turnover is far below the retail average.",
+   "emotion": "neutral",
+   "beat": "awe",
+   "scene": {
+    "type": "scale",
+    "mood": "point",
+    "kicker": "WHY IT PAYS OFF",
+    "left": {
+     "label": "Higher pay"
+    },
+    "right": {
+     "label": "People stay"
+    },
+    "tilt": "right",
+    "on": "stay"
+   }
+  },
+  {
+   "text": "And fewer people quitting means less money spent on hiring and training, which helps keep prices low.",
+   "emotion": "neutral",
+   "beat": "relief",
+   "scene": {
+    "type": "loop",
+    "mood": "point",
+    "kicker": "THE STAFF LOOP",
+    "centre": "COSTCO",
+    "nodes": [
+     {
+      "label": "Good pay",
+      "on": "fewer"
+     },
+     {
+      "label": "Less hiring",
+      "on": "hiring"
+     },
+     {
+      "label": "Low prices",
+      "on": "prices"
+     }
+    ]
+   }
+  },
+  {
+   "text": "And on the drive home, you fill up at the Costco pumps.",
+   "emotion": "warm",
+   "rehook": true,
+   "scene": {
+    "type": "pump",
+    "mood": "point",
+    "kicker": "ON THE WAY HOME",
+    "total": 50,
+    "gallons": 15
+   }
+  },
+  {
+   "text": "And remember the gas station video? Costco runs seven hundred and seventy four gas stations.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "*774 | Costco gas stations.",
+   "scene": {
+    "type": "many",
+    "mood": "point",
+    "kicker": "COSTCO GAS, 2026",
+    "icon": "pump",
+    "counter": {
+     "to": 774,
+     "label": "COSTCO GAS STATIONS (10-K)"
+    }
+   }
+  },
+  {
+   "text": "Gasoline is about eleven percent of all its sales.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "grid100",
+    "mood": "shock",
+    "kicker": "SHARE OF COSTCO'S SALES",
+    "n": 11,
+    "label": "GASOLINE: ~11% OF SALES",
+    "on": "eleven",
+    "color": "red"
+   }
+  },
+  {
+   "text": "Like any gas station, it doesn't need much profit on the fuel. Cheap gas gets members to drive in, and to renew.",
+   "emotion": "neutral",
+   "beat": "awe",
+   "scene": {
+    "type": "loop",
+    "mood": "point",
+    "kicker": "THE GAS LOOP",
+    "centre": "COSTCO",
+    "nodes": [
+     {
+      "label": "Cheap gas",
+      "on": "Cheap"
+     },
+     {
+      "label": "You drive in",
+      "on": "drive"
+     },
+     {
+      "label": "You renew",
+      "on": "renew"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Back home, the trip is over. But Costco's year was paid for long before you arrived.",
+   "emotion": "neutral",
+   "beat": "relief",
+   "rehook": true,
+   "scene": {
+    "type": "card3d",
+    "mood": "think",
+    "kicker": "BACK HOME",
+    "title": "MEMBER",
+    "chips": [
+     {
+      "text": "PAID IN ADVANCE",
+      "on": "paid",
+      "color": "ink"
+     }
+    ]
+   }
+  },
+  {
+   "text": "All this predictable money also goes to shareholders. Last year Costco paid about two and a half billion dollars in regular dividends.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "caps": "About *$2.5 billion | in dividends.",
+   "scene": {
+    "type": "cash",
+    "mood": "point",
+    "kicker": "PAID TO SHAREHOLDERS",
+    "items": [
+     {
+      "label": "REGULAR DIVIDENDS, 2026",
+      "value": 2.46,
+      "text": "$2.5B",
+      "on": "two"
+     },
+     {
+      "label": "SPECIAL DIVIDEND, 2024",
+      "value": 6.66,
+      "text": "$6.7B",
+      "on": "half"
+     }
+    ]
+   }
+  },
+  {
+   "text": "And in twenty twenty four, it paid a special dividend of fifteen dollars a share, about six point seven billion dollars.",
+   "emotion": "neutral",
+   "beat": "shock",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "text": "$15",
+    "size": 300,
+    "sub": "special dividend per share, 2024 ($6.7B in total)",
+    "on": "fifteen"
+   }
+  },
+  {
+   "text": "So what could break this machine? Mostly, people not renewing.",
+   "emotion": "neutral",
+   "beat": "tension",
+   "scene": {
+    "type": "card",
+    "mood": "worry",
+    "kick": "THE RISK",
+    "title": "People stop renewing",
+    "on": "renewing"
+   },
+   "rehook": true
+  },
+  {
+   "text": "If renewals in America and Canada fell from ninety two percent to eighty two, roughly a tenth of that fee income could disappear.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "math",
+    "mood": "worry",
+    "kicker": "WHAT IF? (ROUGH MATH)",
+    "rows": [
+     {
+      "text": "92% → 82% renew",
+      "on": "ninety"
+     },
+     {
+      "text": "about 1 in 10 fees gone",
+      "on": "tenth"
+     }
+    ],
+    "result": {
+     "text": "≈ $0.6B a year",
+     "on": "disappear"
+    }
+   }
+  },
+  {
+   "text": "That's why everything, from the hot dog to the gas, is built to make you feel the card pays for itself.",
+   "emotion": "neutral",
+   "beat": "awe",
+   "scene": {
+    "type": "store",
+    "mood": "point",
+    "kicker": "WHY IT ALL EXISTS",
+    "items": [
+     {
+      "icon": "hotdog",
+      "label": "Hot dog",
+      "on": "hot"
+     },
+     {
+      "icon": "chicken",
+      "label": "Chicken",
+      "on": "gas"
+     },
+     {
+      "icon": "drink",
+      "label": "Gas & more",
+      "on": "card"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So what does this mean for you?",
+   "beat": "tension",
+   "emotion": "neutral",
+   "scene": {
+    "type": "list",
+    "mood": "point",
+    "kicker": "WHAT IT MEANS FOR YOU",
+    "items": [
+     {
+      "text": "Do the fee math",
+      "on": "you"
+     },
+     {
+      "text": "Executive only if you spend a lot",
+      "on": "you"
+     },
+     {
+      "text": "Low prices aren't free",
+      "on": "you"
+     }
+    ]
+   },
+   "rehook": true
+  },
+  {
+   "text": "One. The fee only pays off if your savings beat sixty five dollars a year.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "think",
+    "num": 1,
+    "icon": "cash",
+    "title": "Savings must beat $65",
+    "sub": "or the card costs you money",
+    "on": "savings"
+   }
+  },
+  {
+   "text": "Two. The executive card gives two percent back.",
+   "emotion": "neutral",
+   "beat": "surprise",
+   "scene": {
+    "type": "card3d",
+    "mood": "point",
+    "kicker": "TWO",
+    "title": "EXECUTIVE",
+    "chips": [
+     {
+      "text": "2% BACK",
+      "on": "percent",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So it only beats the basic card if you spend more than about three thousand two hundred and fifty dollars a year.",
+   "emotion": "neutral",
+   "caps": "Worth it above | about *$3,250 | a year.",
+   "scene": {
+    "type": "math",
+    "mood": "think",
+    "kicker": "THE EXECUTIVE MATH",
+    "rows": [
+     {
+      "text": "$130 − $65 = $65 extra",
+      "on": "beats"
+     },
+     {
+      "text": "2% × $3,250 = $65",
+      "on": "three"
+     }
+    ],
+    "result": {
+     "text": "Worth it above $3,250",
+     "on": "year"
+    }
+   }
+  },
+  {
+   "text": "And the reward tops out at twelve hundred and fifty dollars a year, which you'd hit at sixty two thousand five hundred dollars of spending.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "math",
+    "mood": "think",
+    "kicker": "THE CAP",
+    "rows": [
+     {
+      "text": "2% × $62,500",
+      "on": "sixty"
+     },
+     {
+      "text": "= $1,250",
+      "on": "twelve"
+     }
+    ],
+    "result": {
+     "text": "the yearly maximum",
+     "on": "spending"
+    }
+   }
+  },
+  {
+   "text": "Three. You're not just buying groceries. You're paying for a club, so use it.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "happy",
+    "num": 3,
+    "icon": "club",
+    "title": "It's a club. Use it.",
+    "on": "club"
+   },
+   "beat": "relief"
+  },
+  {
+   "text": "Four. Watch out for buying more than you need, just because the price per item is low.",
+   "emotion": "neutral",
+   "beat": "tension",
+   "scene": {
+    "type": "tip",
+    "mood": "worry",
+    "num": 4,
+    "icon": "cart",
+    "title": "Don't overbuy",
+    "sub": "a low unit price isn't a saving if it goes to waste",
+    "on": "more"
+   }
+  },
+  {
+   "text": "Remember the dollar fifty hot dog from the start? Costco's former boss said they were losing money on it.",
+   "emotion": "dramatic",
+   "beat": "surprise",
+   "payoff": true,
+   "scene": {
+    "type": "hotdog",
+    "mood": "shock",
+    "kicker": "THE PAYOFF",
+    "price": "$1.50",
+    "from": 1985,
+    "to": 2026,
+    "on": "losing"
+   }
+  },
+  {
+   "text": "It doesn't matter. Every cheap hot dog tells you the card is worth it, and that's the key to the whole business.",
+   "emotion": "intense",
+   "beat": "awe",
+   "rehook": true,
+   "scene": {
+    "type": "loop",
+    "mood": "point",
+    "kicker": "THE KEY",
+    "centre": "THE CARD",
+    "nodes": [
+     {
+      "label": "Cheap hot dog",
+      "on": "cheap"
+     },
+     {
+      "label": "\"Worth it\"",
+      "on": "worth"
+     },
+     {
+      "label": "You renew",
+      "on": "key"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Let's put it all together. Costco makes money in five ways.",
+   "emotion": "neutral",
+   "beat": "tension",
+   "scene": {
+    "type": "list",
+    "mood": "point",
+    "kicker": "PUT TOGETHER",
+    "items": [
+     {
+      "text": "1. The fee",
+      "on": "five"
+     },
+     {
+      "text": "2. Fewer items",
+      "on": "five"
+     },
+     {
+      "text": "3. Timing",
+      "on": "five"
+     },
+     {
+      "text": "4. Cheap magnets",
+      "on": "five"
+     },
+     {
+      "text": "5. People who stay",
+      "on": "five"
+     }
+    ]
+   },
+   "rehook": true
+  },
+  {
+   "text": "One. The membership fee, which is nearly pure profit.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "num": 1,
+    "icon": "card",
+    "title": "The fee: nearly pure profit",
+    "on": "fee"
+   }
+  },
+  {
+   "text": "Two. Fewer items, bought in huge amounts, at lower prices.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "num": 2,
+    "icon": "cart",
+    "title": "Fewer items, huge orders",
+    "on": "items"
+   }
+  },
+  {
+   "text": "Three. Selling the goods before paying for them.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "num": 3,
+    "icon": "cash",
+    "title": "Sell first, pay later",
+    "on": "Selling"
+   }
+  },
+  {
+   "text": "Four. Cheap hot dogs, chicken and gas that keep you coming back.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "num": 4,
+    "icon": "hook",
+    "title": "Cheap magnets",
+    "sub": "hot dogs, chicken, gas",
+    "on": "Cheap"
+   }
+  },
+  {
+   "text": "And five. Well paid staff who stay, and run the stores well.",
+   "emotion": "neutral",
+   "beat": "relief",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "num": 5,
+    "icon": "club",
+    "title": "People who stay",
+    "on": "staff"
+   }
+  },
+  {
+   "text": "So, how does Costco make money? It sells you cheap stuff, and charges you for the door.",
+   "beat": "relief",
+   "emotion": "calm",
+   "scene": {
+    "type": "scale",
+    "mood": "point",
+    "kicker": "THE ANSWER",
+    "left": {
+     "label": "Cheap stuff",
+     "icon": "hotdog"
+    },
+    "right": {
+     "label": "Pay for the door"
+    },
+    "tilt": "right",
+    "on": "door"
+   }
+  },
+  {
+   "text": "Last time, I showed you how gas stations make money.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "pump",
+    "mood": "point",
+    "kicker": "LAST TIME",
+    "total": 50,
+    "gallons": 15,
+    "keep": {
+     "text": "~$2",
+     "on": "money"
+    }
+   }
+  },
+  {
+   "text": "Next in this series, how airlines quietly became credit card companies. Subscribe so you don't miss it.",
+   "cta": "end",
+   "beat": "humour",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "kind": "subscribe",
+    "mood": "point",
+    "next": "NEXT: HOW AIRLINES BECAME BANKS",
+    "on": "Subscribe"
+   }
+  },
+  {
+   "text": "And tell me, which company should I decode next?",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "text": "Decode...",
+    "on": "company"
+   }
+  }
+ ],
+ "strategy": {
+  "audience": "US/UK/AU adults who shop at Costco or warehouse clubs, curious about everyday money",
+  "search": "how does Costco make money; Costco membership fee profit; Costco hot dog $1.50 why",
+  "hook_number": "About half of Costco's operating profit ($5.9B of $11.7B, FY2026) is membership fees; under 4,000 items; it sells goods before paying for them",
+  "why_views": "Costco is a mass-market brand with a hidden mechanism (fees not goods), the pattern behind top business-economics videos (Wendover 7-12M); the $1.50 hot dog is a famous curiosity",
+  "earning": "Finance/retail topic, US/UK/AU audience; personal-finance advice (is the Executive card worth it) attracts high-CPM finance ads",
+  "shorts": [
+   "Half of Costco's profit is the card",
+   "The $1.50 hot dog since 1985",
+   "Is the Executive card worth it? The $3,250 rule"
+  ],
+  "next": "How airlines quietly became credit card companies"
+ }
+}

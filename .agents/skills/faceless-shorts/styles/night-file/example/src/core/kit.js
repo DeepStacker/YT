@@ -1,12 +1,12 @@
 // Night File: the COMPONENT ZOO. Unsolved mysteries and creepy facts: dark rooms with ONE light source, faceless
 // silhouettes rim-lit in red (the person the story is about glows solid red), case files, typewriter dates, film grain.
-import { ctx, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line } from './lib.js';
+import { ctx, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, seg, eo } from './lib.js';
 
 export const P = {
   void: '#0A0C11', room: '#151A24', mid: '#1F2633', light: '#2B3343', beam: '#F1D9A6', red: '#E4322B', redDeep: '#8E1D1A',
   cream: '#EAE3D2', tape: '#E9C46A', steel: '#5B6577', paper: '#D8CFBA', manila: '#B8955A', cork: '#4A3426', ink: '#06070A',
 };
-const MONO = 'FreeMono';
+const MONO = 'FreeMono', SANS = 'Inter';
 
 // ═════════════════════════ PEOPLE: faceless silhouettes ═════════════════════════
 const rad = (d) => d * Math.PI / 180;
@@ -93,15 +93,15 @@ export function polaroid(x, y, s = 1, rot = 0, kind = 'dark') {
   if (kind === 'house') { ctx.beginPath(); ctx.moveTo(-60, 0); ctx.lineTo(0, -60); ctx.lineTo(60, 0); ctx.fillStyle = '#2B3343'; ctx.fill(); ctx.fillStyle = '#2B3343'; ctx.fillRect(-50, 0, 100, 60); ctx.fillStyle = '#F1C878'; ctx.fillRect(10, 15, 24, 20); }
   ctx.restore();
 }
-/** manila case folder with a typed label and an UNSOLVED stamp (stamp 0..1) */
-export function caseFile(x, y, s = 1, label = 'CASE NO. 94-1187', stamp = 1, rot = -0.05) {
+/** manila case folder with a typed label and a stamp (stamp 0..1; word defaults to UNSOLVED) */
+export function caseFile(x, y, s = 1, label = 'CASE NO. 94-1187', stamp = 1, rot = -0.05, word = 'UNSOLVED') {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
   rr(-300, -230, 220, 60, 10); ctx.fillStyle = '#A58548'; ctx.fill();
   rr(-320, -200, 640, 420, 12); ctx.fillStyle = P.manila; ctx.fill();
   rr(-260, -150, 360, 70, 4); ctx.fillStyle = P.paper; ctx.fill();
   ctx.font = `700 36px ${MONO}`; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(label, -245, -113);
   for (let i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-260, -30 + i * 50, 420 - i * 90, 16); }
-  if (stamp > 0) { ctx.save(); ctx.translate(110, 120); ctx.rotate(-0.2); ctx.scale(lerp(1.8, 1, clamp(stamp)), lerp(1.8, 1, clamp(stamp))); ctx.globalAlpha = clamp(stamp * 2) * 0.9; rr(-170, -48, 340, 96, 8); ctx.strokeStyle = P.red; ctx.lineWidth = 9; ctx.stroke(); ctx.font = `700 64px ${MONO}`; ctx.fillStyle = P.red; ctx.textAlign = 'center'; ctx.fillText('UNSOLVED', 0, 4); ctx.restore(); }
+  if (stamp > 0) { ctx.save(); ctx.translate(110, 120); ctx.rotate(-0.2); ctx.scale(lerp(1.8, 1, clamp(stamp)), lerp(1.8, 1, clamp(stamp))); ctx.globalAlpha = clamp(stamp * 2) * 0.9; rr(-170, -48, 340, 96, 8); ctx.strokeStyle = P.red; ctx.lineWidth = 9; ctx.stroke(); ctx.font = `700 64px ${MONO}`; ctx.fillStyle = P.red; ctx.textAlign = 'center'; ctx.fillText(word, 0, 4); ctx.restore(); }
   ctx.restore();
 }
 /** wall clock showing h:m */
@@ -147,5 +147,89 @@ export function captionMono(words, x, y, sc = 1, look = CAPLOOK) {
   const fit = Math.min(1, (look.maxW || 960) / tw); ctx.scale(fit, fit);
   ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 18; let cx = -tw / 2;
   words.forEach((w, i) => { ctx.fillStyle = w.hi ? look.hi : look.fg; ctx.fillText(w.txt, cx, 0); cx += ws[i] + sp; });
+  ctx.restore();
+}
+
+// ═════════════════════════ SCREENS & PAPERS (tech stories: Dark File) ═════════════════════════
+/** wrap text into lines no wider than w at the current font */
+export function wrap(text, w) { const out = []; let cur = ''; for (const word of text.split(' ')) { const t = cur ? cur + ' ' + word : word; if (ctx.measureText(t).width > w && cur) { out.push(cur); cur = word; } else cur = t; } if (cur) out.push(cur); return out; }
+/**
+ * A dark chat app window (unbranded). msgs = [{ who: 'u' | 'b', text, at, dots }] in absolute seconds: a bot message
+ * shows typing dots for 0.7 s, then streams in one word every `rate` s, like a real chatbot; a user message slides up
+ * whole; `dots: true` holds a bot message on its typing dots. Newest at the bottom; the window grows up from `bottom`.
+ * head = { title, sub } for the window header (say "reconstruction" in sub when the words are not a verbatim record).
+ */
+export function chatApp(msgs, t, bottom = 1290, rate = 0.11, fs = 50, head = {}) {
+  const x0 = 80, w = 920, pad = 26, lh = fs * 1.28, maxW = 600;
+  ctx.save(); ctx.font = `800 ${fs}px ${SANS}`;
+  const lead = (m) => (m.who === 'b' ? 0.7 : 0);
+  const shown = msgs.filter((m) => m.dots || t >= m.at - lead(m)).map((m) => {
+    const words = m.text.split(' '), typing = m.dots || (m.who === 'b' && t < m.at);
+    const n = m.who === 'b' ? Math.min(words.length, Math.floor((t - m.at) / rate) + 1) : words.length;
+    const lines = typing ? [] : wrap(words.slice(0, n).join(' '), maxW);
+    const bw = typing ? 170 : Math.max(...lines.map((l) => ctx.measureText(l).width)) + 2 * pad, bh = typing ? 84 : lines.length * lh + 2 * pad - (lh - fs);
+    return { ...m, lines, typing, bw, bh, k: m.dots ? 1 : eo(seg(t, m.at - lead(m), m.at - lead(m) + 0.25)) };
+  });
+  const gap = 22, stack = shown.reduce((a, m) => a + m.bh + gap, 0), headH = 110, h = Math.max(380, stack + headH + 40), top = bottom - h;
+  ctx.shadowColor = 'rgba(228,50,43,0.35)'; ctx.shadowBlur = 70; rr(x0, top, w, h, 34); ctx.fillStyle = 'rgba(12,13,17,0.94)'; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x0 + 70, top + 56, 26, 0, Math.PI * 2); ctx.fillStyle = P.red; ctx.shadowColor = P.red; ctx.shadowBlur = 24; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.font = `800 36px ${SANS}`; ctx.fillStyle = '#E9E6E1'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(head.title || 'Chat', x0 + 116, top + 46);
+  ctx.font = `800 24px ${SANS}`; ctx.fillStyle = '#7C8597'; ctx.fillText(head.sub || 'AI assistant', x0 + 116, top + 76);
+  ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fillRect(x0, top + headH - 4, w, 2);
+  let y = bottom - 30;
+  for (let i = shown.length - 1; i >= 0; i--) {
+    const m = shown[i]; y -= m.bh; const bx = m.who === 'u' ? x0 + w - 36 - m.bw : x0 + 36, dy = (1 - m.k) * 40;
+    if (y < top + headH) break;
+    ctx.globalAlpha = m.k; rr(bx, y + dy, m.bw, m.bh, 28); ctx.fillStyle = m.who === 'u' ? '#2E3A52' : '#2A0B0A'; ctx.fill();
+    if (m.who === 'b') { ctx.strokeStyle = 'rgba(228,50,43,0.55)'; ctx.lineWidth = 3; ctx.stroke(); }
+    if (m.typing) for (let j = 0; j < 3; j++) { const b = Math.max(0, Math.sin(t * 9 - j * 0.9)) * 10; ctx.beginPath(); ctx.arc(bx + 50 + j * 36, y + dy + 42 - b, 11, 0, Math.PI * 2); ctx.fillStyle = '#E8A39C'; ctx.fill(); }
+    ctx.font = `800 ${fs}px ${SANS}`; ctx.fillStyle = m.who === 'u' ? '#EDEFF4' : '#FFE1DC'; ctx.textBaseline = 'top';
+    m.lines.forEach((l, j) => ctx.fillText(l, bx + pad, y + dy + pad + j * lh));
+    ctx.globalAlpha = 1; y -= gap;
+  }
+  ctx.restore();
+}
+/** paper evidence card (cream) */
+export function paper(x, y, w, h, rot, lines, sc = 1) {
+  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 40;
+  rr(-w / 2, -h / 2, w, h, 6); ctx.fillStyle = P.paper; ctx.fill(); ctx.shadowBlur = 0; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  lines.forEach(([txt, size, col, dy]) => { ctx.font = `700 ${size}px ${MONO}`; ctx.fillStyle = col || P.ink; ctx.fillText(txt, -w / 2 + 40, -h / 2 + dy); });
+  ctx.restore();
+}
+
+const CALL_TILES = [
+  { name: 'Finance chief · London', fake: true },
+  { name: 'Colleague', fake: true },
+  { name: 'Colleague', fake: true },
+  { name: 'You', fake: false },
+];
+/**
+ * An unbranded video call: 2x2 tiles over the scene. o = { glitch 0..1 (RGB split + torn slices on the fakes),
+ * tag 0..1 (red FAKE labels), off 0..1 (the fakes drop out one by one: "left the call"), t,
+ * tiles: up to 4 [{ name, fake }] (fakes glow red, the subject) }
+ */
+export function videoCall(o) {
+  const { t = 0, glitch = 0, tag = 0, off = 0, tiles = CALL_TILES } = o, x0 = 60, y0 = 300, tw = 470, th = 470, g = 20;
+  ctx.save(); rr(x0 - 20, y0 - 90, 2 * tw + g + 40, 2 * th + g + 170, 30); ctx.fillStyle = 'rgba(10,11,15,0.95)'; ctx.fill();
+  ctx.font = `800 30px ${SANS}`; ctx.fillStyle = '#C9CDD6'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('Meeting', x0 + 10, y0 - 45);
+  ctx.beginPath(); ctx.arc(x0 + 160, y0 - 45, 9, 0, Math.PI * 2); ctx.fillStyle = '#E4322B'; ctx.fill(); ctx.fillStyle = '#8A93A5'; ctx.fillText('REC', x0 + 178, y0 - 45);
+  tiles.forEach((tile, i) => {
+    const x = x0 + (i % 2) * (tw + g), y = y0 + Math.floor(i / 2) * (th + g), gone = tile.fake && off > (i + 1) / 4;
+    ctx.save(); rr(x, y, tw, th, 18); ctx.clip(); ctx.fillStyle = '#151922'; ctx.fillRect(x, y, tw, th);
+    if (gone) { ctx.fillStyle = '#07080B'; ctx.fillRect(x, y, tw, th); ctx.font = `800 30px ${SANS}`; ctx.fillStyle = '#5E6675'; ctx.textAlign = 'center'; ctx.fillText('left the call', x + tw / 2, y + th / 2); ctx.restore(); return; }
+    const sway = Math.sin(t * 1.7 + i * 2) * 6, gl = tile.fake ? glitch : 0;
+    const drawFig = (dx, col) => { ctx.save(); if (col) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.6; } figure({ x: x + tw / 2 + sway + dx, y: y + th + 110, h: 540, glow: tile.fake }); ctx.restore(); };
+    if (gl > 0) { drawFig(-14 * gl, true); drawFig(14 * gl, true); }
+    drawFig(0);
+    if (gl > 0) for (let s = 0; s < 7; s++) { const sy = y + rnd(s + Math.floor(t * 12) * 7) * th, sh = 10 + rnd(s * 3 + Math.floor(t * 12)) * 40, sx = (rnd(s * 5 + Math.floor(t * 12)) - 0.5) * 80 * gl;
+      ctx.drawImage(ctx.canvas, x, sy, tw, sh, x + sx, sy, tw, sh); }
+    for (let n = 0; n < 160; n++) { ctx.fillStyle = rnd(n + Math.floor(t * 24) * 31 + i * 500) > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.15)'; ctx.fillRect(x + rnd(n * 3 + i) * tw, y + rnd(n * 7 + Math.floor(t * 24)) * th, 4, 4); }
+    ctx.fillStyle = 'rgba(0,0,0,0.55)'; rr(x + 16, y + th - 62, Math.min(tw - 32, 30 + tile.name.length * 17), 46, 10); ctx.fill();
+    ctx.font = `800 26px ${SANS}`; ctx.fillStyle = '#E9ECF2'; ctx.textAlign = 'left'; ctx.fillText(tile.name, x + 30, y + th - 39);
+    if (tile.fake && tag > 0) { ctx.globalAlpha = clamp(tag * 2); ctx.save(); ctx.translate(x + tw - 110, y + 60); ctx.rotate(-0.12); ctx.scale(lerp(1.6, 1, eo(clamp(tag))), lerp(1.6, 1, eo(clamp(tag))));
+      rr(-85, -32, 170, 64, 8); ctx.strokeStyle = P.red; ctx.lineWidth = 7; ctx.stroke(); ctx.font = `700 46px ${MONO}`; ctx.fillStyle = P.red; ctx.textAlign = 'center'; ctx.fillText('FAKE', 0, 4); ctx.restore(); ctx.globalAlpha = 1; }
+    ctx.restore();
+  });
   ctx.restore();
 }

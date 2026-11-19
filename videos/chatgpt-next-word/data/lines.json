@@ -1,0 +1,674 @@
+{
+ "duration": 485.629,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lines": [
+  {
+   "i": 0,
+   "text": "ChatGPT doesn't look up your answer. It guesses it, one word at a time.",
+   "start": 0.3,
+   "end": 5.379
+  },
+  {
+   "i": 1,
+   "text": "There's no database of facts inside it. No encyclopedia. No list of answers.",
+   "start": 5.619,
+   "end": 11.358
+  },
+  {
+   "i": 2,
+   "text": "There's one enormous math formula that does a single job:",
+   "start": 11.598,
+   "end": 14.918
+  },
+  {
+   "i": 3,
+   "text": "given some text, guess what comes next.",
+   "start": 15.568,
+   "end": 18.08
+  },
+  {
+   "i": 4,
+   "text": "So how does guessing the next word turn into a wedding speech, working code, or a legal summary?",
+   "start": 18.32,
+   "end": 24.442
+  },
+  {
+   "i": 5,
+   "text": "In this video: what actually happens in the second after you press Enter,",
+   "start": 24.682,
+   "end": 29.002
+  },
+  {
+   "i": 6,
+   "text": "why it forgets you between chats,",
+   "start": 29.502,
+   "end": 31.392
+  },
+  {
+   "i": 7,
+   "text": "and the hidden text you never see.",
+   "start": 31.722,
+   "end": 33.438
+  },
+  {
+   "i": 8,
+   "text": "You've probably heard that it's just autocomplete.",
+   "start": 33.678,
+   "end": 36.418
+  },
+  {
+   "i": 9,
+   "text": "Or the opposite: that it's a mind that knows everything.",
+   "start": 36.658,
+   "end": 39.787
+  },
+  {
+   "i": 10,
+   "text": "Both are wrong, in a useful way.",
+   "start": 40.027,
+   "end": 41.966
+  },
+  {
+   "i": 11,
+   "text": "The autocomplete on your phone looks at the last few words.",
+   "start": 42.206,
+   "end": 45.497
+  },
+  {
+   "i": 12,
+   "text": "This looks at everything you wrote, all at once, and weighs every word against every other word.",
+   "start": 45.737,
+   "end": 51.322
+  },
+  {
+   "i": 13,
+   "text": "That idea came from a two thousand seventeen paper by Google researchers, called Attention Is All You Need.",
+   "start": 51.562,
+   "end": 58.769
+  },
+  {
+   "i": 14,
+   "text": "The T in GPT stands for the thing that paper invented: the transformer.",
+   "start": 59.009,
+   "end": 63.921
+  },
+  {
+   "i": 15,
+   "text": "Step one. Your message gets chopped up.",
+   "start": 64.161,
+   "end": 66.541
+  },
+  {
+   "i": 16,
+   "text": "Not into words. Into pieces called tokens.",
+   "start": 66.781,
+   "end": 69.723
+  },
+  {
+   "i": 17,
+   "text": "A token can be a whole word, part of a word, or just a comma.",
+   "start": 69.963,
+   "end": 73.956
+  },
+  {
+   "i": 18,
+   "text": "A common word like house is usually one token. A long, rare word gets split into several.",
+   "start": 74.196,
+   "end": 80.351
+  },
+  {
+   "i": 19,
+   "text": "OpenAI's own rule of thumb: a hundred tokens is about seventy five words.",
+   "start": 80.591,
+   "end": 86.166
+  },
+  {
+   "i": 20,
+   "text": "Then each token becomes a number. From here on, the system never sees letters. Only numbers.",
+   "start": 86.406,
+   "end": 92.26
+  },
+  {
+   "i": 21,
+   "text": "That's why these systems have famously stumbled on counting the letters in a word.",
+   "start": 92.5,
+   "end": 97.272
+  },
+  {
+   "i": 22,
+   "text": "It can write you a poem, but it never saw the letters.",
+   "start": 97.513,
+   "end": 100.48
+  },
+  {
+   "i": 23,
+   "text": "Step two. The numbers go through the formula.",
+   "start": 100.72,
+   "end": 103.288
+  },
+  {
+   "i": 24,
+   "text": "Out comes a score for every single token in its vocabulary.",
+   "start": 103.528,
+   "end": 107.197
+  },
+  {
+   "i": 25,
+   "text": "Each score is a chance: how likely is this piece to come next?",
+   "start": 107.437,
+   "end": 111.471
+  },
+  {
+   "i": 26,
+   "text": "Say you typed: the capital of France is.",
+   "start": 111.711,
+   "end": 114.195
+  },
+  {
+   "i": 27,
+   "text": "Paris gets a huge score. Lyon gets a small one. Banana gets almost none.",
+   "start": 114.435,
+   "end": 119.957
+  },
+  {
+   "i": 28,
+   "text": "It picks one, adds it to the text, and runs the whole thing again for the next piece.",
+   "start": 120.197,
+   "end": 125.259
+  },
+  {
+   "i": 29,
+   "text": "And again. And again.",
+   "start": 125.499,
+   "end": 126.772
+  },
+  {
+   "i": 30,
+   "text": "A long answer is the same formula, run hundreds of times in a row.",
+   "start": 127.012,
+   "end": 131.477
+  },
+  {
+   "i": 31,
+   "text": "That's why the reply appears a few words at a time. You're not watching it type. You're watching it guess.",
+   "start": 131.717,
+   "end": 138.281
+  },
+  {
+   "i": 32,
+   "text": "So if there's no database, where does Paris come from?",
+   "start": 138.521,
+   "end": 141.65
+  },
+  {
+   "i": 33,
+   "text": "From the formula's dials. Engineers call them parameters.",
+   "start": 141.89,
+   "end": 145.605
+  },
+  {
+   "i": 34,
+   "text": "GPT three, back in twenty twenty, had a hundred and seventy five billion of them.",
+   "start": 145.845,
+   "end": 151.275
+  },
+  {
+   "i": 35,
+   "text": "Turn one dial every second, and you'd be at it for more than five thousand years.",
+   "start": 151.515,
+   "end": 156.428
+  },
+  {
+   "i": 36,
+   "text": "OpenAI hasn't published the number for its newest models.",
+   "start": 156.668,
+   "end": 160.394
+  },
+  {
+   "i": 37,
+   "text": "In training, the model was shown an enormous amount of text: books, websites, code.",
+   "start": 160.634,
+   "end": 165.903
+  },
+  {
+   "i": 38,
+   "text": "And it did one exercise, over and over:",
+   "start": 166.143,
+   "end": 168.503
+  },
+  {
+   "i": 39,
+   "text": "hide the next word, guess it, check the answer, and nudge the dials a tiny bit.",
+   "start": 169.073,
+   "end": 174.051
+  },
+  {
+   "i": 40,
+   "text": "Nobody typed in that Paris is the capital of France.",
+   "start": 174.291,
+   "end": 177.731
+  },
+  {
+   "i": 41,
+   "text": "Nobody typed in the rules of grammar, either.",
+   "start": 177.971,
+   "end": 180.464
+  },
+  {
+   "i": 42,
+   "text": "The dials slowly settled into a shape where Paris is the likely next piece.",
+   "start": 180.704,
+   "end": 185.407
+  },
+  {
+   "i": 43,
+   "text": "So the knowledge isn't stored like a file. It's spread across billions of numbers.",
+   "start": 185.647,
+   "end": 190.463
+  },
+  {
+   "i": 44,
+   "text": "Which also means there's no page it can go back to and check.",
+   "start": 190.703,
+   "end": 194.244
+  },
+  {
+   "i": 45,
+   "text": "Ask the same question twice, and you'll often get two different answers.",
+   "start": 194.484,
+   "end": 198.73
+  },
+  {
+   "i": 46,
+   "text": "That's on purpose.",
+   "start": 198.97,
+   "end": 200.063
+  },
+  {
+   "i": 47,
+   "text": "If it always took the top score, it would repeat itself, and sound flat.",
+   "start": 200.303,
+   "end": 204.418
+  },
+  {
+   "i": 48,
+   "text": "It doesn't always take the top score. It rolls weighted dice.",
+   "start": 204.658,
+   "end": 208.599
+  },
+  {
+   "i": 49,
+   "text": "Likely pieces win most of the time, but not every time.",
+   "start": 208.839,
+   "end": 212.462
+  },
+  {
+   "i": 50,
+   "text": "Engineers control this with a setting called temperature.",
+   "start": 212.702,
+   "end": 216.018
+  },
+  {
+   "i": 51,
+   "text": "Turn it down, and the answers get steady, and a little dull.",
+   "start": 216.258,
+   "end": 219.473
+  },
+  {
+   "i": 52,
+   "text": "Turn it up, and they get creative, and then strange.",
+   "start": 219.713,
+   "end": 222.648
+  },
+  {
+   "i": 53,
+   "text": "So when you click regenerate, there was never one fixed answer. The dice just get rolled again.",
+   "start": 222.888,
+   "end": 228.867
+  },
+  {
+   "i": 54,
+   "text": "Quick question for you. Has an AI ever told you something, completely sure of itself, that turned out to be false? Tell me what it was in the comments.",
+   "start": 229.107,
+   "end": 238.784
+  },
+  {
+   "i": 55,
+   "text": "Here's the part most people get wrong.",
+   "start": 239.024,
+   "end": 241.087
+  },
+  {
+   "i": 56,
+   "text": "The model doesn't remember your conversation.",
+   "start": 241.327,
+   "end": 243.961
+  },
+  {
+   "i": 57,
+   "text": "Every time you send a message, the app sends the whole chat again, from the very first line.",
+   "start": 244.201,
+   "end": 249.922
+  },
+  {
+   "i": 58,
+   "text": "The model reads all of it fresh, guesses a reply, and keeps nothing.",
+   "start": 250.162,
+   "end": 254.324
+  },
+  {
+   "i": 59,
+   "text": "Picture a brilliant stranger who rereads the entire letter before writing each sentence.",
+   "start": 254.564,
+   "end": 260.284
+  },
+  {
+   "i": 60,
+   "text": "That's also why long chats take more computing. Everything gets reread, every time.",
+   "start": 260.524,
+   "end": 265.988
+  },
+  {
+   "i": 61,
+   "text": "And that letter has a size limit, called the context window.",
+   "start": 266.228,
+   "end": 269.648
+  },
+  {
+   "i": 62,
+   "text": "In a very long chat, the oldest parts can fall off the edge, and it quietly loses the thread.",
+   "start": 269.888,
+   "end": 275.971
+  },
+  {
+   "i": 63,
+   "text": "What about the memory features in some apps?",
+   "start": 276.211,
+   "end": 278.534
+  },
+  {
+   "i": 64,
+   "text": "That's the app saving notes about you, and pasting them into the text ahead of your message.",
+   "start": 278.774,
+   "end": 283.964
+  },
+  {
+   "i": 65,
+   "text": "The model itself still starts from zero, every single time.",
+   "start": 284.204,
+   "end": 288.02
+  },
+  {
+   "i": 66,
+   "text": "Which brings us to the text you never see.",
+   "start": 288.26,
+   "end": 290.479
+  },
+  {
+   "i": 67,
+   "text": "Before your first word, the company has already written a long set of instructions.",
+   "start": 290.719,
+   "end": 295.519
+  },
+  {
+   "i": 68,
+   "text": "It's called the system prompt.",
+   "start": 295.759,
+   "end": 297.325
+  },
+  {
+   "i": 69,
+   "text": "How to behave. What to refuse. Often, even today's date.",
+   "start": 297.565,
+   "end": 301.268
+  },
+  {
+   "i": 70,
+   "text": "To the model, it's all one document: the company's instructions, and then your message.",
+   "start": 301.508,
+   "end": 306.729
+  },
+  {
+   "i": 71,
+   "text": "That's why the same model can feel careful in one app, and playful in another.",
+   "start": 306.969,
+   "end": 311.565
+  },
+  {
+   "i": 72,
+   "text": "Same dials. Different opening page.",
+   "start": 311.805,
+   "end": 314.271
+  },
+  {
+   "i": 73,
+   "text": "But wait. Sometimes it does search the web. You've watched it happen.",
+   "start": 314.511,
+   "end": 318.42
+  },
+  {
+   "i": 74,
+   "text": "Here's what's really going on.",
+   "start": 318.66,
+   "end": 320.284
+  },
+  {
+   "i": 75,
+   "text": "The model writes a short piece of text that means: search for this.",
+   "start": 320.524,
+   "end": 324.379
+  },
+  {
+   "i": 76,
+   "text": "The app, an ordinary program, runs that search, and pastes the results into the document.",
+   "start": 324.619,
+   "end": 330.452
+  },
+  {
+   "i": 77,
+   "text": "Then the model does the only thing it can do. It guesses the next word, now with those pages in front of it.",
+   "start": 330.692,
+   "end": 337.492
+  },
+  {
+   "i": 78,
+   "text": "That's why answers with sources are usually more reliable.",
+   "start": 337.732,
+   "end": 341.537
+  },
+  {
+   "i": 79,
+   "text": "And it's why it can still misread a page it just fetched.",
+   "start": 341.777,
+   "end": 344.784
+  },
+  {
+   "i": 80,
+   "text": "The newest models add one more trick. You'll see a label like: thinking.",
+   "start": 345.024,
+   "end": 349.464
+  },
+  {
+   "i": 81,
+   "text": "It isn't a different machine.",
+   "start": 349.704,
+   "end": 351.26
+  },
+  {
+   "i": 82,
+   "text": "It's the same guessing, pointed at a scratch pad first.",
+   "start": 351.5,
+   "end": 354.74
+  },
+  {
+   "i": 83,
+   "text": "The model writes notes to itself, a plan, a few attempts, a check,",
+   "start": 354.98,
+   "end": 359.37
+  },
+  {
+   "i": 84,
+   "text": "and only then writes the answer you see.",
+   "start": 359.47,
+   "end": 362.043
+  },
+  {
+   "i": 85,
+   "text": "More words guessed, more time, more computing power. And often a better answer.",
+   "start": 362.283,
+   "end": 367.145
+  },
+  {
+   "i": 86,
+   "text": "Now its weak spots make sense.",
+   "start": 367.385,
+   "end": 369.282
+  },
+  {
+   "i": 87,
+   "text": "Recent news. Training stopped on a certain date, so without a search, it never read about it.",
+   "start": 369.522,
+   "end": 374.936
+  },
+  {
+   "i": 88,
+   "text": "Exact math with long numbers. It's predicting digits, not calculating, unless the app hands it a calculator.",
+   "start": 375.176,
+   "end": 382.642
+  },
+  {
+   "i": 89,
+   "text": "And the big one.",
+   "start": 382.882,
+   "end": 383.829
+  },
+  {
+   "i": 90,
+   "text": "When it doesn't know, the formula still produces a likely next word.",
+   "start": 384.069,
+   "end": 388.231
+  },
+  {
+   "i": 91,
+   "text": "There's no reliable alarm inside that says: I'm making this up.",
+   "start": 388.471,
+   "end": 392.658
+  },
+  {
+   "i": 92,
+   "text": "A smooth, confident, wrong answer comes out exactly the way a right one does.",
+   "start": 392.898,
+   "end": 398.015
+  },
+  {
+   "i": 93,
+   "text": "People call that a hallucination, and it's the whole next video.",
+   "start": 398.255,
+   "end": 402.101
+  },
+  {
+   "i": 94,
+   "text": "So is it really thinking, or only predicting?",
+   "start": 402.341,
+   "end": 405.147
+  },
+  {
+   "i": 95,
+   "text": "Honestly, researchers disagree.",
+   "start": 405.387,
+   "end": 407.378
+  },
+  {
+   "i": 96,
+   "text": "But consider what it takes to predict well.",
+   "start": 407.618,
+   "end": 409.792
+  },
+  {
+   "i": 97,
+   "text": "To guess the next line of a physics answer, it helps to have picked up some physics.",
+   "start": 410.032,
+   "end": 414.535
+  },
+  {
+   "i": 98,
+   "text": "To finish a joke, it helps to have picked up what's funny.",
+   "start": 414.775,
+   "end": 417.995
+  },
+  {
+   "i": 99,
+   "text": "Prediction was only the training exercise. What grew inside to do it is still being mapped.",
+   "start": 418.235,
+   "end": 424.04
+  },
+  {
+   "i": 100,
+   "text": "Nobody set those billions of dials by hand. Even the people who built it can't fully read them.",
+   "start": 424.28,
+   "end": 430.445
+  },
+  {
+   "i": 101,
+   "text": "So what do you do with all this? Four things.",
+   "start": 430.685,
+   "end": 433.236
+  },
+  {
+   "i": 102,
+   "text": "One. Give it the text. Paste in the document, the email, the numbers. It's far better at reading than recalling.",
+   "start": 433.476,
+   "end": 440.408
+  },
+  {
+   "i": 103,
+   "text": "Two. For facts that matter, ask for sources, and open them.",
+   "start": 440.648,
+   "end": 444.387
+  },
+  {
+   "i": 104,
+   "text": "Three. If a chat goes off the rails, start a new one. A clean page beats a cluttered one.",
+   "start": 444.627,
+   "end": 450.199
+  },
+  {
+   "i": 105,
+   "text": "Four. When the answer matters, ask twice. If two rolls of the dice disagree, be careful.",
+   "start": 450.439,
+   "end": 456.274
+  },
+  {
+   "i": 106,
+   "text": "So what really happens when you ask?",
+   "start": 456.514,
+   "end": 458.411
+  },
+  {
+   "i": 107,
+   "text": "Your words become numbers. A formula scores every possible next piece. The dice are rolled. And it repeats, hundreds of times.",
+   "start": 458.651,
+   "end": 467.537
+  },
+  {
+   "i": 108,
+   "text": "No lookup. No memory. Just a very, very good guess.",
+   "start": 467.777,
+   "end": 471.312
+  },
+  {
+   "i": 109,
+   "text": "Next video: why AI can't stop making things up, and why that's so hard to fix. Subscribe so you don't miss it.",
+   "start": 472.312,
+   "end": 479.764
+  },
+  {
+   "i": 110,
+   "text": "And tell me: now that you know this, what will you ask it differently?",
+   "start": 480.004,
+   "end": 483.889
+  }
+ ]
+}

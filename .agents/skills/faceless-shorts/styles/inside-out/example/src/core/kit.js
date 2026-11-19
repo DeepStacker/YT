@@ -229,7 +229,7 @@ export const MOUTH = [0, -272];
 /** points along the food path in local coords: mouth -> throat -> stomach top -> inside stomach */
 export const FOOD_PATH = [[0, -262], [0, -200], [-4, -80], [-12, 58]];
 
-function arm(side, pose, finger, xr) {
+function arm(side, pose, finger, xr, tee = C.shirt) {
   const sx = side, sh = [140 * sx, -170], e = [pose.e[0] * sx, pose.e[1]], h = [pose.h[0] * sx, pose.h[1]];
   const ang = Math.atan2(h[1] - e[1], h[0] - e[0]);
   if (xr) {
@@ -244,7 +244,7 @@ function arm(side, pose, finger, xr) {
     return;
   }
   line([sh, e], C.skin, 50); line([e, h], C.skin, 44);
-  line([sh, [lerp(sh[0], e[0], 0.55), lerp(sh[1], e[1], 0.55)]], C.shirt, 72);       // short sleeve
+  line([sh, [lerp(sh[0], e[0], 0.55), lerp(sh[1], e[1], 0.55)]], tee, 72);       // short sleeve
   if (finger != null) { ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(finger); rr(-11, -86, 22, 80, 11); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore(); }
   ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 34, 28, C.skin); ell(-2, -sx * 22, 15, 10, C.skin, -0.5 * sx); ctx.restore();
 }
@@ -305,7 +305,7 @@ function head(o) {
   ctx.restore();
 }
 /**
- * The hero. o = { x, y, s, arm (pose), finger (rad or null), eyes, mouth, chew, brow, smirk, frown, look (-1..1),
+ * The hero. o = { x, y, s, shirt, shirtShade (colour another character), arm (pose), finger (rad or null), eyes, mouth, chew, brow, smirk, frown, look (-1..1),
  *   xray (bool: whole body becomes x-ray, head stays normal), pulse (stomach swell 0..1),
  *   holding: [drawFn(x, y)] drawn at the right hand, inside: [x, y, rot] a gum drawn inside the body (local coords) }
  */
@@ -324,16 +324,17 @@ export function man(o) {
     rr(6, 180, 40, 440, [0, 0, 0, 30]); ctx.fillStyle = C.pantsShade; ctx.fill();
     rr(-36, -250, 72, 60, 20); ctx.fillStyle = C.skin; ctx.fill();
   }
-  arm(-1, o.armL || ARM.down, null, XR);
+  const tee = o.shirt || C.shirt, teeShade = o.shirtShade || C.shirtShade;   // shirt colour tells characters apart
+  arm(-1, o.armL || ARM.down, null, XR, tee);
   if (XR) skeletonTorso(o.pulse || 0);
   else {
-    torsoPath(); ctx.fillStyle = C.shirt; ctx.fill();
-    ctx.save(); torsoPath(); ctx.clip(); ctx.beginPath(); ctx.moveTo(95, -220); ctx.quadraticCurveTo(70, 0, 100, 220); ctx.lineTo(200, 220); ctx.lineTo(200, -220); ctx.closePath(); ctx.fillStyle = C.shirtShade; ctx.fill(); ctx.restore();
-    ctx.beginPath(); ctx.ellipse(0, -214, 46, 26, 0, 0, Math.PI); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = C.shirtShade; ctx.lineWidth = 12; ctx.stroke();
+    torsoPath(); ctx.fillStyle = tee; ctx.fill();
+    ctx.save(); torsoPath(); ctx.clip(); ctx.beginPath(); ctx.moveTo(95, -220); ctx.quadraticCurveTo(70, 0, 100, 220); ctx.lineTo(200, 220); ctx.lineTo(200, -220); ctx.closePath(); ctx.fillStyle = teeShade; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(0, -214, 46, 26, 0, 0, Math.PI); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = teeShade; ctx.lineWidth = 12; ctx.stroke();
   }
   head(o);
   const ra = o.arm || ARM.down;
-  arm(1, ra, o.finger ?? null, XR);
+  arm(1, ra, o.finger ?? null, XR, tee);
   if (o.holding) o.holding(ra.h[0] - 34, ra.h[1] - 14);
   if (o.inside) gum(o.inside[0], o.inside[1], 0.5, o.inside[2] || 0);
   ctx.restore();

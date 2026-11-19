@@ -1,0 +1,205 @@
+{
+ "style": "inside-out",
+ "lang": "en-us",
+ "engine": "emotion",
+ "emotion": "neutral",
+ "seed": 7,
+ "lead": 0.15,
+ "outro": 1.0,
+ "gap": 0.2,
+ "music": "bed",
+ "cut_from": "internet-outage",
+ "title": "5 Giants Went Down in 6 Days. Was It an Attack?",
+ "sources": [
+  "CNBC, 17 Nov 2026, 'Widespread outages hit banks, air travel, the NSA and Apple': https://www.cnbc.com/2026/11/17/apple-microsoft-faa-jpmorgan-outages.html",
+  "CBC, 'Multiple tech outages have Americans asking...' (Microsoft: network capacity upgrade; Apple: an internal update; JPMorgan: software bug; officials: no sign of a coordinated cyberattack): https://www.cbc.ca/news/world/outages-faa-banks-microsoft-nsa-are-they-related-9.7425366",
+  "FAA ground stop, 13 Nov 2026, traced to a router being installed at a contractor-run site in El Dorado, Arkansas (cause still under investigation): https://www.aerotime.aero/articles/faa-arkansas-router-upgrade-us-ground-stop/amp ; https://katv.com/news/local/el-dorado-arkansas-at-center-of-nationwide-faa-communications-breakdown-controllers-ground-stop-delays-cancellatoin-radar-installation-investigation-flights",
+  "NSA classified network outage, 17 Nov 2026, during maintenance / applying a software patch, no indication of an attack: https://www.nbcnews.com/politics/national-security/classified-nsa-network-went-no-indication-was-attack-sources-say-rcna609859 ; https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down",
+  "Microsoft 365 outage 12-13 Nov 2026: see videos/internet-outage sources",
+  "Investigations are still open; the video says what each organisation has said so far."
+ ],
+ "lines": [
+  {
+   "text": "Five giants went down in six days.",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "5 GIANTS",
+     "DOWN IN",
+     "6 DAYS"
+    ],
+    "bg": "red",
+    "hi": 2
+   }
+  },
+  {
+   "text": "Microsoft, the airlines, the banks, Apple, even the N-S-A. So, is America under attack?",
+   "beat": "tension",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "UNDER",
+     "ATTACK?"
+    ],
+    "bg": "ink",
+    "hi": 1
+   },
+   "caps": "*MICROSOFT, | THE AIRLINES, | THE BANKS, | *APPLE, | EVEN THE *NSA. | SO, IS AMERICA | UNDER *ATTACK?"
+  },
+  {
+   "text": "Here's what each one actually said.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "list",
+    "mood": "worry",
+    "kicker": "THEIR OWN EXPLANATIONS",
+    "items": [
+     {
+      "text": "Microsoft: a network upgrade",
+      "on": "upgrade"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Microsoft blamed a network upgrade.",
+   "emotion": "neutral"
+  },
+  {
+   "text": "Air traffic control stopped flights across the country, after one new router in Arkansas flooded its network.",
+   "beat": "shock",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "text": "1",
+    "sub": "new router stopped US flights",
+    "on": "router",
+    "color": "red"
+   }
+  },
+  {
+   "text": "JPMorgan blamed a software bug, and Apple blamed an internal update.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "list",
+    "mood": "worry",
+    "kicker": "THEIR OWN EXPLANATIONS",
+    "items": [
+     {
+      "text": "JPMorgan: a software bug",
+      "on": "bug"
+     },
+     {
+      "text": "Apple: an internal update",
+      "on": "internal"
+     }
+    ]
+   }
+  },
+  {
+   "text": "And the N-S-A's classified network went down while it was installing a security patch.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "NSA",
+     "THE FIX",
+     "BROKE IT"
+    ],
+    "bg": "purple",
+    "hi": 2
+   },
+   "caps": "AND THE *NSA'S | CLASSIFIED NETWORK | WENT *DOWN | WHILE IT WAS INSTALLING | A SECURITY *PATCH."
+  },
+  {
+   "text": "Do you think it's really a coincidence? Tell me in the comments.",
+   "cta": "mid",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "kind": "comment",
+    "text": "I think it's…",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "Officials say there's no sign of a coordinated attack.",
+   "emotion": "calm",
+   "scene": {
+    "type": "card",
+    "kick": "OFFICIALS SAY",
+    "title": "No sign of a coordinated attack",
+    "on": "attack"
+   }
+  },
+  {
+   "text": "But look at the pattern. Every one was a routine change, made by the company itself.",
+   "beat": "tension",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "versus",
+    "kicker": "THE PATTERN",
+    "a": {
+     "title": "A HACKER",
+     "sub": "no sign of one"
+    },
+    "b": {
+     "title": "THEIR OWN UPDATE",
+     "sub": "every single time",
+     "on": "routine",
+     "danger": true
+    }
+   }
+  },
+  {
+   "text": "The same tools that update a million machines in a minute can break them just as fast.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "versus",
+    "mood": "worry",
+    "a": {
+     "title": "ONE UPDATE",
+     "sub": "a million machines in a minute"
+    },
+    "b": {
+     "title": "ONE MISTAKE",
+     "sub": "a million machines in a minute",
+     "on": "break",
+     "danger": true
+    }
+   }
+  },
+  {
+   "text": "And that should worry you. No hacker needed.",
+   "beat": "shock",
+   "emotion": "intense",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "NO HACKER",
+     "NEEDED"
+    ],
+    "bg": "red",
+    "hi": 1
+   }
+  },
+  {
+   "text": "Our full video explains why one outage can take down half the internet. Subscribe to see how the tech you use really breaks.",
+   "cta": "end",
+   "beat": "relief",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "kind": "subscribe",
+    "next": "FULL VIDEO ON OUR CHANNEL",
+    "on": "Subscribe"
+   }
+  }
+ ]
+}

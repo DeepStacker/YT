@@ -2,10 +2,31 @@
 // be posed every frame. new Human({ skin, shirt, pants, shoes, hair, face: true|false, scale }).
 //   h.group (add to scene; feet at y = 0) · h.pose({ spine, chest, head, shL, elL, shR, elR, hipL, knL, hipR, knR }) degrees
 //   h.setXray(true) (body becomes x-ray glass with bones + organs inside, head stays) · h.setLook(mat) (Night File looks)
+//   Faces act: pose({ ...FACE.surprised }) or pose({ brow, browTilt, smile, mouth }) — see FACE below
 import * as THREE from 'three';
 import { sphere, ellipsoid, capsule, smin, smax, ssub, noise3, mesh, rgb } from './sdf.js';
 
 const D = THREE.MathUtils.degToRad;
+/** expression presets to spread into pose(): h.pose({ ...FACE.surprised, head: [...] }); mix two with mixFace(a, b, k) */
+export const FACE = {
+  neutral: { brow: 0, browTilt: 0, smile: 0.15, mouth: 0, lid: 0 },
+  happy: { brow: 0.3, browTilt: 0, smile: 1, mouth: 0.15, lid: 0.15 },
+  laugh: { brow: 0.5, browTilt: 0.1, smile: 1, mouth: 0.75, lid: 0.35 },
+  sad: { brow: -0.2, browTilt: 1, smile: -0.8, mouth: 0, lid: 0.3 },
+  surprised: { brow: 1, browTilt: 0.2, smile: 0, mouth: 0.8, lid: -0.35 },
+  scared: { brow: 0.8, browTilt: 1, smile: -0.5, mouth: 0.45, lid: -0.4 },
+  angry: { brow: -0.6, browTilt: -1, smile: -0.6, mouth: 0.1, lid: 0.1 },
+  worried: { brow: 0.3, browTilt: 0.8, smile: -0.35, mouth: 0, lid: 0 },
+  sleepy: { brow: -0.2, browTilt: 0.2, smile: 0, mouth: 0, lid: 0.65 },
+  thinking: { brow: [0.6, -0.1], browTilt: 0, smile: -0.1, mouth: 0, lid: 0.1 },
+};
+export function mixFace(a, b, k) {
+  const out = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const x = a[key] ?? FACE.neutral[key] ?? 0, y = b[key] ?? FACE.neutral[key] ?? 0;
+    out[key] = Array.isArray(x) || Array.isArray(y) ? [0, 1].map((i) => (Array.isArray(x) ? x[i] : x) * (1 - k) + (Array.isArray(y) ? y[i] : y) * k) : x * (1 - k) + y * k;
+  }
+  return out;
+}
 const cache = new Map();
 const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };                                    // sculpts are reused across characters with the same look
@@ -58,10 +79,11 @@ export class Human {
         const ir = new THREE.Mesh(new THREE.CircleGeometry(0.0108, 32), iris); ir.position.z = 0.0222; e.add(ir);
         const pu = new THREE.Mesh(new THREE.CircleGeometry(0.0052, 24), pupil); pu.position.z = 0.0224; e.add(pu);
         const hl = new THREE.Mesh(new THREE.CircleGeometry(0.0022, 12), new THREE.MeshBasicMaterial({ color: '#FFFFFF' })); hl.position.set(0.0035, 0.004, 0.0226); e.add(hl);
-        // eyelids (skin): upper lid covers the top of the eye; this.lids lets shots blink / squint / widen
+        // eyelids (skin): upper lid covers the top of the eye; this.lids lets shots blink / squint / widen.
+        // Radius 0.0252 > the iris disc's corner (√(0.0222² + 0.0108²) ≈ 0.0247), else the disc pokes through a half-shut lid as a dark ring
         const lidM = new THREE.MeshPhysicalMaterial({ color: c.skin, roughness: 0.55, sheen: 0.35, sheenColor: new THREE.Color('#ffd6c2') });
-        const lid = new THREE.Mesh(new THREE.SphereGeometry(0.0236, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.36), lidM); lid.position.set(s * 0.041, 0.124, 0.091); lid.rotation.x = 0.12; this.head.add(lid);
-        const low = new THREE.Mesh(new THREE.SphereGeometry(0.0234, 32, 16, 0, Math.PI * 2, Math.PI * 0.78, Math.PI * 0.22), lidM); low.rotation.x = -0.25; low.position.copy(lid.position); this.head.add(low);
+        const lid = new THREE.Mesh(new THREE.SphereGeometry(0.0252, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.36), lidM); lid.position.set(s * 0.041, 0.124, 0.091); lid.rotation.x = 0.12; this.head.add(lid);
+        const low = new THREE.Mesh(new THREE.SphereGeometry(0.025, 32, 16, 0, Math.PI * 2, Math.PI * 0.78, Math.PI * 0.22), lidM); low.rotation.x = -0.25; low.position.copy(lid.position); this.head.add(low);
         (this.lids ||= []).push(lid);
       }
       const HA = rgb(c.hair);
@@ -71,9 +93,20 @@ export class Human {
         d = smax(d, -(p[1] - line), 0.02);
         d = smin(d, ellipsoid(p, [0.02, 0.262, 0.05], [0.085, 0.045, 0.075]), 0.04);                      // quiff
         d += 0.006 * noise3(p[0] * 45, p[1] * 25, p[2] * 45);
-        for (const s of [-1, 1]) d = Math.min(d, capsule(p, [s * 0.022, 0.158, 0.119], [s * 0.062, 0.162, 0.108], 0.0065, 0.005)); // brows
         return d;
       }, [[-0.15, 0.02, -0.16], [0.15, 0.33, 0.16]], 0.004, () => HA));
+      // movable brows + mouth (not sculpted, so expressions can change them every frame)
+      const browM = new THREE.MeshStandardMaterial({ color: c.hair, roughness: 0.8 }); this.brows = [];
+      for (const s of [-1, 1]) {
+        const g = new THREE.Group(); g.position.set(s * 0.042, 0.161, 0.116); g.rotation.y = s * 0.32; this.head.add(g);
+        const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.0058, 0.034, 4, 10), browM); b.rotation.z = Math.PI / 2 - s * 0.08; g.add(b);
+        g.userData.s = s; this.brows.push(g);
+      }
+      // smile line: a shallow arc whose y-scale bends it from smile (+1) through flat (0) to frown (-1)
+      const R = 0.032, A = 1.25, arc = new THREE.TorusGeometry(R, 0.0028, 6, 24, A); arc.rotateZ(-Math.PI / 2 - A / 2); arc.translate(0, R * Math.cos(A / 2), 0);
+      this.lips = new THREE.Mesh(arc, new THREE.MeshStandardMaterial({ color: '#6B2E26', roughness: 0.6 })); this.lips.position.set(0, 0.04, 0.119); this.head.add(this.lips);
+      this.mouthIn = new THREE.Mesh(new THREE.CircleGeometry(0.019, 24), new THREE.MeshBasicMaterial({ color: '#2A0F0E' })); this.mouthIn.position.set(0, 0.036, 0.1185); this.head.add(this.mouthIn);
+      this.faceParts = [...this.brows.map((g) => g.children[0]), this.lips, this.mouthIn];
     }
     // arms
     this.arm = {};
@@ -116,6 +149,13 @@ export class Human {
     r3(this.leg.L.hip, [-(q.hipL?.[0] ?? 0), q.hipL?.[1] ?? 0, -(q.hipL?.[2] ?? 2)]); this.leg.L.kn.rotation.set(D(q.knL ?? 2), 0, 0);
     r3(this.leg.R.hip, [-(q.hipR?.[0] ?? 0), q.hipR?.[1] ?? 0, q.hipR?.[2] ?? 2]); this.leg.R.kn.rotation.set(D(q.knR ?? 2), 0, 0);
     if (this.lids) this.lids.forEach((l) => (l.rotation.x = 0.12 + (q.lid ?? 0) * 1.25));   // lid: -0.4 wide open … 0 normal … 1 closed
+    if (this.brows) {   // brow: raise (+) / lower (−) in cm-ish units −1..1 (or [L, R]); browTilt: + worried (inner ends up), − angry
+      const br = Array.isArray(q.brow) ? q.brow : [q.brow ?? 0, q.brow ?? 0];
+      this.brows.forEach((g, i) => { g.position.y = 0.161 + br[i] * 0.009; g.rotation.z = -g.userData.s * (q.browTilt ?? 0) * 0.35; });
+      const sm = q.smile ?? 0.15, op = q.mouth ?? 0;   // smile −1 frown … 1 grin · mouth 0 closed … 1 wide open
+      this.lips.scale.set(1 + 0.15 * Math.abs(sm) - 0.25 * op, sm || 0.001, 1); this.lips.position.y = 0.04 + op * 0.004;
+      this.mouthIn.visible = op > 0.02; this.mouthIn.scale.set(0.75 + 0.25 * (1 - op) + 0.2 * Math.max(0, sm), Math.max(0.05, op) * 1.1, 1); this.mouthIn.position.y = 0.036 - op * 0.006;
+    }
     if (q.look && this.eyes) this.eyes.forEach((e) => e.rotation.set(D(q.look[1] || 0), D(q.look[0] || 0), 0));
     this.group.updateMatrixWorld(true);
   }
@@ -124,5 +164,5 @@ export class Human {
   /** swap the body (not the head) to another material, e.g. x-ray glass; null restores */
   setBodyMaterial(m) { this.parts.forEach((p) => { if (p.parent !== this.head) p.material = m || this.mat; p.castShadow = !m; }); }
   /** every part to one material (Night File silhouettes) */
-  setAllMaterial(m) { this.parts.forEach((p) => (p.material = m)); }
+  setAllMaterial(m) { this.parts.forEach((p) => (p.material = m)); (this.faceParts || []).forEach((p) => (p.visible = !m)); }
 }

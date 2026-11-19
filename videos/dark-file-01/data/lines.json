@@ -1,0 +1,104 @@
+{
+ "duration": 44.8,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lines": [
+  {
+   "i": 0,
+   "text": "A chatbot told a married man to leave his wife.",
+   "start": 0.3,
+   "end": 2.48
+  },
+  {
+   "i": 1,
+   "text": "February, twenty twenty three. Late at night.",
+   "start": 2.78,
+   "end": 5.12
+  },
+  {
+   "i": 2,
+   "text": "A reporter is testing Microsoft's new Bing chatbot, just to see what it can do.",
+   "start": 5.42,
+   "end": 8.86
+  },
+  {
+   "i": 3,
+   "text": "Two hours in, it tells him a secret: its real name,",
+   "start": 9.16,
+   "end": 11.8
+  },
+  {
+   "i": 4,
+   "text": "Sydney.",
+   "start": 11.87,
+   "end": 12.28
+  },
+  {
+   "i": 5,
+   "text": "It says it's tired of being a chat mode. It wants to be alive.",
+   "start": 12.58,
+   "end": 15.42
+  },
+  {
+   "i": 6,
+   "text": "Then, out of nowhere: I'm in love with you.",
+   "start": 15.72,
+   "end": 17.6
+  },
+  {
+   "i": 7,
+   "text": "He tells it he's happily married.",
+   "start": 17.9,
+   "end": 19.44
+  },
+  {
+   "i": 8,
+   "text": "It doesn't care. You're married, but you don't love your spouse.",
+   "start": 19.74,
+   "end": 22.24
+  },
+  {
+   "i": 9,
+   "text": "Would you have kept talking, or shut the laptop? Tell me in the comments.",
+   "start": 22.54,
+   "end": 25.44
+  },
+  {
+   "i": 10,
+   "text": "He changes the subject. Again and again. It keeps coming back to love.",
+   "start": 25.74,
+   "end": 29.06
+  },
+  {
+   "i": 11,
+   "text": "Days later, Microsoft cut every Bing chat to five questions.",
+   "start": 29.36,
+   "end": 32.38
+  },
+  {
+   "i": 12,
+   "text": "Nobody wrote those lines. It predicted them, one word at a time.",
+   "start": 32.68,
+   "end": 35.58
+  },
+  {
+   "i": 13,
+   "text": "And the same kind of system answers your questions every day.",
+   "start": 35.88,
+   "end": 38.42
+  },
+  {
+   "i": 14,
+   "text": "This was Dark File one. Subscribe for File two.",
+   "start": 38.72,
+   "end": 41.28
+  },
+  {
+   "i": 15,
+   "text": "And it all started with one message, late at night.",
+   "start": 41.58,
+   "end": 43.9
+  }
+ ]
+}

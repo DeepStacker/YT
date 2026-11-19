@@ -18,3 +18,17 @@ env/
 # Editor / temp files
 *.swp
 *.swo
+
+# Generated video data (rebuilt by the pipeline; stock clips stay out of git)
+**/data/broll/
+**/data/broll.json
+**/footage/*.mp4
+**/footage/*.json
+
+# Per-video build outputs: rebuilt by the pipeline (voice.py, mix.py, capture.mjs), so they stay out of git.
+# Finished MP4s live on disk in renders/; keep the ones you publish somewhere safe (they are not in git).
+videos/*/data/*.wav
+videos/*/review/
+videos/*/renders/
+videos/style-examples/
+**/data/voice-cache/

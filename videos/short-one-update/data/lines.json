@@ -1,0 +1,68 @@
+{
+ "duration": 50.68,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lines": [
+  {
+   "i": 0,
+   "text": "One update. Eight and a half million computers, crashed.",
+   "start": 0.15,
+   "end": 3.528
+  },
+  {
+   "i": 1,
+   "text": "July, twenty twenty four. A security company called CrowdStrike sent out one faulty update.",
+   "start": 3.728,
+   "end": 10.355
+  },
+  {
+   "i": 2,
+   "text": "About eight and a half million Windows computers showed a blue screen, and would not start.",
+   "start": 10.555,
+   "end": 15.738
+  },
+  {
+   "i": 3,
+   "text": "Flights were grounded. Hospitals cancelled appointments.",
+   "start": 15.938,
+   "end": 19.271
+  },
+  {
+   "i": 4,
+   "text": "One insurer put the losses at more than five billion dollars, for big American companies alone.",
+   "start": 19.471,
+   "end": 25.689
+  },
+  {
+   "i": 5,
+   "text": "Were you stuck that day? Tell me in the comments what stopped working.",
+   "start": 25.889,
+   "end": 29.539
+  },
+  {
+   "i": 6,
+   "text": "Here's what you'd never guess. It wasn't a hacker.",
+   "start": 29.739,
+   "end": 32.394
+  },
+  {
+   "i": 7,
+   "text": "It was a routine change, spread by automation.",
+   "start": 32.594,
+   "end": 35.623
+  },
+  {
+   "i": 8,
+   "text": "The same tools that update a million machines in a minute can break a million machines in a minute.",
+   "start": 35.823,
+   "end": 41.511
+  },
+  {
+   "i": 9,
+   "text": "Our full video shows why one mistake can take down half the internet. Subscribe to see how the tech you use really breaks.",
+   "start": 41.711,
+   "end": 49.48
+  }
+ ]
+}

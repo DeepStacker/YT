@@ -11,7 +11,7 @@ const SHORT = /^(a|an|the|to|of|in|on|at|by|and|but|or|so|is|it|he|she|we|i|his|
 function autoChunks(ws) {
   const out = [];
   for (let i = 0; i < ws.length; i++) {
-    const w = ws[i], n = ws[i + 1], bare = w.replace(/[^A-Za-z']/g, '');
+    const w = ws[i], n = ws[i + 1], bare = w.replace(/[^\p{L}\p{M}\p{N}']/gu, '');
     if (n && SHORT.test(bare) && !/[,.!?;:]$/.test(w) && (w + n).length <= 11) { out.push([i, i + 1]); i++; } else out.push([i, i]);
   }
   return out;
@@ -24,7 +24,7 @@ export function buildCaptions(script) {
     const textWords = ln.text.split(/\s+/).filter(Boolean);
     const spoken = ws.length === textWords.length ? textWords : ws.map((w) => w.w);
     if (ln.caps) {
-      const nm = (w) => String(w).toLowerCase().replace(/[^a-z0-9']+/g, '');
+      const nm = (w) => String(w).toLowerCase().normalize('NFC').replace(/[^\p{L}\p{M}\p{N}']+/gu, '');
       let from = 0;
       ln.caps.split('|').map((c) => c.trim()).filter(Boolean).forEach((c, j) => {
         const first = nm(c.split(/\s+/)[0]);

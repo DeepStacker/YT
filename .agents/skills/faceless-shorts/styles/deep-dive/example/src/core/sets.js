@@ -34,11 +34,12 @@ export function kitchen(E) {
 
 // ═════════════════════════ X-RAY STAGE ═════════════════════════
 /** glass x-ray body material: cyan fresnel edges, transparent middle */
+// max() in the shader: |dot| can round past 1, pow(negative) = NaN, and bloom smears a NaN pixel into a black box.
 export function xrayMaterial(color = '#4FD1E8', strength = 1) {
   return new THREE.ShaderMaterial({
     uniforms: { uCol: { value: new THREE.Color(color) }, uS: { value: strength } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uCol; uniform float uS; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2); gl_FragColor = vec4(uCol * (0.06 + f * 1.6) * uS, 1.0); }',
+    fragmentShader: 'uniform vec3 uCol; uniform float uS; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(max(1.0 - abs(dot(normalize(vN), normalize(vV))), 0.0), 2.2); gl_FragColor = vec4(uCol * (0.06 + f * 1.6) * uS, 1.0); }',
   });
 }
 export function xrayStage(E) {

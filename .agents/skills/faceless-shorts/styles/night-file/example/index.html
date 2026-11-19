@@ -1,7 +1,9 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Night File 3D</title>
 <style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('fonts/NotoSansDevanagari.ttf'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Inter'; font-weight: 900; src: url('fonts/Inter-Black.otf'); }
+@font-face { font-family: 'Inter'; font-weight: 800; src: url('fonts/Inter-Black.otf'); }   /* 800 → Black too: without an 800 Latin face, 800 text matches only the Devanagari face and Latin falls back to serif */
 @font-face { font-family: 'FreeMono'; font-weight: 700; src: url('fonts/FreeMonoBold.ttf'); }
 html, body { margin: 0; background: #111; height: 100%; } body { display: flex; align-items: center; justify-content: center; }
 #cv { display: block; height: 100vh; width: auto; } body.capture #cv { height: auto; } #gl { display: none; }

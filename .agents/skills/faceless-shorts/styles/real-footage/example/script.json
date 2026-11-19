@@ -1,0 +1,139 @@
+{
+  "style": "real-footage",
+ "title": "What Happens To Your Brain If You Scroll In Bed? (Real Footage example)",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.35,
+ "outro": 1.0,
+ "gap": 0.24,
+ "music": "tension",
+ "sources": [
+  "Chang, Aeschbach, Duffy & Czeisler (2015), 'Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness', PNAS 112(4):1232-1237, https://pmc.ncbi.nlm.nih.gov/articles/PMC4313797 (melatonin suppressed ~55%, melatonin onset ~1.5 h later, longer to fall asleep, less REM, less alert next morning)",
+  "Neuroscience News, 'Light Emitting E-Readers before Bedtime Can Adversely Impact Sleep', https://neurosciencenews.com/ebook-light-circadian-rhythm-1652/ (summary of the same study)",
+  "Sleep Foundation, 'Blue light: what it is and how it affects sleep', https://www.sleepfoundation.org/bedroom-environment/blue-light (blue light holds back melatonin and signals daytime; switch off screens well before bed)"
+ ],
+ "lines": [
+  {
+   "text": "What happens to your brain if you scroll your phone in bed?",
+   "caps": "What *happens to | your *brain | if you *scroll | in *bed?",
+   "clip": "person scrolling phone in bed at night"
+  },
+  {
+   "text": "Well, as it gets dark, your brain starts making melatonin,",
+   "caps": "As it gets *dark | your brain *makes | *melatonin",
+   "clip": "dark bedroom night window",
+   "show": [
+    {
+     "label": "MELATONIN",
+     "on": "melatonin",
+     "x": 540,
+     "y": 420,
+     "tx": 540,
+     "ty": 420
+    }
+   ]
+  },
+  {
+   "text": "the hormone that tells your body it's time to sleep.",
+   "caps": "the *sleep | *hormone",
+   "clip": "woman yawning sleepy in bed",
+   "show": [
+    {
+     "pill": "SLEEP HORMONE",
+     "on": "sleep",
+     "color": "#C7A4FF"
+    }
+   ]
+  },
+  {
+   "text": "But your phone screen blasts out blue light,",
+   "caps": "But your *phone | blasts *out | *blue light",
+   "clip": "phone screen glowing in the dark",
+   "show": [
+    {
+     "pill": "BLUE LIGHT",
+     "on": "blue",
+     "color": "#6FB2FF"
+    }
+   ]
+  },
+  {
+   "text": "and special cells in your eyes read that as daytime.",
+   "caps": "special *cells | in your *eyes | *read that | as *daytime",
+   "clip": "close up eye reflection phone screen",
+   "show": [
+    {
+     "pill": "DAYTIME?",
+     "on": "daytime"
+    }
+   ]
+  },
+  {
+   "text": "So your brain hits the brakes on melatonin,",
+   "caps": "So your *brain | hits the *brakes",
+   "clip": "man awake in bed at night",
+   "show": [
+    {
+     "pill": "MELATONIN ↓",
+     "on": "brakes",
+     "color": "#FF5A5A"
+    }
+   ]
+  },
+  {
+   "text": "and in one study, it kicked in about an hour and a half late.",
+   "caps": "in one *study | it *kicked in | *90 minutes | *late",
+   "clip": "clock at night",
+   "show": [
+    {
+     "pill": "+1.5 HOURS",
+     "on": "late",
+     "color": "#FF8A8A"
+    }
+   ]
+  },
+  {
+   "text": "Meanwhile, every new video feeds your brain something fresh,",
+   "caps": "every new *video | feeds your *brain | something *fresh",
+   "clip": "scrolling social media feed phone"
+  },
+  {
+   "text": "keeping it wide awake when it should be winding down.",
+   "caps": "*keeping it | *wide awake | winding *down",
+   "clip": "man staring at phone in dark room",
+   "show": [
+    {
+     "pill": "WIDE AWAKE",
+     "on": "wide"
+    }
+   ]
+  },
+  {
+   "text": "So you fall asleep later, sleep lighter, and wake up groggy.",
+   "caps": "fall asleep *later | sleep *lighter | wake up *groggy",
+   "clip": "tired man waking up morning alarm",
+   "show": [
+    {
+     "pill": "SLEEP LATER",
+     "on": "later",
+     "color": "#FF8A8A"
+    },
+    {
+     "pill": "SLEEP LIGHTER",
+     "on": "lighter",
+     "color": "#FFB347"
+    },
+    {
+     "pill": "GROGGY",
+     "on": "groggy"
+    }
+   ]
+  },
+  {
+   "text": "Which is why your phone should go to bed before you do.",
+   "caps": "Which is *why | your *phone | goes to *bed | *first",
+   "gap": 0.2,
+   "clip": "putting phone down on nightstand"
+  }
+ ]
+}

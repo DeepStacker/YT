@@ -57,6 +57,26 @@ export function houseNight() {
   for (let i = 0; i < 7; i++) { const tr = new THREE.Mesh(new THREE.ConeGeometry(0.9, 3 + (i % 3), 8), std('#080B12', 0.9)); tr.position.set(-9 + i * 3 + (i > 2 ? 5 : 0), 1.6 + (i % 3) / 2, -9 - (i % 2) * 2); scene.add(tr); }
   return { scene, update() {} };
 }
+/** a dark study: desk, chair, a laptop whose screen is the ONLY light (red = the subject, e.g. a chatbot), a faint
+ * night window. Person sits at (0, 0, -1.3) facing -z (rotation.y = PI). update(t, { glow: 0..2, lid: 0..1 (1 = open) }) */
+export function deskNight() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#040508'); scene.fog = new THREE.Fog('#040508', 3, 9);
+  scene.add(box(8, 0.1, 8, std('#14161C', 0.9), 0, -0.05, -2), box(8, 3, 0.1, std('#1A1E28', 0.9), 0, 1.5, -3.2));
+  const wood = std('#2A211C', 0.7); scene.add(box(1.7, 0.05, 0.75, wood, 0, 0.74, -2.15), box(0.06, 0.72, 0.7, wood, -0.8, 0.36, -2.15), box(0.06, 0.72, 0.7, wood, 0.8, 0.36, -2.15));
+  const chairM = std('#181B22', 0.8); scene.add(box(0.5, 0.06, 0.5, chairM, 0, 0.6, -1.2), box(0.5, 0.6, 0.06, chairM, 0, 0.92, -0.93));
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.2), new THREE.MeshBasicMaterial({ color: '#0E1830' })); win.position.set(-1.6, 1.7, -3.14); scene.add(win);
+  const caseM = std('#2B2F38', 0.4, { metalness: 0.6 }); scene.add(box(0.52, 0.02, 0.36, caseM, 0, 0.775, -2.0));
+  const lid = new THREE.Group(); lid.position.set(0, 0.785, -2.18); scene.add(lid);
+  const back = box(0.52, 0.34, 0.015, caseM, 0, 0.17, -0.008); lid.add(back);
+  const glowM = new THREE.MeshStandardMaterial({ color: '#1A0302', emissive: '#E4322B', emissiveIntensity: 1.6, roughness: 0.4 });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.3), glowM); screen.position.set(0, 0.17, 0.001); lid.add(screen);
+  const sl = new THREE.PointLight('#FF4A3A', 3, 4, 1.4); sl.position.set(0, 0.95, -1.85); scene.add(sl);
+  scene.add(new THREE.HemisphereLight('#26304A', '#050608', 0.35));
+  return { scene, screen, update(t, o = {}) {
+    const g = o.glow ?? 1, open = o.lid ?? 1; lid.rotation.x = -0.28 - (1 - open) * 1.29;
+    glowM.emissiveIntensity = 1.6 * g * open; sl.intensity = 3 * g * open;
+  } };
+}
 /** a cork case wall with pinned photos (canvas textures) and red string */
 export function caseWall(photos) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#0A0806');

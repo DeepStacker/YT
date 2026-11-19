@@ -9,8 +9,9 @@ const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
 
-function draw(t) {
+function draw(t, captions = true) {   // captions = false: the clean picture (thumbnails)
   t = clamp(t, 0, T.dur - 1e-4);
+  ctx.reset(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';   // every frame starts from the same canvas state, so a frame never depends on which frame was drawn before it (frames render in parallel)
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
@@ -27,12 +28,12 @@ function draw(t) {
   // fade from / to black on the first and last 0.25 s
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.35));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
+  if (captions) drawCaption(t);
 }
 
 (async () => {
   try {
-    await document.fonts.load('900 100px Inter'); await document.fonts.load('700 100px Caladea');
+    await Promise.all([...document.fonts].map((f) => f.load()));   // every declared face is ready before the first frame: none is drawn with a fallback font
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     buildCaptions(script);

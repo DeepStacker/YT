@@ -1,0 +1,74 @@
+{
+ "duration": 41.405,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Your last AI question used five drops of water.",
+   "start": 0.15,
+   "end": 3.791
+  },
+  {
+   "i": 1,
+   "text": "That's Google's own number for one text prompt.",
+   "start": 3.991,
+   "end": 6.554
+  },
+  {
+   "i": 2,
+   "text": "So why did one Google site use about a third of a small city's water?",
+   "start": 6.754,
+   "end": 11.471
+  },
+  {
+   "i": 3,
+   "text": "Because the cloud is a building, full of chips that turn electricity into heat.",
+   "start": 11.671,
+   "end": 16.348
+  },
+  {
+   "i": 4,
+   "text": "The cheapest way to cool them is evaporation,",
+   "start": 16.548,
+   "end": 19.138
+  },
+  {
+   "i": 5,
+   "text": "and evaporated water is gone for good.",
+   "start": 19.698,
+   "end": 22.142
+  },
+  {
+   "i": 6,
+   "text": "Is a data center being built near you? Tell me in the comments.",
+   "start": 22.342,
+   "end": 25.895
+  },
+  {
+   "i": 7,
+   "text": "Here's the part nobody counts.",
+   "start": 26.095,
+   "end": 27.892
+  },
+  {
+   "i": 8,
+   "text": "The power plant that feeds the building often uses even more water.",
+   "start": 28.092,
+   "end": 32.358
+  },
+  {
+   "i": 9,
+   "text": "So your prompts aren't the problem. Where the building goes is.",
+   "start": 32.558,
+   "end": 35.987
+  },
+  {
+   "i": 10,
+   "text": "The full eight minute story is on our channel. Follow for the next one.",
+   "start": 36.187,
+   "end": 40.205
+  }
+ ]
+}

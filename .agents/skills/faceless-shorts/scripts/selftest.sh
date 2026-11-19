@@ -15,10 +15,11 @@ for d in "$SKILL"/styles/*/; do
     cd "$P" || exit 1; echo "== $s"
     if [ $VOICE = 1 ]; then "$PY" "$SKILL/scripts/voice.py" . && "$PY" "$SKILL/scripts/words.py" . || exit 1
     else "$PY" "$SKILL/scripts/estimate.py" . || exit 1; fi
-    node tools/capture.mjs check | tee review/check.txt; grep -q "CHECK OK" review/check.txt || exit 1
-    node tools/capture.mjs cues && "$PY" tools/mix.py . || exit 1
-    node tools/capture.mjs sheet review/all.jpg 1 8 || exit 1
-    node tools/capture.mjs video renders/selftest.mp4 2 6 --draft || exit 1
+    if [ "$s" = real-footage ]; then "$PY" "$SKILL/scripts/footage.py" . placeholder && "$PY" "$SKILL/scripts/footage.py" . build || exit 1; fi
+    node "$SKILL/tools/capture.mjs" check | tee review/check.txt; grep -q "CHECK OK" review/check.txt || exit 1
+    node "$SKILL/tools/capture.mjs" cues && "$PY" "$SKILL/tools/mix.py" . || exit 1
+    node "$SKILL/tools/capture.mjs" sheet review/all.jpg 1 8 || exit 1
+    node "$SKILL/tools/capture.mjs" video renders/selftest.mp4 2 6 --draft || exit 1
   ) >> "$LOG" 2>&1
   M="$P/renders/selftest.mp4"
   if [ -f "$M" ]; then

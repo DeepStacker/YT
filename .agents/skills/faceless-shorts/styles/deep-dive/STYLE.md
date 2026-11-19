@@ -3,7 +3,7 @@
 Real 3D, rendered in the browser with three.js: sculpted stylized people in warm sunlit sets, glowing x-ray cutaways,
 camera journeys through blood vessels, shallow focus, a camera that never stops moving. Curious, shocking, satisfying.
 Example: `example/` = **WHAT HAPPENS IF YOU HOLD YOUR BREATH?** (37 s, 11 shots). Style sheet: `style-sheet.png`
-(regenerate it by opening `example/sheet.html` through `node tools/capture.mjs preview`).
+(regenerate it by opening `example/sheet.html` through `node SKILL/tools/capture.mjs preview`).
 
 ## 1. The look (rules)
 - **Three worlds, and every video moves between them:** (A) the real world: a person in a warm, sunlit set (kitchen),
@@ -29,8 +29,9 @@ Example: `example/` = **WHAT HAPPENS IF YOU HOLD YOUR BREATH?** (37 s, 11 shots)
 |---|---|
 | `core/engine.js` | `makeEngine(canvas, { w, h, samples })` → `E.render(scene, cam, look)`: ACES tone, soft shadows, room environment light, depth of field, bloom, vignette + grain. `look = { focus, aperture, maxblur, bloom, bloomThreshold, exposure, vignette, grain, warm }`. `lightRig(scene, {...})`, `camera(fov)` |
 | `core/sdf.js` | sculpting: `sphere, ellipsoid, capsule, rbox, torus, smin/smax/ssub, noise3`, `mesh(sdf, bounds, step, colorFn)` (surface nets → smooth BufferGeometry with vertex colours). Use it for any new organ, prop or set piece so everything shares the soft clay look |
-| `core/human.js` | `new Human(look)`: `.group` (feet at y 0, faces +z), `.pose({ spine, head, shL, elL, shR, elR, hipL, knL, hipR, knR, lid, look })` (degrees; lid -0.4 wide … 1 closed), `.walk(phase, amt)`, `.setBodyMaterial(m)` (x-ray), `.parts[0]` = torso (scale it to breathe), `.spine` (attach insides), `.hips.position.y` (sit: 0.66 + hips 88°, knees 88°) |
+| `core/human.js` | `new Human(look)`: `.group` (feet at y 0, faces +z), `.pose({ spine, head, shL, elL, shR, elR, hipL, knL, hipR, knR, lid, look, brow, browTilt, smile, mouth })` (degrees; lid -0.4 wide … 1 closed; brow -1..1 or [L, R]; browTilt + worried / − angry; smile −1..1; mouth 0..1 open). Expressions: `pose({ ...FACE.surprised })` (neutral, happy, laugh, sad, surprised, scared, angry, worried, sleepy, thinking), `mixFace(a, b, k)`; `.walk(phase, amt)`, `.setBodyMaterial(m)` (x-ray), `.parts[0]` = torso (scale it to breathe), `.spine` (attach insides), `.hips.position.y` (sit: 0.66 + hips 88°, knees 88°) |
 | `core/sets.js` | `kitchen(E)`, `xrayStage(E)`, `vessel(E)` (`.update(t, camZ, co2, dark)`), `xrayMaterial(color)`, `insides()` → `{ group, stomach, heart, lungs }` |
+| `core/bedtime.js` | (from *phone-before-bed*) `bedroom(E)` moonlit bedroom with `.morning(k)` (0 night … 1 warm sun), `BED.hips` to sit someone up in bed; `phone(scene)` → `.setFeed(scroll, on)` live scrolling feed + screen light, `holdPhone(h, P, facePoint)`; `beam(scene)` volumetric light ray `.set(a, b, opacity)`; `xrayHead(h)` on an all-x-ray Human → brain, pineal gland, light-sensing eyes + optic nerves, hormone specks `.set({ t, mel, flow, fade, brainGlow, retina, signal })`; `headPoint(h, [x,y,z])` |
 | `core/look2d.js` | 2D layer over the 3D: `caption`, `label(text, x, y, tx, ty, scale)`, `pill(text, x, y, scale, colour)`, `warning(x, y, s)`, `blackout(k)` |
 | `src/shots.js` | the per-video file. `screen(vec3, cam)` gives the 2D point of a 3D spot (aim labels at organs) |
 | `src/main.js` | renders the 3D frame into the hidden `#gl` canvas, copies it to `#cv`, then 2D + captions |
@@ -52,6 +53,11 @@ without one (or a cloud sandbox) render with `SOFTWARE_GL=1 QS='&res=0.6&aa=0&sh
 ~30 min for a 37 s short) and check with `sheet ... 1` (one frame per second) before the full render.
 
 ## 6. QA pitfalls we've hit
+- Portrait frames are narrow (~0.3 m wide at 1 m with fov 30): two things side by side need the camera 2-3 m away, or
+  line them up in depth (one in the foreground, one behind).
+- A light held near a face (phone, candle) blows it out white: keep such point lights ≤ 0.1 and ~0.2 m in front of the source.
+- Something handed from A to B should travel *in the hand* (attach it every frame), never fly on its own.
+- A GLSL `pow()` of a negative number is NaN, and bloom smears one NaN pixel into a black box: clamp with `max(…, 0.0)`.
 - A camera inside a light's glow cone washes the frame flat (cones are volumetric meshes): keep cameras out of them.
 - Seat backs / props between camera and subject: keep the camera in clear space (centre of an aisle).
 - Overlays on faces: check every frame where a pill or warning appears.

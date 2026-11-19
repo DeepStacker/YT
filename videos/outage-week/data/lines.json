@@ -1,0 +1,326 @@
+{
+ "duration": 216.44,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lines": [
+  {
+   "i": 0,
+   "text": "In six days, Microsoft, air traffic control, JPMorgan, Apple, and the N-S-A all went down.",
+   "start": 0.3,
+   "end": 5.84
+  },
+  {
+   "i": 1,
+   "text": "And a lot of people are asking the same question.",
+   "start": 6.08,
+   "end": 8.06
+  },
+  {
+   "i": 2,
+   "text": "Is someone attacking America's technology?",
+   "start": 8.3,
+   "end": 10.3
+  },
+  {
+   "i": 3,
+   "text": "In this video: what actually broke at each one, the security flaw that may tie some of it together, and why this keeps happening.",
+   "start": 10.54,
+   "end": 16.12
+  },
+  {
+   "i": 4,
+   "text": "It started on November twelfth.",
+   "start": 16.36,
+   "end": 18.56
+  },
+  {
+   "i": 5,
+   "text": "Microsoft's Outlook and Teams went down for hours, for millions of people.",
+   "start": 18.8,
+   "end": 22.22
+  },
+  {
+   "i": 6,
+   "text": "Microsoft's early explanation: a flaw that came in with an earlier network upgrade, set off by a later change.",
+   "start": 22.46,
+   "end": 26.84
+  },
+  {
+   "i": 7,
+   "text": "Email servers failed their health checks, so the system took them out of service, and the ones left were overloaded.",
+   "start": 27.08,
+   "end": 32.06
+  },
+  {
+   "i": 8,
+   "text": "The safety system ended up spreading the failure.",
+   "start": 32.3,
+   "end": 34.78
+  },
+  {
+   "i": 9,
+   "text": "The next day, air traffic control across America lost its communications.",
+   "start": 35.02,
+   "end": 38.4
+  },
+  {
+   "i": 10,
+   "text": "The Federal Aviation Administration ordered a nationwide ground stop.",
+   "start": 38.64,
+   "end": 41.96
+  },
+  {
+   "i": 11,
+   "text": "Investigators traced it to a radio site in El Dorado, Arkansas.",
+   "start": 42.2,
+   "end": 45.12
+  },
+  {
+   "i": 12,
+   "text": "A contractor was moving that site from copper wire to fiber, and installing a new router.",
+   "start": 45.36,
+   "end": 49.84
+  },
+  {
+   "i": 13,
+   "text": "According to the agency's chief, that router flooded the network for about forty five minutes.",
+   "start": 50.08,
+   "end": 54.18
+  },
+  {
+   "i": 14,
+   "text": "Thousands of flights were disrupted, and both routers are now being tested in a lab.",
+   "start": 54.42,
+   "end": 57.8
+  },
+  {
+   "i": 15,
+   "text": "It wasn't the first time. In September twenty twenty five, a failure on the same contractor's network stopped flights at Dallas for about five hours.",
+   "start": 58.04,
+   "end": 64.26
+  },
+  {
+   "i": 16,
+   "text": "On Monday, November sixteenth, customers of Chase, America's biggest bank, saw their transactions slow down, and the bank blamed a software bug.",
+   "start": 64.5,
+   "end": 71.62
+  },
+  {
+   "i": 17,
+   "text": "Apple had its own outage, and blamed an internal update.",
+   "start": 71.86,
+   "end": 74.74
+  },
+  {
+   "i": 18,
+   "text": "Then, on Tuesday, the N-S-A's highly classified communications network went down.",
+   "start": 74.98,
+   "end": 79.44
+  },
+  {
+   "i": 19,
+   "text": "The agency called it temporary degradation during scheduled maintenance.",
+   "start": 79.68,
+   "end": 82.56
+  },
+  {
+   "i": 20,
+   "text": "And the Director of National Intelligence said why: the agency was applying a patch for major software flaws found last month.",
+   "start": 82.8,
+   "end": 88.2
+  },
+  {
+   "i": 21,
+   "text": "Did any of these outages hit you this week? Tell me in the comments what stopped working.",
+   "start": 88.44,
+   "end": 92.48
+  },
+  {
+   "i": 22,
+   "text": "So which flaws were found last month?",
+   "start": 92.72,
+   "end": 94.34
+  },
+  {
+   "i": 23,
+   "text": "On October twenty first, the makers of PHP, the software behind a huge share of the world's websites, rushed out emergency fixes.",
+   "start": 94.58,
+   "end": 100.36
+  },
+  {
+   "i": 24,
+   "text": "Two flaws in PHP could let an attacker run their own code on a server, without logging in.",
+   "start": 100.6,
+   "end": 104.74
+  },
+  {
+   "i": 25,
+   "text": "And they were found with help from artificial intelligence.",
+   "start": 104.98,
+   "end": 107.12
+  },
+  {
+   "i": 26,
+   "text": "One researcher used an Open A-I model, and a team at Wiz, owned by Google's parent company, used A-I tools too.",
+   "start": 107.36,
+   "end": 112.1
+  },
+  {
+   "i": 27,
+   "text": "One security company counted more than twenty two million exposed servers.",
+   "start": 112.34,
+   "end": 116.12
+  },
+  {
+   "i": 28,
+   "text": "Reports tie the N-S-A's emergency patching to these flaws.",
+   "start": 116.36,
+   "end": 119.5
+  },
+  {
+   "i": 29,
+   "text": "So a flaw found with artificial intelligence may have set off the patch that took down a spy agency's network.",
+   "start": 119.74,
+   "end": 124.54
+  },
+  {
+   "i": 30,
+   "text": "So, is all of this an attack?",
+   "start": 124.78,
+   "end": 126.6
+  },
+  {
+   "i": 31,
+   "text": "Officials say they've found no sign of a coordinated cyberattack, and no evidence linking the outages.",
+   "start": 126.84,
+   "end": 131.0
+  },
+  {
+   "i": 32,
+   "text": "But look at what each one said.",
+   "start": 131.24,
+   "end": 132.42
+  },
+  {
+   "i": 33,
+   "text": "An upgrade, a router, a bug, an update, and a patch.",
+   "start": 132.66,
+   "end": 135.38
+  },
+  {
+   "i": 34,
+   "text": "Every one was a change the organization made to itself.",
+   "start": 135.62,
+   "end": 138.06
+  },
+  {
+   "i": 35,
+   "text": "Here's the uncomfortable truth. Most big outages aren't attacks. They're changes.",
+   "start": 138.3,
+   "end": 142.34
+  },
+  {
+   "i": 36,
+   "text": "Modern systems are updated constantly, mostly by automation.",
+   "start": 142.58,
+   "end": 145.46
+  },
+  {
+   "i": 37,
+   "text": "The same tools that update a million machines in a minute can break a million machines in a minute.",
+   "start": 145.7,
+   "end": 149.96
+  },
+  {
+   "i": 38,
+   "text": "And everything depends on everything else: a router in Arkansas, a server in a data center, a login shared by millions.",
+   "start": 150.2,
+   "end": 155.94
+  },
+  {
+   "i": 39,
+   "text": "When one piece fails, safety systems kick in, and sometimes they make it worse, like Microsoft's health checks did.",
+   "start": 156.18,
+   "end": 161.08
+  },
+  {
+   "i": 40,
+   "text": "And there's a new pressure. A-I is helping people find security flaws faster than ever.",
+   "start": 161.32,
+   "end": 165.72
+  },
+  {
+   "i": 41,
+   "text": "Every flaw found means a patch. Every patch is a change. And every change is a chance to break something.",
+   "start": 165.96,
+   "end": 171.12
+  },
+  {
+   "i": 42,
+   "text": "So we may be heading into a time of more patches, done faster, under more pressure.",
+   "start": 171.36,
+   "end": 174.9
+  },
+  {
+   "i": 43,
+   "text": "So what can you do?",
+   "start": 175.14,
+   "end": 176.1
+  },
+  {
+   "i": 44,
+   "text": "One. Keep a backup way to pay: a card and a little cash, not just one app.",
+   "start": 176.34,
+   "end": 180.2
+  },
+  {
+   "i": 45,
+   "text": "Two. Keep your important contacts and documents somewhere offline.",
+   "start": 180.44,
+   "end": 183.42
+  },
+  {
+   "i": 46,
+   "text": "Three. If you run a website, update PHP now. The fixes have been out since October.",
+   "start": 183.66,
+   "end": 188.58
+  },
+  {
+   "i": 47,
+   "text": "Four. If you run systems, roll out changes slowly, to a few machines first, and test your backups.",
+   "start": 188.82,
+   "end": 193.5
+  },
+  {
+   "i": 48,
+   "text": "So, was it an attack? So far, the evidence says no.",
+   "start": 193.74,
+   "end": 196.98
+  },
+  {
+   "i": 49,
+   "text": "It was something more ordinary, and maybe more worrying: the systems we rely on, breaking themselves.",
+   "start": 197.22,
+   "end": 201.64
+  },
+  {
+   "i": 50,
+   "text": "The investigations are still open, and I'll update you if that changes.",
+   "start": 201.88,
+   "end": 204.64
+  },
+  {
+   "i": 51,
+   "text": "To see how this all fits together, watch our full video on why one outage can take down half the internet. And subscribe, so you know what's really happening behind the tech you use.",
+   "start": 204.88,
+   "end": 212.22
+  },
+  {
+   "i": 52,
+   "text": "And tell me: which outage this week hit you hardest?",
+   "start": 212.46,
+   "end": 214.7
+  }
+ ]
+}

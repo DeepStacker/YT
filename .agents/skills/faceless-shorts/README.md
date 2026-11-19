@@ -10,6 +10,11 @@ word-synced captions, animation, sound effects and music, rendered to MP4. No AI
 4. **Stick Story**: stick-figure survival steps. Example: *What if the power went out for 3 days?*
 5. **Paper Atlas**: history in cut paper and maps. Example: *How one bakery burned down London*.
 6. **Tall Tale 3D**: funny true stories, flat 2D cartoon people in a sunny 3D world. Example: *The girl who was mailed to grandma*.
+7. **Real Footage**: real video clips from free stock libraries (Pexels/Pixabay, free key), cut to the narration. Example: *What happens to your brain if you scroll in bed?*
+
+**Also:** any language (Kokoro: English, Spanish, French, Hindi, Italian, Portuguese, Japanese, Mandarin; the optional
+emotion engine: 23 languages), an optional emotional voice (Chatterbox, local, `setup.sh --emotion`), thumbnails with a
+title, `.srt`/`.vtt` closed captions and a transcript (`scripts/deliver.py`), and acting faces in the 3D styles.
 
 **How it works**
 script.json → Kokoro voice (local, free) → Whisper word timings (local, free) → shots drawn in code, each cut and caption
@@ -26,7 +31,8 @@ voice and Whisper models. Claude installs what's missing.
 and `bash scripts/selftest.sh` (prints "SELFTEST PASSED"). Start a new session and ask:
 "Make a Deep Dive 3D short: what happens if you crack your knuckles?"
 
-**Layout:** `SKILL.md` (what Claude follows) · `scripts/` (setup, selftest, new_video, voice, words, estimate) ·
+**Layout:** `SKILL.md` (what Claude follows) · `scripts/` (setup, selftest, new_video, voice, words, estimate, footage, engage, deliver) ·
+`tools/` (capture.mjs, mix.py: shared by every video) ·
 `styles/<style>/` (`style-sheet.png`, `STYLE.md`, `example/` = a complete project that renders as-is).
 
 **Licenses:** the code, stories, drawings and sound are original and free to use in your videos. Inter font: SIL Open Font

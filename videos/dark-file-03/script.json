@@ -1,0 +1,104 @@
+{
+ "style": "night-file",
+ "title": "The Airline Blamed Its Own Chatbot",
+ "engine": "emotion",
+ "emotion": "calm",
+ "seed": 7,
+ "lead": 0.3,
+ "gap": 0.3,
+ "outro": 0.6,
+ "music": "tension",
+ "loop": "the last line ('...how this one started.') runs straight into the first line, so a replay sounds continuous",
+ "sources": [
+  "Moffatt v. Air Canada, 2024 BCCRT 149 (BC Civil Resolution Tribunal, 14 Feb 2024): after a grandmother's death the applicant asked Air Canada's website chatbot about bereavement fares; it said a reduced fare could be claimed retroactively (within 90 days of the ticket being issued), while the airline's bereavement page said not after travel; Air Canada argued it could not be held liable for information provided by its chatbot, which the member said suggests the chatbot is 'a separate legal entity that is responsible for its own actions' and called 'a remarkable submission'; Air Canada was ordered to pay C$812.02 (damages, interest, fees): https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do",
+  "Reporting: Times Colonist https://www.timescolonist.com/local-news/air-canada-responsible-for-errors-by-chatbot-civil-resolution-tribunal-rules-8320420 ; CBS News https://www.cbsnews.com/news/aircanada-chatbot-discount-customer ; CTV https://guelph.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake ; Kiplinger https://www.kiplinger.com/personal-finance/travel/air-canada-to-pay-a-partial-refund-for-chatbot-error",
+  "The chat window is a labelled reconstruction, not the real transcript; the receipt, the cards and the room are illustrations."
+ ],
+ "lines": [
+  {
+   "text": "An airline argued it wasn't liable for its own chatbot.",
+   "caps": "An airline said | it wasn't *liable | for its own *chatbot.",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "In twenty twenty two, a man's grandmother died.",
+   "caps": "*2022. | His grandmother *died.",
+   "emotion": "calm"
+  },
+  {
+   "text": "Flying to her funeral, he asked the airline's chatbot about a discount for grieving families.",
+   "caps": "Flying to her *funeral, | he asked the *chatbot | about a *discount | for grieving families.",
+   "emotion": "calm"
+  },
+  {
+   "text": "It said: pay full price now, and claim the discount back later.",
+   "caps": "Pay full price *now. | Claim it back *later.",
+   "beat": "tension",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "He paid in full, then asked for the discount back. The airline said no.",
+   "caps": "He paid in *full. | He asked for it back. | The airline said *no.",
+   "beat": "shock",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "Its real policy said you can't claim it after you travel.",
+   "caps": "The real *policy: | not after | you *travel.",
+   "emotion": "neutral"
+  },
+  {
+   "text": "Has a company ever refused you like this? Tell me in the comments.",
+   "caps": "Has a company | ever *refused you? | Tell me in the *comments.",
+   "cta": "mid",
+   "emotion": "neutral"
+  },
+  {
+   "text": "So he took the airline to a tribunal.",
+   "caps": "So he took them | to a *tribunal.",
+   "emotion": "dramatic",
+   "beat": "tension"
+  },
+  {
+   "text": "And Air Canada argued it couldn't be held liable for what its chatbot said.",
+   "caps": "The airline argued | it wasn't *liable | for its *chatbot.",
+   "beat": "surprise",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "The tribunal member called that a remarkable submission.",
+   "caps": "The tribunal called it | a *remarkable | submission.",
+   "emotion": "intense"
+  },
+  {
+   "text": "In February twenty twenty four, the airline was ordered to pay him about eight hundred Canadian dollars.",
+   "caps": "*February 2024. | The airline must *pay | about *C$800.",
+   "beat": "relief",
+   "emotion": "neutral"
+  },
+  {
+   "text": "Its website, its chatbot, its responsibility.",
+   "caps": "Its *website. | Its *chatbot. | Its *responsibility.",
+   "emotion": "calm"
+  },
+  {
+   "text": "So the next time a chatbot promises you something, take a screenshot.",
+   "caps": "When a chatbot | *promises you something, | take a *screenshot.",
+   "beat": "tension",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "This was Dark File three. Subscribe for File four.",
+   "caps": "Dark File *three. | *Subscribe for File *four.",
+   "cta": "end",
+   "emotion": "neutral"
+  },
+  {
+   "text": "And never forget how this one started.",
+   "caps": "Never forget | how this one *started.",
+   "emotion": "dramatic"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "style": "night-file",
+ "title": "GTA 6 Was Leaked From a Hotel Room With a TV Stick",
+ "engine": "emotion",
+ "emotion": "calm",
+ "seed": 7,
+ "lead": 0.3,
+ "gap": 0.3,
+ "outro": 0.6,
+ "music": "tension",
+ "loop": "the last line ('...from one hotel room.') runs straight into the first line, so a replay sounds continuous",
+ "sources": [
+  "Engadget, 18 Sept 2022, 'Massive Grand Theft Auto VI leak' (90 videos from a test build posted to GTAForums by 'teapotuberhacker', after access to a Rockstar employee's Slack account; threatened to release source code and assets): https://www.engadget.com/rockstar-grand-theft-auto-6-leak-155755703.html",
+  "Engadget, 25 Aug 2023, 'GTA VI hacker leaked footage using a Fire TV Stick in a budget UK hotel room' (on bail, moved to a Travelodge after being doxxed, no internet access allowed; Fire TV Stick, smartphone, keyboard and mouse; announced himself in Rockstar's Slack; convicted of hacking Rockstar, Uber and Revolut; unfit to stand trial): https://www.engadget.com/gta-vi-hacker-leaked-footage-using-a-fire-tv-stick-in-a-budget-uk-hotel-room-121548381.html",
+  "Engadget, 21 Dec 2023, per the BBC (indefinite hospital order; assessment said he still intended to return to cybercrime; Rockstar said the hack cost $5 million and thousands of hours of staff time): https://www.engadget.com/gta-6-hacker-is-sentenced-to-an-indefinite-hospitalization-194251395.html",
+  "VGC, Dec 2023, GTA 6 hacker sentenced to an indefinite hospital order: https://videogameschronicle.com/news/gta-6-hacker-sentenced-to-an-indefinite-hospital-order",
+  "Detroit News, 18 Nov 2026, GTA 6 release on 19 Nov 2026 for PS5 and Xbox Series X|S: https://www.detroitnews.com/story/tech/2026/11/18/when-does-gta-6-online-come-out-grand-theft-auto-vi-release-ps5-xbox/92843185007/",
+  "Copyright: no Rockstar footage, images, logos or music are used (Rockstar's policy forbids game footage in monetised videos: https://support.rockstargames.com/articles/200153756/rockstar-games-video-policy). The hacker is not named or shown; the hotel room, the work chat and the clip grid are labelled illustrations."
+ ],
+ "lines": [
+  {
+   "text": "Grand Theft Auto Six leaked from a hotel room.",
+   "caps": "*GTA 6 | leaked from | a *hotel room.",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "September, twenty twenty two. A British teenager, on bail for hacking.",
+   "caps": "*September 2022. | A British *teen, | on *bail.",
+   "emotion": "calm"
+  },
+  {
+   "text": "He's in a hotel for his own safety, with no internet allowed.",
+   "caps": "In a *hotel | for his safety. | *No internet.",
+   "beat": "tension",
+   "emotion": "calm"
+  },
+  {
+   "text": "But he has an Amazon Fire TV Stick, a phone, and a keyboard.",
+   "caps": "But he has | a *TV stick, | a phone, | a *keyboard.",
+   "emotion": "neutral"
+  },
+  {
+   "text": "With those, he gets into a Rockstar employee's work chat.",
+   "caps": "He gets into | a Rockstar | *work chat.",
+   "beat": "shock",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "Then he posts ninety clips of the unreleased game, and threatens to leak its code.",
+   "caps": "*90 clips | of the *unreleased game. | And a *threat.",
+   "beat": "shock",
+   "emotion": "intense"
+  },
+  {
+   "text": "Would you believe a TV stick did this? Tell me in the comments.",
+   "caps": "A *TV stick? | Tell me in | the *comments.",
+   "cta": "mid",
+   "emotion": "neutral"
+  },
+  {
+   "text": "Rockstar says it cost five million dollars, and thousands of staff hours.",
+   "caps": "*$5 million. | Thousands of | staff *hours.",
+   "beat": "surprise",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "In twenty twenty three, a judge sent him to a secure hospital, with no end date.",
+   "caps": "*2023. | A secure *hospital. | No end *date.",
+   "beat": "shock",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "Because doctors said he still wanted to go back to hacking.",
+   "caps": "He still wanted | to go back | to *hacking.",
+   "beat": "tension",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "And today, the game you waited four years for finally comes out.",
+   "caps": "*Today, | the game | is finally *out.",
+   "beat": "relief",
+   "emotion": "calm"
+  },
+  {
+   "text": "This was Dark File five. Subscribe if you want File six.",
+   "caps": "Dark File *five. | *Subscribe for File *six.",
+   "cta": "end",
+   "emotion": "neutral"
+  },
+  {
+   "text": "And the first look you ever got came from one hotel room.",
+   "caps": "The first *look | came from | one hotel *room.",
+   "emotion": "dramatic"
+  }
+ ]
+}

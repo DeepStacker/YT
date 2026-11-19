@@ -1,0 +1,169 @@
+{
+ "style": "inside-out",
+ "lang": "en-us",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.15,
+ "outro": 1.0,
+ "gap": 0.2,
+ "music": "bed",
+ "cut_from": "chatgpt-next-word",
+ "title": "Why ChatGPT Changes Its Answer",
+ "sources": [
+  "Temperature as the randomness setting, and answers varying between runs (OpenAI developer community): https://community.openai.com/t/the-generated-code-varies-every-time-even-with-a-low-temperature/921970",
+  "Bar scores are an illustration, not measured values.",
+  "Full video and its sources: videos/chatgpt-next-word"
+ ],
+ "lines": [
+  {
+   "text": "Same question. Different answer.",
+   "hook": true,
+   "beat": "surprise",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "SAME",
+     "QUESTION",
+     "DIFFERENT",
+     "ANSWER"
+    ],
+    "bg": "blue",
+    "hi": 2
+   }
+  },
+  {
+   "text": "ChatGPT gives you a different answer every time.",
+   "scene": {
+    "type": "chat",
+    "title": "ASK TWICE",
+    "branded": false,
+    "msgs": [
+     {
+      "who": "u",
+      "text": "Name my new puppy",
+      "on": 0.1
+     },
+     {
+      "who": "b",
+      "text": "Biscuit!",
+      "on": "different"
+     },
+     {
+      "who": "b",
+      "text": "Captain!",
+      "on": "every",
+      "hi": "ok"
+     }
+    ],
+    "pill": {
+     "text": "ON PURPOSE",
+     "on": "purpose",
+     "y": 1150,
+     "size": 60
+    }
+   }
+  },
+  {
+   "text": "That's not a bug. It's on purpose."
+  },
+  {
+   "text": "It doesn't look anything up. It guesses the next word, by giving every possible word a score.",
+   "beat": "tension",
+   "scene": {
+    "type": "bars",
+    "items": [
+     {
+      "label": "Top choice",
+      "value": 60,
+      "text": "wins most often",
+      "on": "guesses",
+      "color": "ok"
+     },
+     {
+      "label": "Second choice",
+      "value": 28,
+      "text": "sometimes",
+      "on": "possible",
+      "color": "blue"
+     },
+     {
+      "label": "Third choice",
+      "value": 12,
+      "text": "now and then",
+      "on": "score",
+      "color": "yellow"
+     }
+    ],
+    "note": "Illustration, not measured values",
+    "pill": {
+     "text": "WEIGHTED DICE",
+     "on": "dice",
+     "y": 300,
+     "size": 60,
+     "color": "ink"
+    }
+   }
+  },
+  {
+   "text": "Then it rolls weighted dice.",
+   "beat": "surprise"
+  },
+  {
+   "text": "Likely words win most of the time, but not every time."
+  },
+  {
+   "text": "Has an AI ever changed its answer on you? Tell me in the comments.",
+   "cta": "mid",
+   "scene": {
+    "type": "cta",
+    "kind": "comment",
+    "text": "It changed its answer when…",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "Engineers call the setting temperature.",
+   "scene": {
+    "type": "versus",
+    "kicker": "TEMPERATURE",
+    "a": {
+     "title": "LOW",
+     "sub": "steady, a little dull"
+    },
+    "b": {
+     "title": "HIGH",
+     "sub": "creative, then strange",
+     "on": "High",
+     "danger": true
+    }
+   }
+  },
+  {
+   "text": "Low is steady and dull. High is creative, and then strange.",
+   "beat": "humour"
+  },
+  {
+   "text": "So when an answer really matters, ask twice.",
+   "beat": "relief",
+   "scene": {
+    "type": "card",
+    "kick": "THE TIP",
+    "title": "When it matters, ask twice",
+    "on": "twice"
+   }
+  },
+  {
+   "text": "If two rolls of the dice disagree, be careful."
+  },
+  {
+   "text": "The full video is on our channel. Subscribe to see how the AI you use really works.",
+   "cta": "end",
+   "scene": {
+    "type": "cta",
+    "kind": "subscribe",
+    "next": "FULL VIDEO ON OUR CHANNEL",
+    "on": "Subscribe"
+   }
+  }
+ ]
+}

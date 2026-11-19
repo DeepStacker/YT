@@ -1,0 +1,162 @@
+{
+ "style": "inside-out",
+ "lang": "en-us",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.15,
+ "outro": 1.0,
+ "gap": 0.2,
+ "music": "bed",
+ "cut_from": "internet-outage",
+ "title": "One Update Crashed 8.5 Million Computers",
+ "sources": [
+  "CrowdStrike, 19 July 2024: about 8.5 million Windows devices (Microsoft estimate): https://www.techtarget.com/cybersecurity/news/366596532/Microsoft-Faulty-CrowdStrike-update-affected-85M-devices",
+  "Parametrix estimate of $5.4B direct losses to US Fortune 500 companies; flights and hospitals affected: https://www.itpro.com/software/millions-of-devices-bricked-and-dollar54-billion-in-losses-the-cost-of-the-crowdstrike-outage-continues-to-mount",
+  "Full video and its sources: videos/internet-outage"
+ ],
+ "lines": [
+  {
+   "text": "One update. Eight and a half million computers, crashed.",
+   "hook": true,
+   "beat": "surprise",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "ONE",
+     "UPDATE",
+     "8.5 MILLION",
+     "CRASHED"
+    ],
+    "bg": "red",
+    "hi": 2
+   }
+  },
+  {
+   "text": "July, twenty twenty four. A security company called CrowdStrike sent out one faulty update.",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "JULY 2024",
+     "CROWDSTRIKE",
+     "ONE BAD",
+     "UPDATE"
+    ],
+    "bg": "ink",
+    "hi": 2
+   }
+  },
+  {
+   "text": "About eight and a half million Windows computers showed a blue screen, and would not start.",
+   "beat": "shock",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "text": "8.5M",
+    "sub": "Windows computers crashed",
+    "on": "eight",
+    "color": "red"
+   }
+  },
+  {
+   "text": "Flights were grounded. Hospitals cancelled appointments.",
+   "scene": {
+    "type": "pills",
+    "mood": "worry",
+    "items": [
+     {
+      "text": "FLIGHTS GROUNDED",
+      "on": "Flights",
+      "color": "red"
+     },
+     {
+      "text": "HOSPITAL APPOINTMENTS CANCELLED",
+      "on": "Hospitals",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "One insurer put the losses at more than five billion dollars, for big American companies alone.",
+   "beat": "shock",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "text": "$5.4B",
+    "sub": "lost by big US companies (one estimate)",
+    "on": "five",
+    "color": "red"
+   }
+  },
+  {
+   "text": "Were you stuck that day? Tell me in the comments what stopped working.",
+   "cta": "mid",
+   "scene": {
+    "type": "cta",
+    "kind": "comment",
+    "text": "That day, my ___ stopped working",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "Here's what you'd never guess. It wasn't a hacker.",
+   "beat": "tension",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "NOT A",
+     "HACKER"
+    ],
+    "bg": "purple",
+    "hi": 1
+   }
+  },
+  {
+   "text": "It was a routine change, spread by automation.",
+   "scene": {
+    "type": "list",
+    "mood": "shock",
+    "kicker": "WHAT IT WAS",
+    "items": [
+     {
+      "text": "A routine change",
+      "on": "routine"
+     },
+     {
+      "text": "Spread by automation",
+      "on": "automation"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The same tools that update a million machines in a minute can break a million machines in a minute.",
+   "beat": "tension",
+   "scene": {
+    "type": "versus",
+    "mood": "worry",
+    "a": {
+     "title": "ONE UPDATE",
+     "sub": "a million machines in a minute"
+    },
+    "b": {
+     "title": "ONE MISTAKE",
+     "sub": "a million machines in a minute",
+     "on": "break",
+     "danger": true
+    }
+   }
+  },
+  {
+   "text": "Our full video shows why one mistake can take down half the internet. Subscribe to see how the tech you use really breaks.",
+   "cta": "end",
+   "beat": "relief",
+   "scene": {
+    "type": "cta",
+    "kind": "subscribe",
+    "next": "FULL VIDEO ON OUR CHANNEL",
+    "on": "Subscribe"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1479 @@
+{
+ "style": "inside-out",
+ "format": "wide",
+ "lang": "en-us",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 1.5,
+ "gap": 0.24,
+ "music": "bed",
+ "title": "ChatGPT Doesn't Look Anything Up. It Guesses.",
+ "short_title": "It guesses, one word at a time",
+ "engage": {
+  "series": {
+   "part": 4,
+   "of": 6
+  }
+ },
+ "thumb": {
+  "big": "IT'S|GUESSING",
+  "sub": "one word at a time",
+  "bg": "#F2711C",
+  "color": "ink",
+  "scene": {
+   "type": "bars",
+   "kicker": "THE CAPITAL OF FRANCE IS…",
+   "items": [
+    {
+     "label": "Paris",
+     "value": 92,
+     "text": "very likely",
+     "color": "ok"
+    },
+    {
+     "label": "Lyon",
+     "value": 9,
+     "text": "unlikely",
+     "color": "blue"
+    },
+    {
+     "label": "banana",
+     "value": 1,
+     "text": "almost never",
+     "color": "red"
+    }
+   ]
+  },
+  "t": 134
+ },
+ "labels": {
+  "YOUR RULES": "THEIR INSTRUCTIONS",
+  "USER MESSAGE": "YOUR MESSAGE"
+ },
+ "sources": [
+  "Tokens; rule of thumb 100 tokens is about 75 words (OpenAI Help Center): https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+  "GPT-3: an autoregressive language model with 175 billion parameters (Brown et al., 'Language Models are Few-Shot Learners', 2020): https://arxiv.org/abs/2005.14165",
+  "The transformer and attention (Vaswani et al., Google, 'Attention Is All You Need', 2017): https://arxiv.org/abs/1706.03762",
+  "Bar-chart scores for 'The capital of France is' are an illustration of next-token probabilities, not measured values."
+ ],
+ "lines": [
+  {
+   "text": "ChatGPT doesn't look up your answer. It guesses it, one word at a time.",
+   "hook": true,
+   "beat": "surprise",
+   "scene": {
+    "type": "tokens",
+    "mood": "shock",
+    "kicker": "THE REPLY, AS IT'S MADE",
+    "grow": true,
+    "pieces": [
+     {
+      "text": "The"
+     },
+     {
+      "text": "capital"
+     },
+     {
+      "text": "of"
+     },
+     {
+      "text": "France"
+     },
+     {
+      "text": "is"
+     },
+     {
+      "text": "Paris"
+     },
+     {
+      "text": "."
+     }
+    ]
+   }
+  },
+  {
+   "text": "There's no database of facts inside it. No encyclopedia. No list of answers.",
+   "beat": "surprise",
+   "scene": {
+    "type": "pills",
+    "mood": "shock",
+    "items": [
+     {
+      "text": "NO DATABASE",
+      "on": "database",
+      "color": "red"
+     },
+     {
+      "text": "NO ENCYCLOPEDIA",
+      "on": "encyclopedia",
+      "color": "red"
+     },
+     {
+      "text": "NO LIST OF ANSWERS",
+      "on": "list",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "There's one enormous math formula that does a single job:",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "ONE JOB",
+    "title": "Given some text, guess what comes next",
+    "on": "job",
+    "size": 92
+   }
+  },
+  {
+   "text": "given some text, guess what comes next."
+  },
+  {
+   "text": "So how does guessing the next word turn into a wedding speech, working code, or a legal summary?",
+   "beat": "tension",
+   "scene": {
+    "type": "pills",
+    "mood": "think",
+    "kicker": "THE QUESTION",
+    "items": [
+     {
+      "text": "A WEDDING SPEECH",
+      "on": "wedding",
+      "color": "blue"
+     },
+     {
+      "text": "WORKING CODE",
+      "on": "code",
+      "color": "ok"
+     },
+     {
+      "text": "A LEGAL SUMMARY",
+      "on": "legal",
+      "color": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "text": "In this video: what actually happens in the second after you press Enter,",
+   "scene": {
+    "type": "list",
+    "mood": "point",
+    "items": [
+     {
+      "text": "What happens after Enter",
+      "on": "happens"
+     },
+     {
+      "text": "Why it forgets you",
+      "on": "forgets"
+     },
+     {
+      "text": "The text you never see",
+      "on": "hidden"
+     }
+    ]
+   }
+  },
+  {
+   "text": "why it forgets you between chats,"
+  },
+  {
+   "text": "and the hidden text you never see.",
+   "beat": "tension"
+  },
+  {
+   "text": "You've probably heard that it's just autocomplete.",
+   "scene": {
+    "type": "versus",
+    "mood": "think",
+    "a": {
+     "title": "JUST AUTOCOMPLETE",
+     "sub": "a phone trick"
+    },
+    "b": {
+     "title": "KNOWS EVERYTHING",
+     "sub": "a mind in a box",
+     "on": "opposite"
+    },
+    "x": {
+     "on": "wrong",
+     "x": 985,
+     "y": 740,
+     "s": 0.45
+    }
+   }
+  },
+  {
+   "text": "Or the opposite: that it's a mind that knows everything."
+  },
+  {
+   "text": "Both are wrong, in a useful way.",
+   "beat": "surprise"
+  },
+  {
+   "text": "The autocomplete on your phone looks at the last few words.",
+   "scene": {
+    "type": "versus",
+    "mood": "point",
+    "a": {
+     "title": "YOUR PHONE",
+     "sub": "the last few words"
+    },
+    "b": {
+     "title": "THIS",
+     "sub": "everything, all at once",
+     "on": "everything"
+    }
+   }
+  },
+  {
+   "text": "This looks at everything you wrote, all at once, and weighs every word against every other word."
+  },
+  {
+   "text": "That idea came from a two thousand seventeen paper by Google researchers, called Attention Is All You Need.",
+   "scene": {
+    "type": "doc",
+    "mood": "happy",
+    "kicker": "“ATTENTION IS ALL YOU NEED”, GOOGLE",
+    "title": "THE PAPER",
+    "rows": 6,
+    "stamp": {
+     "text": "2017",
+     "on": "seventeen"
+    },
+    "pill": {
+     "text": "T = TRANSFORMER",
+     "on": "transformer",
+     "y": 1150,
+     "size": 54
+    }
+   }
+  },
+  {
+   "text": "The T in GPT stands for the thing that paper invented: the transformer.",
+   "beat": "surprise"
+  },
+  {
+   "text": "Step one. Your message gets chopped up.",
+   "beat": "surprise",
+   "scene": {
+    "type": "tokens",
+    "mood": "point",
+    "kicker": "STEP 1: TOKENS",
+    "pieces": [
+     {
+      "text": "house",
+      "on": "chopped"
+     },
+     {
+      "text": "un",
+      "on": "pieces"
+     },
+     {
+      "text": "believ",
+      "on": "tokens"
+     },
+     {
+      "text": "able",
+      "on": "part"
+     },
+     {
+      "text": ",",
+      "on": "comma"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Not into words. Into pieces called tokens."
+  },
+  {
+   "text": "A token can be a whole word, part of a word, or just a comma.",
+   "beat": "surprise"
+  },
+  {
+   "text": "A common word like house is usually one token. A long, rare word gets split into several."
+  },
+  {
+   "text": "OpenAI's own rule of thumb: a hundred tokens is about seventy five words.",
+   "scene": {
+    "type": "big",
+    "mood": "point",
+    "kicker": "OPENAI'S RULE OF THUMB",
+    "text": "100",
+    "color": "blue",
+    "sub": "tokens ≈ 75 words",
+    "on": "hundred"
+   }
+  },
+  {
+   "text": "Then each token becomes a number. From here on, the system never sees letters. Only numbers.",
+   "beat": "surprise",
+   "scene": {
+    "type": "tokens",
+    "mood": "shock",
+    "kicker": "WHAT THE MODEL RECEIVES",
+    "pieces": [
+     {
+      "text": "house"
+     },
+     {
+      "text": "un"
+     },
+     {
+      "text": "believ"
+     },
+     {
+      "text": "able"
+     },
+     {
+      "text": ","
+     }
+    ],
+    "num": {
+     "on": "number"
+    },
+    "pill": {
+     "text": "ONLY NUMBERS",
+     "on": "Only",
+     "y": 1150
+    }
+   }
+  },
+  {
+   "text": "That's why these systems have famously stumbled on counting the letters in a word.",
+   "scene": {
+    "type": "card",
+    "mood": "happy",
+    "kick": "HOW MANY LETTERS?",
+    "title": "It never saw the letters",
+    "on": "counting"
+   }
+  },
+  {
+   "text": "It can write you a poem, but it never saw the letters.",
+   "beat": "humour"
+  },
+  {
+   "text": "Step two. The numbers go through the formula.",
+   "beat": "tension",
+   "scene": {
+    "type": "flow",
+    "mood": "think",
+    "kicker": "STEP 2: THE GUESS",
+    "nodes": [
+     {
+      "icon": "doc",
+      "label": "Your text, as numbers",
+      "on": 0.1
+     },
+     {
+      "icon": "ai",
+      "label": "The formula",
+      "on": "formula"
+     },
+     {
+      "icon": "doc",
+      "label": "A score for every token",
+      "on": "score"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Out comes a score for every single token in its vocabulary."
+  },
+  {
+   "text": "Each score is a chance: how likely is this piece to come next?"
+  },
+  {
+   "text": "Say you typed: the capital of France is.",
+   "scene": {
+    "type": "chat",
+    "mood": "think",
+    "title": "YOU TYPE",
+    "branded": false,
+    "msgs": [
+     {
+      "who": "u",
+      "text": "The capital of France is",
+      "on": 0.1
+     },
+     {
+      "who": "b",
+      "typing": true,
+      "text": "",
+      "on": "France"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Paris gets a huge score. Lyon gets a small one. Banana gets almost none.",
+   "beat": "humour",
+   "scene": {
+    "type": "bars",
+    "mood": "happy",
+    "kicker": "THE CAPITAL OF FRANCE IS…",
+    "items": [
+     {
+      "label": "Paris",
+      "value": 92,
+      "text": "very likely",
+      "on": "Paris",
+      "color": "ok"
+     },
+     {
+      "label": "Lyon",
+      "value": 9,
+      "text": "unlikely",
+      "on": "Lyon",
+      "color": "blue"
+     },
+     {
+      "label": "banana",
+      "value": 1,
+      "text": "almost never",
+      "on": "Banana",
+      "color": "red"
+     }
+    ],
+    "note": "Illustration, not measured values"
+   }
+  },
+  {
+   "text": "It picks one, adds it to the text, and runs the whole thing again for the next piece.",
+   "scene": {
+    "type": "tokens",
+    "mood": "happy",
+    "kicker": "AND AGAIN. AND AGAIN.",
+    "grow": true,
+    "pieces": [
+     {
+      "text": "The"
+     },
+     {
+      "text": "capital"
+     },
+     {
+      "text": "of"
+     },
+     {
+      "text": "France"
+     },
+     {
+      "text": "is"
+     },
+     {
+      "text": "Paris"
+     },
+     {
+      "text": ","
+     },
+     {
+      "text": "a"
+     },
+     {
+      "text": "city"
+     },
+     {
+      "text": "on"
+     },
+     {
+      "text": "the"
+     },
+     {
+      "text": "river"
+     },
+     {
+      "text": "Seine"
+     },
+     {
+      "text": ","
+     },
+     {
+      "text": "home"
+     },
+     {
+      "text": "to"
+     },
+     {
+      "text": "about"
+     },
+     {
+      "text": "two"
+     },
+     {
+      "text": "million"
+     },
+     {
+      "text": "people"
+     },
+     {
+      "text": "."
+     }
+    ],
+    "pill": {
+     "text": "YOU'RE WATCHING IT GUESS",
+     "on": "watching",
+     "y": 1170,
+     "size": 50
+    }
+   }
+  },
+  {
+   "text": "And again. And again."
+  },
+  {
+   "text": "A long answer is the same formula, run hundreds of times in a row."
+  },
+  {
+   "text": "That's why the reply appears a few words at a time. You're not watching it type. You're watching it guess.",
+   "beat": "surprise"
+  },
+  {
+   "text": "So if there's no database, where does Paris come from?",
+   "beat": "tension",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "THE QUESTION",
+    "title": "Where does “Paris” come from?",
+    "on": "where"
+   }
+  },
+  {
+   "text": "From the formula's dials. Engineers call them parameters.",
+   "scene": {
+    "type": "pills",
+    "mood": "point",
+    "items": [
+     {
+      "text": "DIALS",
+      "on": "dials",
+      "color": "yellow"
+     },
+     {
+      "text": "= PARAMETERS",
+      "on": "parameters"
+     }
+    ]
+   }
+  },
+  {
+   "text": "GPT three, back in twenty twenty, had a hundred and seventy five billion of them.",
+   "beat": "awe",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "kicker": "GPT-3, 2020",
+    "text": "175B",
+    "size": 260,
+    "sub": "parameters",
+    "on": "hundred",
+    "pill": {
+     "text": "ONE A SECOND = 5,000+ YEARS",
+     "on": "thousand",
+     "y": 1170,
+     "size": 50
+    }
+   }
+  },
+  {
+   "text": "Turn one dial every second, and you'd be at it for more than five thousand years."
+  },
+  {
+   "text": "OpenAI hasn't published the number for its newest models."
+  },
+  {
+   "text": "In training, the model was shown an enormous amount of text: books, websites, code.",
+   "beat": "awe",
+   "scene": {
+    "type": "pills",
+    "mood": "point",
+    "kicker": "TRAINING",
+    "items": [
+     {
+      "text": "BOOKS",
+      "on": "books",
+      "color": "blue"
+     },
+     {
+      "text": "WEBSITES",
+      "on": "websites",
+      "color": "ok"
+     },
+     {
+      "text": "CODE",
+      "on": "code",
+      "color": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "text": "And it did one exercise, over and over:",
+   "scene": {
+    "type": "flow",
+    "mood": "think",
+    "kicker": "ONE EXERCISE, OVER AND OVER",
+    "nodes": [
+     {
+      "icon": "hidden",
+      "label": "Hide the next word",
+      "on": 0.1
+     },
+     {
+      "icon": "ai",
+      "label": "Guess it",
+      "on": "guess"
+     },
+     {
+      "icon": "doc",
+      "label": "Check the answer",
+      "on": "check"
+     },
+     {
+      "icon": "ai",
+      "label": "Nudge the dials",
+      "on": "nudge"
+     }
+    ]
+   }
+  },
+  {
+   "text": "hide the next word, guess it, check the answer, and nudge the dials a tiny bit."
+  },
+  {
+   "text": "Nobody typed in that Paris is the capital of France.",
+   "beat": "surprise",
+   "scene": {
+    "type": "versus",
+    "mood": "shock",
+    "a": {
+     "title": "NOBODY TYPED IT IN",
+     "sub": "no facts, no grammar rules"
+    },
+    "b": {
+     "title": "THE DIALS SETTLED",
+     "sub": "Paris became the likely next piece",
+     "on": "settled"
+    }
+   }
+  },
+  {
+   "text": "Nobody typed in the rules of grammar, either."
+  },
+  {
+   "text": "The dials slowly settled into a shape where Paris is the likely next piece."
+  },
+  {
+   "text": "So the knowledge isn't stored like a file. It's spread across billions of numbers.",
+   "scene": {
+    "type": "versus",
+    "mood": "worry",
+    "a": {
+     "title": "NOT A FILE",
+     "sub": "spread across billions of numbers"
+    },
+    "b": {
+     "title": "NO PAGE TO CHECK",
+     "sub": "nothing to go back to",
+     "on": "page",
+     "danger": true
+    }
+   }
+  },
+  {
+   "text": "Which also means there's no page it can go back to and check.",
+   "beat": "tension"
+  },
+  {
+   "text": "Ask the same question twice, and you'll often get two different answers.",
+   "beat": "surprise",
+   "scene": {
+    "type": "chat",
+    "mood": "shock",
+    "title": "ASK TWICE",
+    "branded": false,
+    "msgs": [
+     {
+      "who": "u",
+      "text": "Name my new puppy",
+      "on": 0.1
+     },
+     {
+      "who": "b",
+      "text": "Biscuit!",
+      "on": "twice"
+     },
+     {
+      "who": "b",
+      "text": "Captain!",
+      "on": "different",
+      "hi": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "text": "That's on purpose."
+  },
+  {
+   "text": "If it always took the top score, it would repeat itself, and sound flat."
+  },
+  {
+   "text": "It doesn't always take the top score. It rolls weighted dice.",
+   "beat": "surprise",
+   "scene": {
+    "type": "bars",
+    "mood": "think",
+    "kicker": "WEIGHTED DICE",
+    "items": [
+     {
+      "label": "Top choice",
+      "value": 60,
+      "text": "wins most often",
+      "on": "top",
+      "color": "ok"
+     },
+     {
+      "label": "Second choice",
+      "value": 28,
+      "text": "sometimes",
+      "on": "most",
+      "color": "blue"
+     },
+     {
+      "label": "Third choice",
+      "value": 12,
+      "text": "now and then",
+      "on": "every",
+      "color": "yellow"
+     }
+    ],
+    "note": "Illustration, not measured values"
+   }
+  },
+  {
+   "text": "Likely pieces win most of the time, but not every time."
+  },
+  {
+   "text": "Engineers control this with a setting called temperature.",
+   "scene": {
+    "type": "versus",
+    "mood": "point",
+    "kicker": "TEMPERATURE",
+    "a": {
+     "title": "LOW",
+     "sub": "steady, a little dull"
+    },
+    "b": {
+     "title": "HIGH",
+     "sub": "creative, then strange",
+     "on": "up",
+     "danger": true
+    }
+   }
+  },
+  {
+   "text": "Turn it down, and the answers get steady, and a little dull."
+  },
+  {
+   "text": "Turn it up, and they get creative, and then strange.",
+   "beat": "humour"
+  },
+  {
+   "text": "So when you click regenerate, there was never one fixed answer. The dice just get rolled again.",
+   "beat": "relief",
+   "scene": {
+    "type": "card",
+    "mood": "happy",
+    "kick": "REGENERATE",
+    "title": "The dice get rolled again",
+    "on": "regenerate"
+   }
+  },
+  {
+   "text": "Quick question for you. Has an AI ever told you something, completely sure of itself, that turned out to be false? Tell me what it was in the comments.",
+   "cta": "mid",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "kind": "comment",
+    "text": "It told me that…",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "Here's the part most people get wrong.",
+   "beat": "tension",
+   "scene": {
+    "type": "card",
+    "mood": "shock",
+    "kick": "WHAT MOST PEOPLE GET WRONG",
+    "title": "It doesn't remember your conversation",
+    "on": "wrong",
+    "size": 92
+   }
+  },
+  {
+   "text": "The model doesn't remember your conversation."
+  },
+  {
+   "text": "Every time you send a message, the app sends the whole chat again, from the very first line.",
+   "scene": {
+    "type": "chat",
+    "mood": "point",
+    "title": "APP SENDS",
+    "branded": false,
+    "msgs": [
+     {
+      "who": "u",
+      "text": "Your first message",
+      "on": 0.1
+     },
+     {
+      "who": "b",
+      "text": "Its first reply",
+      "on": "whole"
+     },
+     {
+      "who": "u",
+      "text": "Your new message",
+      "on": "first"
+     }
+    ],
+    "pill": {
+     "text": "ALL OF IT, EVERY TIME",
+     "on": "fresh",
+     "y": 1150,
+     "size": 54
+    }
+   }
+  },
+  {
+   "text": "The model reads all of it fresh, guesses a reply, and keeps nothing.",
+   "beat": "surprise"
+  },
+  {
+   "text": "Picture a brilliant stranger who rereads the entire letter before writing each sentence.",
+   "scene": {
+    "type": "note",
+    "mood": "think",
+    "text": "Rereads the whole letter before every sentence",
+    "on": "stranger"
+   }
+  },
+  {
+   "text": "That's also why long chats take more computing. Everything gets reread, every time."
+  },
+  {
+   "text": "And that letter has a size limit, called the context window.",
+   "scene": {
+    "type": "doc",
+    "mood": "worry",
+    "kicker": "THE CONTEXT WINDOW",
+    "title": "THE CHAT",
+    "rows": 6,
+    "stamp": {
+     "text": "FULL",
+     "on": "limit",
+     "color": "red"
+    },
+    "pill": {
+     "text": "THE OLDEST PART FALLS OFF",
+     "on": "oldest",
+     "y": 1150,
+     "size": 50,
+     "color": "red"
+    }
+   }
+  },
+  {
+   "text": "In a very long chat, the oldest parts can fall off the edge, and it quietly loses the thread.",
+   "beat": "tension"
+  },
+  {
+   "text": "What about the memory features in some apps?",
+   "scene": {
+    "type": "flow",
+    "mood": "think",
+    "kicker": "“MEMORY” FEATURES",
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "You chat",
+      "on": 0.1
+     },
+     {
+      "icon": "doc",
+      "label": "The app saves notes",
+      "on": "notes"
+     },
+     {
+      "icon": "doc",
+      "label": "Pastes them above your message",
+      "on": "pasting"
+     },
+     {
+      "icon": "ai",
+      "label": "Model starts from zero",
+      "on": "zero"
+     }
+    ]
+   }
+  },
+  {
+   "text": "That's the app saving notes about you, and pasting them into the text ahead of your message.",
+   "beat": "surprise"
+  },
+  {
+   "text": "The model itself still starts from zero, every single time."
+  },
+  {
+   "text": "Which brings us to the text you never see.",
+   "beat": "tension",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "THE HIDDEN PAGE",
+    "title": "The text you never see",
+    "on": "text"
+   }
+  },
+  {
+   "text": "Before your first word, the company has already written a long set of instructions.",
+   "scene": {
+    "type": "page",
+    "mood": "point",
+    "merge": {
+     "on": "one"
+    },
+    "pill": {
+     "text": "THE SYSTEM PROMPT",
+     "on": "system",
+     "y": 1150,
+     "size": 50,
+     "color": "ink"
+    }
+   }
+  },
+  {
+   "text": "It's called the system prompt.",
+   "beat": "surprise"
+  },
+  {
+   "text": "How to behave. What to refuse. Often, even today's date."
+  },
+  {
+   "text": "To the model, it's all one document: the company's instructions, and then your message.",
+   "beat": "surprise"
+  },
+  {
+   "text": "That's why the same model can feel careful in one app, and playful in another.",
+   "scene": {
+    "type": "versus",
+    "mood": "happy",
+    "a": {
+     "title": "CAREFUL",
+     "sub": "in one app"
+    },
+    "b": {
+     "title": "PLAYFUL",
+     "sub": "in another",
+     "on": "playful"
+    },
+    "pill": {
+     "text": "SAME DIALS, DIFFERENT FIRST PAGE",
+     "on": "Different",
+     "y": 1180,
+     "size": 44,
+     "color": "ink"
+    }
+   }
+  },
+  {
+   "text": "Same dials. Different opening page."
+  },
+  {
+   "text": "But wait. Sometimes it does search the web. You've watched it happen.",
+   "beat": "tension",
+   "scene": {
+    "type": "chat",
+    "mood": "shock",
+    "title": "CHAT",
+    "branded": false,
+    "msgs": [
+     {
+      "who": "u",
+      "text": "Who won the game last night?",
+      "on": 0.1
+     },
+     {
+      "who": "b",
+      "text": "Searching the web…",
+      "on": "search",
+      "hi": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Here's what's really going on.",
+   "scene": {
+    "type": "flow",
+    "mood": "point",
+    "kicker": "WHEN IT SEARCHES",
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "You ask",
+      "on": 0.1
+     },
+     {
+      "icon": "ai",
+      "label": "Model writes: “search for this”",
+      "on": "writes"
+     },
+     {
+      "icon": "db",
+      "label": "The app runs the search",
+      "on": "runs"
+     },
+     {
+      "icon": "doc",
+      "label": "Results pasted into the text",
+      "on": "pastes"
+     },
+     {
+      "icon": "ai",
+      "label": "Model guesses the next word",
+      "on": "guesses"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The model writes a short piece of text that means: search for this."
+  },
+  {
+   "text": "The app, an ordinary program, runs that search, and pastes the results into the document."
+  },
+  {
+   "text": "Then the model does the only thing it can do. It guesses the next word, now with those pages in front of it.",
+   "beat": "surprise"
+  },
+  {
+   "text": "That's why answers with sources are usually more reliable.",
+   "scene": {
+    "type": "versus",
+    "mood": "worry",
+    "a": {
+     "title": "WITH SOURCES",
+     "sub": "usually more reliable"
+    },
+    "b": {
+     "title": "CAN STILL MISREAD",
+     "sub": "a page it just fetched",
+     "on": "misread",
+     "danger": true
+    }
+   }
+  },
+  {
+   "text": "And it's why it can still misread a page it just fetched.",
+   "beat": "tension"
+  },
+  {
+   "text": "The newest models add one more trick. You'll see a label like: thinking.",
+   "scene": {
+    "type": "pills",
+    "mood": "think",
+    "items": [
+     {
+      "text": "THINKING…",
+      "on": 0.1,
+      "color": "blue"
+     },
+     {
+      "text": "THE SAME GUESSING",
+      "on": "same"
+     },
+     {
+      "text": "ON A SCRATCH PAD FIRST",
+      "on": "scratch",
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "text": "It isn't a different machine."
+  },
+  {
+   "text": "It's the same guessing, pointed at a scratch pad first."
+  },
+  {
+   "text": "The model writes notes to itself, a plan, a few attempts, a check,",
+   "scene": {
+    "type": "list",
+    "mood": "think",
+    "items": [
+     {
+      "text": "A plan",
+      "on": "plan"
+     },
+     {
+      "text": "A few attempts",
+      "on": "attempts"
+     },
+     {
+      "text": "A check",
+      "on": "check"
+     },
+     {
+      "text": "Then the answer you see",
+      "on": "answer",
+      "done": true
+     }
+    ]
+   }
+  },
+  {
+   "text": "and only then writes the answer you see.",
+   "beat": "surprise"
+  },
+  {
+   "text": "More words guessed, more time, more computing power. And often a better answer.",
+   "beat": "relief"
+  },
+  {
+   "text": "Now its weak spots make sense.",
+   "beat": "relief",
+   "scene": {
+    "type": "list",
+    "mood": "worry",
+    "items": [
+     {
+      "text": "Recent news",
+      "on": "Recent"
+     },
+     {
+      "text": "Exact math",
+      "on": "Exact"
+     },
+     {
+      "text": "Not knowing that it doesn't know",
+      "on": "big"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Recent news. Training stopped on a certain date, so without a search, it never read about it."
+  },
+  {
+   "text": "Exact math with long numbers. It's predicting digits, not calculating, unless the app hands it a calculator."
+  },
+  {
+   "text": "And the big one.",
+   "beat": "tension"
+  },
+  {
+   "text": "When it doesn't know, the formula still produces a likely next word.",
+   "scene": {
+    "type": "versus",
+    "mood": "worry",
+    "a": {
+     "title": "RIGHT ANSWER",
+     "sub": "smooth and confident"
+    },
+    "b": {
+     "title": "WRONG ANSWER",
+     "sub": "smooth and confident",
+     "on": "wrong",
+     "danger": true
+    },
+    "warn": {
+     "on": "alarm",
+     "x": 985,
+     "y": 300
+    }
+   }
+  },
+  {
+   "text": "There's no reliable alarm inside that says: I'm making this up.",
+   "beat": "surprise"
+  },
+  {
+   "text": "A smooth, confident, wrong answer comes out exactly the way a right one does."
+  },
+  {
+   "text": "People call that a hallucination, and it's the whole next video.",
+   "scene": {
+    "type": "card",
+    "mood": "point",
+    "kick": "THE NEXT VIDEO",
+    "title": "Hallucination",
+    "sub": "why AI makes things up",
+    "on": "hallucination"
+   }
+  },
+  {
+   "text": "So is it really thinking, or only predicting?",
+   "beat": "tension",
+   "scene": {
+    "type": "versus",
+    "mood": "think",
+    "a": {
+     "title": "THINKING?"
+    },
+    "b": {
+     "title": "ONLY PREDICTING?",
+     "on": "predicting"
+    },
+    "pill": {
+     "text": "RESEARCHERS DISAGREE",
+     "on": "disagree",
+     "y": 1180,
+     "size": 50,
+     "color": "ink"
+    }
+   }
+  },
+  {
+   "text": "Honestly, researchers disagree."
+  },
+  {
+   "text": "But consider what it takes to predict well.",
+   "scene": {
+    "type": "pills",
+    "mood": "think",
+    "items": [
+     {
+      "text": "TO PREDICT WELL…",
+      "on": 0.1,
+      "color": "yellow"
+     },
+     {
+      "text": "PICK UP SOME PHYSICS",
+      "on": "physics",
+      "color": "blue"
+     },
+     {
+      "text": "PICK UP WHAT'S FUNNY",
+      "on": "funny",
+      "color": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "text": "To guess the next line of a physics answer, it helps to have picked up some physics."
+  },
+  {
+   "text": "To finish a joke, it helps to have picked up what's funny.",
+   "beat": "humour"
+  },
+  {
+   "text": "Prediction was only the training exercise. What grew inside to do it is still being mapped.",
+   "beat": "awe",
+   "scene": {
+    "type": "card",
+    "mood": "shock",
+    "kick": "STILL BEING MAPPED",
+    "title": "Even its builders can't fully read it",
+    "on": "mapped",
+    "size": 92
+   }
+  },
+  {
+   "text": "Nobody set those billions of dials by hand. Even the people who built it can't fully read them.",
+   "beat": "awe"
+  },
+  {
+   "text": "So what do you do with all this? Four things.",
+   "beat": "relief",
+   "scene": {
+    "type": "list",
+    "mood": "point",
+    "items": [
+     {
+      "text": "Give it the text",
+      "on": "Give"
+     },
+     {
+      "text": "Ask for sources, open them",
+      "on": "sources"
+     },
+     {
+      "text": "Start a new chat",
+      "on": "new"
+     },
+     {
+      "text": "Ask twice",
+      "on": "twice"
+     }
+    ]
+   }
+  },
+  {
+   "text": "One. Give it the text. Paste in the document, the email, the numbers. It's far better at reading than recalling.",
+   "beat": "relief"
+  },
+  {
+   "text": "Two. For facts that matter, ask for sources, and open them."
+  },
+  {
+   "text": "Three. If a chat goes off the rails, start a new one. A clean page beats a cluttered one.",
+   "beat": "relief"
+  },
+  {
+   "text": "Four. When the answer matters, ask twice. If two rolls of the dice disagree, be careful."
+  },
+  {
+   "text": "So what really happens when you ask?",
+   "scene": {
+    "type": "flow",
+    "mood": "happy",
+    "kicker": "WHAT REALLY HAPPENS",
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "You ask",
+      "on": 0.1
+     },
+     {
+      "icon": "doc",
+      "label": "Words become numbers",
+      "on": "numbers"
+     },
+     {
+      "icon": "ai",
+      "label": "Every next piece gets a score",
+      "on": "scores"
+     },
+     {
+      "icon": "hidden",
+      "label": "The dice are rolled",
+      "on": "dice"
+     },
+     {
+      "icon": "out",
+      "label": "Repeat, hundreds of times",
+      "on": "repeats"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Your words become numbers. A formula scores every possible next piece. The dice are rolled. And it repeats, hundreds of times.",
+   "beat": "relief"
+  },
+  {
+   "text": "No lookup. No memory. Just a very, very good guess.",
+   "beat": "surprise",
+   "gap": 1.0,
+   "scene": {
+    "type": "big",
+    "mood": "happy",
+    "text": "A GUESS",
+    "size": 190,
+    "sub": "No lookup. No memory. Just a very, very good guess.",
+    "on": "guess"
+   }
+  },
+  {
+   "text": "Next video: why AI can't stop making things up, and why that's so hard to fix. Subscribe so you don't miss it.",
+   "cta": "end",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "kind": "subscribe",
+    "next": "NEXT: WHY AI CAN'T STOP MAKING THINGS UP",
+    "on": "Subscribe"
+   }
+  },
+  {
+   "text": "And tell me: now that you know this, what will you ask it differently?",
+   "cta": "end",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "YOUR TURN",
+    "title": "What will you ask it differently?",
+    "on": "ask",
+    "size": 84
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "title": "It guesses",
+   "line": 0
+  },
+  {
+   "title": "The belief",
+   "line": 8
+  },
+  {
+   "title": "Step one: tokens",
+   "line": 15
+  },
+  {
+   "title": "Step two: the guess",
+   "line": 23
+  },
+  {
+   "title": "Where the knowledge lives",
+   "line": 32
+  },
+  {
+   "title": "Why answers change",
+   "line": 45
+  },
+  {
+   "title": "It forgets you",
+   "line": 55
+  },
+  {
+   "title": "The hidden page",
+   "line": 66
+  },
+  {
+   "title": "When it searches",
+   "line": 73
+  },
+  {
+   "title": "When it thinks",
+   "line": 80
+  },
+  {
+   "title": "Where it trips",
+   "line": 86
+  },
+  {
+   "title": "Is it thinking?",
+   "line": 94
+  },
+  {
+   "title": "How to use this",
+   "line": 101
+  },
+  {
+   "title": "The answer",
+   "line": 106
+  }
+ ],
+ "thumb_host": {
+  "big": "IT GUESSES",
+  "sub": "one word at a time",
+  "title": "ChatGPT Doesn't *Look It Up",
+  "t": 134
+ }
+}

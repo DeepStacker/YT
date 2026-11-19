@@ -1,0 +1,73 @@
+{
+ "duration": 38.912,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "What happens to your brain if you scroll your phone in bed?",
+   "start": 0.35,
+   "end": 3.524
+  },
+  {
+   "i": 1,
+   "text": "Well, as it gets dark, your brain starts making melatonin,",
+   "start": 3.764,
+   "end": 7.484
+  },
+  {
+   "i": 2,
+   "text": "the hormone that tells your body it's time to sleep.",
+   "start": 8.044,
+   "end": 11.072
+  },
+  {
+   "i": 3,
+   "text": "But your phone screen blasts out blue light,",
+   "start": 11.312,
+   "end": 13.592
+  },
+  {
+   "i": 4,
+   "text": "and special cells in your eyes read that as daytime.",
+   "start": 14.142,
+   "end": 17.142
+  },
+  {
+   "i": 5,
+   "text": "So your brain hits the brakes on melatonin,",
+   "start": 17.382,
+   "end": 19.722
+  },
+  {
+   "i": 6,
+   "text": "and in one study, it kicked in about an hour and a half late.",
+   "start": 20.252,
+   "end": 23.517
+  },
+  {
+   "i": 7,
+   "text": "Meanwhile, every new video feeds your brain something fresh,",
+   "start": 23.757,
+   "end": 27.287
+  },
+  {
+   "i": 8,
+   "text": "keeping it wide awake when it should be winding down.",
+   "start": 27.727,
+   "end": 30.601
+  },
+  {
+   "i": 9,
+   "text": "So you fall asleep later, sleep lighter, and wake up groggy.",
+   "start": 30.841,
+   "end": 34.348
+  },
+  {
+   "i": 10,
+   "text": "Which is why your phone should go to bed before you do.",
+   "start": 34.588,
+   "end": 37.712
+  }
+ ]
+}

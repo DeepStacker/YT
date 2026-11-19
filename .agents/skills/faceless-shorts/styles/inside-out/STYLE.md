@@ -44,11 +44,14 @@ Example to study and copy: `example/` = **WHAT IF YOU SWALLOW GUM?** (30 s, 11 s
 | `src/shots.js` | **the per-video file**: the shot list + sound cues |
 | `src/core/kit.js` | the component zoo (below) |
 | `src/core/lib.js` | `W H FPS`, palette `C`, `clamp lerp seg eo eio eob rnd`, `rr circle ell line fillAll bigText` |
+| `src/core/tech.js` | flat tech/product pieces (`import * as X`): `chat` window, `logo`, `cloud`, `doc`, `chunk`, `vec`, `db`, `beam`, `tool`, `hub`, `wire`, `badge`, `lock`, `shield`, `redact`, `meter`, `bolt`, `chip`, `panel` (trace/log/eval), `stack` (layers), `mark`, `task` |
+| `src/main.js` (formats) | `"format": "wide"` in script.json renders 16:9 with chapters, a talking host and a progress bar (SKILL.md, Long widescreen videos); shots may set `mood` / `hostInScene` |
+| `src/core/money.js` + `"look": "bold"` | illustrated money scenes (pump, split, swipe, shrink, store, loop, gate, hotdog, chart, grid100, card3d, gap, many, cash, math, tip, scale, receipt, timeline; options at the top of the file) and the bold colour look: chapter colours with moving stripes, white panels, counting numbers, push transitions; bold Shorts draw scenes 10% larger with captions near y 1640. A video imports `./core/money.js` in its `src/shots.js`. References: `videos/gas-stations/`, `videos/costco/`, `videos/short-gas-two-dollars/` |
 | `src/core/timing.js` | `L(i)` line start, `Le(i)` line end, `Wd(word, line)` word start (prefix match, throws if missing), `T.dur` |
 | `src/core/captions.js` | caption chunking + drawing (`CAP` = position/size) |
 | `src/main.js` | boot, camera (punch-in + slow push), cut flash, fades, `window.OP` for capture |
-| `tools/capture.mjs` | `check` · `cues` · `sheet` · `frames` · `video [start end] [--draft]` · `preview` |
-| `tools/mix.py` | voice + music bed (ducked) + procedural effects → `data/mix.wav` |
+| `SKILL/tools/capture.mjs` | `check` · `cues` · `sheet` · `frames` · `video [start end] [--draft]` · `preview` |
+| `SKILL/tools/mix.py` | voice + music bed (ducked) + procedural effects → `data/mix.wav` |
 | `data/` | `lines.json`, `words.json` (timing), `narration.wav`, `cues.json`, `mix.wav` |
 
 ## 5. The component zoo (`kit.js`, `import * as K`)

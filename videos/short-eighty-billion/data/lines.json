@@ -1,0 +1,68 @@
+{
+ "duration": 42.92,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lines": [
+  {
+   "i": 0,
+   "text": "An AI company reported an eighty billion dollar loss.",
+   "start": 0.15,
+   "end": 3.777
+  },
+  {
+   "i": 1,
+   "text": "That's Anthropic, the maker of Claude, in its filing with American regulators.",
+   "start": 3.977,
+   "end": 8.845
+  },
+  {
+   "i": 2,
+   "text": "Sounds like the end of the world.",
+   "start": 9.045,
+   "end": 10.763
+  },
+  {
+   "i": 3,
+   "text": "But what the business actually lost running itself was under one billion.",
+   "start": 10.963,
+   "end": 15.327
+  },
+  {
+   "i": 4,
+   "text": "The rest is mostly an accounting entry, which grew because the company's own value went up.",
+   "start": 15.527,
+   "end": 21.317
+  },
+  {
+   "i": 5,
+   "text": "Did you know a loss could work like that? Tell me in the comments.",
+   "start": 21.517,
+   "end": 24.941
+  },
+  {
+   "i": 6,
+   "text": "So next time you see a scary number, ask one question.",
+   "start": 25.141,
+   "end": 28.55
+  },
+  {
+   "i": 7,
+   "text": "Which loss am I looking at?",
+   "start": 28.751,
+   "end": 30.286
+  },
+  {
+   "i": 8,
+   "text": "One more trap. Annualized revenue usually means one good month, times twelve.",
+   "start": 30.486,
+   "end": 35.885
+  },
+  {
+   "i": 9,
+   "text": "The full video, is AI a bubble, is on our channel. Follow so you don't miss the next one.",
+   "start": 36.085,
+   "end": 41.72
+  }
+ ]
+}

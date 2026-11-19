@@ -1,0 +1,86 @@
+{
+ "duration": 47.425,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Five giants went down in six days.",
+   "start": 0.15,
+   "end": 2.07
+  },
+  {
+   "i": 1,
+   "text": "Microsoft, the airlines, the banks, Apple, even the N-S-A. So, is America under attack?",
+   "start": 2.27,
+   "end": 7.43
+  },
+  {
+   "i": 2,
+   "text": "Here's what each one actually said.",
+   "start": 7.63,
+   "end": 9.07
+  },
+  {
+   "i": 3,
+   "text": "Microsoft blamed a network upgrade.",
+   "start": 9.27,
+   "end": 10.83
+  },
+  {
+   "i": 4,
+   "text": "Air traffic control stopped flights across the country, after one new router in Arkansas flooded its network.",
+   "start": 11.03,
+   "end": 16.25
+  },
+  {
+   "i": 5,
+   "text": "JPMorgan blamed a software bug, and Apple blamed an internal update.",
+   "start": 16.45,
+   "end": 20.805
+  },
+  {
+   "i": 6,
+   "text": "And the N-S-A's classified network went down while it was installing a security patch.",
+   "start": 21.005,
+   "end": 24.665
+  },
+  {
+   "i": 7,
+   "text": "Do you think it's really a coincidence? Tell me in the comments.",
+   "start": 24.865,
+   "end": 27.545
+  },
+  {
+   "i": 8,
+   "text": "Officials say there's no sign of a coordinated attack.",
+   "start": 27.745,
+   "end": 29.985
+  },
+  {
+   "i": 9,
+   "text": "But look at the pattern. Every one was a routine change, made by the company itself.",
+   "start": 30.185,
+   "end": 33.745
+  },
+  {
+   "i": 10,
+   "text": "The same tools that update a million machines in a minute can break them just as fast.",
+   "start": 33.945,
+   "end": 37.445
+  },
+  {
+   "i": 11,
+   "text": "And that should worry you. No hacker needed.",
+   "start": 37.645,
+   "end": 40.185
+  },
+  {
+   "i": 12,
+   "text": "Our full video explains why one outage can take down half the internet. Subscribe to see how the tech you use really breaks.",
+   "start": 40.385,
+   "end": 46.225
+  }
+ ]
+}

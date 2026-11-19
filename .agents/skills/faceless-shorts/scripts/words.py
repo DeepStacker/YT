@@ -7,14 +7,37 @@
 The words keep the SCRIPT's spelling with the times Whisper heard. Words Whisper heard differently ("7" vs "seven")
 or missed share the time between their matched neighbours, by length. Also writes data/words.txt to eyeball.
 
+Any language: English uses small.en; other languages ("lang" in script.json, or the voice's language from voice.py)
+use the multilingual small model (~0.5 GB, downloaded once on first use). "whisper": "large-v3-turbo" overrides it.
+
 No Whisper (not installed, or its model can't download)? After voice.py the line times are exact anyway, so each
 line's words are spread inside it by length, with pauses at commas and full stops (within ~0.1-0.2 s of the speech).
 """
-import argparse, json, re, subprocess
+import argparse, json, re, subprocess, unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
 
-norm = lambda w: re.sub(r'[^a-z0-9]+', '', w.lower())
+
+def norm(w):
+    """a word's letters, marks and digits only (any script), lower case — what Whisper and the script are matched on"""
+    return ''.join(c for c in unicodedata.normalize('NFC', w.lower()) if unicodedata.category(c)[0] in 'LMN')
+
+
+CJK = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]')
+def tokens(text):
+    """script words; Chinese/Japanese have no spaces, so each of their characters is a word"""
+    out = []
+    for w in text.split():
+        out += [c for c in w if norm(c)] if CJK.search(w) else [w]
+    return [w for w in out if norm(w)]
+
+
+def whisper_setup(S, P):
+    """(model name, language) from script.json "lang" / data/lines.json, e.g. English -> small.en, Hindi -> small + 'hi'"""
+    lang = S.get('lang')
+    if not lang and (P / 'data/lines.json').exists(): lang = json.loads((P / 'data/lines.json').read_text()).get('lang')
+    code = (lang or 'en').split('-')[0].replace('cmn', 'zh')
+    return S.get('whisper') or ('small.en' if code == 'en' else 'small'), code
 
 
 def align(script_words, heard, t0, t1):
@@ -40,13 +63,13 @@ def align(script_words, heard, t0, t1):
 def inline_fallback(P, S):
     L = json.loads((P / 'data/lines.json').read_text())['lines']; words = []
     for i, ln in enumerate(S['lines']):
-        toks = [w for w in ln['text'].split() if norm(w)]
+        toks = tokens(ln['text'])
         wts = [len(norm(w)) + 2.5 + (2.5 if w.endswith(',') else 4.5 if re.search(r'[.?!]$', w) and k < len(toks) - 1 else 0) for k, w in enumerate(toks)]
         lo, hi = L[i]['start'], L[i]['end']; c = lo; tot = sum(wts)
         for w, wt in zip(toks, wts):
             d = (hi - lo) * wt / tot; speak = d - (hi - lo) * (wt - len(norm(w)) - 2.5) / tot
             words.append({'w': w, 'line': i, 's': round(c, 3), 'e': round(c + speak * 0.92, 3)}); c += d
-    (P / 'data/words.json').write_text(json.dumps(words, indent=1))
+    (P / 'data/words.json').write_text(json.dumps(words, indent=1, ensure_ascii=False))
     (P / 'data/words.txt').write_text('\n'.join(f"{w['s']:7.2f} {w['e']:7.2f}  L{w['line']:<2d} {w['w']}" for w in words))
     print(f'data/words.json: {len(words)} words (spread inside the voice line times)')
 
@@ -56,7 +79,8 @@ def main():
     P = Path(a.project); S = json.loads((P / 'script.json').read_text())
     try:
         from faster_whisper import WhisperModel
-        model = WhisperModel('small.en', device='cpu', compute_type='int8')
+        mname, code = whisper_setup(S, P)
+        model = WhisperModel(mname, device='cpu', compute_type='int8')
     except Exception as e:
         if a.audio or not (P / 'data/lines.json').exists():
             raise SystemExit(f'Whisper is needed for your own recording and could not load: {e}')
@@ -67,14 +91,14 @@ def main():
     try:   # decode with ffmpeg ourselves (avoids PyAV version problems), 16 kHz mono float32
         import numpy as np
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(P / 'data/narration.wav'), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-        segs, _ = model.transcribe(np.frombuffer(raw, dtype=np.float32), word_timestamps=True, vad_filter=False)
-        heard = [(w.word.strip(), w.start + 0.04, w.end) for s in segs for w in s.words]   # Whisper starts run a little early
+        segs, _ = model.transcribe(np.frombuffer(raw, dtype=np.float32), word_timestamps=True, vad_filter=False, language=code)
+        heard = [(c, w.start + 0.04, w.end) for s in segs for w in s.words for c in tokens(w.word)]   # CJK: one entry per character   # Whisper starts run a little early
     except Exception as e:
         if a.audio or not (P / 'data/lines.json').exists():
             raise SystemExit(f'Whisper could not transcribe the recording: {e}')
         print(f'Whisper failed ({type(e).__name__}: {e}); spreading words inside the exact line times instead')
         return inline_fallback(P, S)
-    toks = [(w, i) for i, ln in enumerate(S['lines']) for w in ln['text'].split() if norm(w)]
+    toks = [(w, i) for i, ln in enumerate(S['lines']) for w in tokens(ln['text'])]
     dur_audio = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(P / 'data/narration.wav')], capture_output=True, text=True).stdout)
     times = align([w for w, _ in toks], heard, 0.0, dur_audio)
     words = [{'w': w, 'line': i, 's': round(s, 3), 'e': round(e, 3)} for (w, i), (s, e) in zip(toks, times)]
@@ -82,13 +106,13 @@ def main():
         lines = []
         for i, ln in enumerate(S['lines']):
             ws = [w for w in words if w['line'] == i]; lines.append({'i': i, 'text': ln['text'], 'start': ws[0]['s'], 'end': ws[-1]['e']})
-        (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur_audio, 3), 'lines': lines}, indent=1))
+        (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur_audio, 3), 'lang': code, 'lines': lines}, indent=1, ensure_ascii=False))
     else:   # keep every word inside its line's exact TTS window
         L = json.loads((P / 'data/lines.json').read_text())['lines']
         for w in words: lo, hi = L[w['line']]['start'], L[w['line']]['end']; w['s'] = round(min(max(w['s'], lo), hi), 3); w['e'] = round(min(max(w['e'], w['s']), hi), 3)
-    (P / 'data/words.json').write_text(json.dumps(words, indent=1))
+    (P / 'data/words.json').write_text(json.dumps(words, indent=1, ensure_ascii=False))
     (P / 'data/words.txt').write_text('\n'.join(f"{w['s']:7.2f} {w['e']:7.2f}  L{w['line']:<2d} {w['w']}" for w in words))
-    print(f'data/words.json: {len(words)} words (Whisper heard {len(heard)})')
+    print(f'data/words.json: {len(words)} words (Whisper {mname}, {code}, heard {len(heard)})')
 
 
 if __name__ == '__main__':

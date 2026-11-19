@@ -1,0 +1,103 @@
+{
+ "style": "night-file",
+ "title": "A Job Interview Cost Binance $6 Billion",
+ "engine": "emotion",
+ "emotion": "calm",
+ "seed": 7,
+ "lead": 0.3,
+ "gap": 0.3,
+ "outro": 0.6,
+ "music": "tension",
+ "loop": "the last line ('...one friendly message.') runs straight into the first line, so a replay sounds continuous",
+ "sources": [
+  "Bloomberg, 3 Nov 2026, 'Binance Hackers Used Fake Job Interviews in Record Heist' (engineer approached on a job platform by someone posing as a project director, interviewed by a fake CEO, asked to download an assignment containing malicious code; per Binance's report): https://www.bloomberg.com/news/articles/2026-11-03/binance-hackers-used-fake-job-interviews-in-6-3-billion-heist",
+  "Bloomberg, 6 Nov 2026, 'Hackers Paid $15 to Drain $2.5 Billion From Binance in One Hit' (about 40% of the haul in one move): https://www.bloomberg.com/news/articles/2026-11-06/hackers-paid-15-to-drain-2-5-billion-from-binance-in-one-hit",
+  "CNN, 1 Nov 2026, withdrawals resume; Binance to absorb the loss, not users: https://www.cnn.com/2026/11/01/business/binance-withdrawals-crypto-heist",
+  "Wikipedia, Binance (29 Oct 2026, about $6.3 billion, largest digital-asset heist on record; Binance attributes it to North Korea, which denies involvement): https://en.wikipedia.org/wiki/Binance",
+  "Tracing: about $2.55 billion in attack-linked addresses as of 16 Nov 2026: https://bitcoinfoundation.org/news/ethereum/binance-hack-linked-wallet-shifts-142m-in-eth-across-seven-transfers/",
+  "Figures differ slightly between sources ($6 billion to $6.36 billion); the video says 'about'. The job-site chat and the call are labelled reconstructions; the room and cards are illustrations."
+ ],
+ "lines": [
+  {
+   "text": "The biggest crypto theft in history started with a job interview.",
+   "caps": "The biggest crypto *theft | started with | a job *interview.",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "October, twenty twenty six. A Binance engineer gets a message on a job site.",
+   "caps": "*October 2026. | A Binance *engineer | gets a message | on a job *site.",
+   "emotion": "calm"
+  },
+  {
+   "text": "Someone posing as a project director wants to hire them.",
+   "caps": "A project *director | wants to *hire them.",
+   "emotion": "calm",
+   "beat": "tension"
+  },
+  {
+   "text": "Then an interview, even a video call with the company's boss.",
+   "caps": "An *interview. | A video call | with the *boss.",
+   "emotion": "neutral"
+  },
+  {
+   "text": "None of those people were who they said they were.",
+   "caps": "None of them | were *real.",
+   "beat": "shock",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "The last step was a coding test to download. It carried hidden malware.",
+   "caps": "The last step: | a coding *test. | It carried *malware.",
+   "beat": "tension",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "Would you have opened that file? Tell me in the comments.",
+   "caps": "Would *you | have opened it? | Tell me in the *comments.",
+   "cta": "mid",
+   "emotion": "neutral"
+  },
+  {
+   "text": "On October twenty ninth, in under four hours, about six billion dollars walked out the door.",
+   "caps": "*October 29. | Under four *hours. | About *$6 billion | gone.",
+   "beat": "shock",
+   "emotion": "intense"
+  },
+  {
+   "text": "In one single move, they took about two and a half billion. It cost them around fifteen dollars.",
+   "caps": "One single *move: | about *$2.5 billion. | Cost to them: | about *$15.",
+   "beat": "surprise",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "Binance blamed North Korea, and North Korea denies it.",
+   "caps": "Binance blamed | North *Korea. | North Korea *denies it.",
+   "emotion": "neutral"
+  },
+  {
+   "text": "And if you're a Binance customer, it says you won't pay for the loss.",
+   "caps": "Binance *customers? | It says | they won't *pay.",
+   "beat": "relief",
+   "emotion": "calm"
+  },
+  {
+   "text": "So when a dream job finds you out of nowhere, be careful what you download.",
+   "caps": "A dream job | finds *you? | Careful what you *download.",
+   "beat": "tension",
+   "emotion": "dramatic"
+  },
+  {
+   "text": "This was Dark File four. Subscribe for File five.",
+   "caps": "Dark File *four. | *Subscribe for File *five.",
+   "cta": "end",
+   "emotion": "neutral"
+  },
+  {
+   "text": "And it all began with one friendly message.",
+   "caps": "It all began | with one *friendly | message.",
+   "emotion": "dramatic"
+  }
+ ]
+}

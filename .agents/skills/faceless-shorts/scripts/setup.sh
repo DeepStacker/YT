@@ -2,6 +2,7 @@
 # One-time setup. Safe to re-run. Prints "All set" when everything works (~0.9 GB of downloads, all free).
 #   checks Node.js 22+, ffmpeg, Chrome · builds the private Python env in ~/.faceless-shorts/venv
 #   (numpy, scipy, kokoro-onnx, faster-whisper) · downloads the Kokoro voice (~340 MB) and Whisper small.en (~0.5 GB)
+#   bash setup.sh --emotion   also installs the optional emotion voice engine (Chatterbox) in ~/.faceless-shorts/venv-emotion
 set -u
 ok=1; say() { printf '%-12s %s\n' "$1" "$2"; }
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -29,5 +30,15 @@ if [ -x "$PY" ]; then
   if "$PY" "$SKILL/scripts/voice.py" --download >/dev/null 2>&1; then say voice "ok (Kokoro, $FH/kokoro)"; else say voice "model download FAILED (check the internet connection, re-run)"; ok=0; fi
   if "$PY" -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8')" >/dev/null 2>&1; then say whisper "ok (small.en)"; else say whisper "model download FAILED (re-run setup.sh)"; ok=0; fi
 else say python-env "MISSING: install Python 3.10+ (python.org) or uv (docs.astral.sh/uv)"; ok=0; fi
+# Optional emotion engine (Chatterbox, MIT): its own env so torch never disturbs the Kokoro env. ~3 GB with models.
+if [ "${1:-}" = "--emotion" ]; then
+  EV="$FH/venv-emotion"
+  if [ ! -x "$EV/bin/python" ]; then if command -v uv >/dev/null; then uv venv --python 3.11 "$EV" >/dev/null 2>&1; elif [ -n "$PYBIN" ]; then $PYBIN -m venv "$EV"; fi; fi
+  if ! "$EV/bin/python" -c "import chatterbox, kokoro_onnx" 2>/dev/null; then
+    if command -v uv >/dev/null; then uv pip install --python "$EV/bin/python" -q chatterbox-tts kokoro-onnx "setuptools<81" >/dev/null 2>&1
+    else "$EV/bin/python" -m pip install -q chatterbox-tts kokoro-onnx "setuptools<81" >/dev/null 2>&1; fi
+  fi
+  if "$EV/bin/python" -c "import chatterbox, kokoro_onnx" 2>/dev/null; then say emotion "ok ($EV; models download on first use, ~2 GB)"; else say emotion "install FAILED: $EV/bin/python -m pip install chatterbox-tts kokoro-onnx"; ok=0; fi
+fi
 chmod +x "$SKILL"/scripts/*.sh "$SKILL"/scripts/py 2>/dev/null
 [ $ok = 1 ] && echo "All set" || { echo "Fix the MISSING items above, then run setup.sh again."; exit 1; }
