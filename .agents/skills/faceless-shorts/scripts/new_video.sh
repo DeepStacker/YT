@@ -17,5 +17,7 @@ DST="$PARENT/$NAME"
 # from the style's example for any file the video folder does not have.
 mkdir -p "$DST/src" "$DST/data" "$DST/renders" "$DST/review"
 cp "$SRC/script.json" "$DST/"; cp "$SRC/src/shots.js" "$DST/src/"
+# "made": the date engage.py uses to apply rules that start on a date (the Shorts action-and-camera plan, 2026-11-25) to new videos only
+awk -v d="$(date +%F)" 'NR == 1 && /^{/ { print; print " \"made\": \"" d "\","; next } { print }' "$DST/script.json" > "$DST/script.json.new" && mv "$DST/script.json.new" "$DST/script.json"
 echo "$DST"
 echo "style: $STYLE. Read $SKILL/styles/$STYLE/STYLE.md, then rewrite script.json + src/shots.js"

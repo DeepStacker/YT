@@ -1,8 +1,9 @@
 #!/bin/bash
 # One-time setup. Safe to re-run. Prints "All set" when everything works (~0.9 GB of downloads, all free).
 #   checks Node.js 22+, ffmpeg, Chrome · builds the private Python env in ~/.faceless-shorts/venv
-#   (numpy, scipy, kokoro-onnx, faster-whisper) · downloads the Kokoro voice (~340 MB) and Whisper small.en (~0.5 GB)
+#   (numpy, scipy, kokoro-onnx, faster-whisper; on Apple Silicon the MLX forced aligner) · downloads the Kokoro voice (~340 MB) and Whisper small.en (~0.5 GB)
 #   bash setup.sh --emotion   also installs the optional emotion voice engine (Chatterbox) in ~/.faceless-shorts/venv-emotion
+#   bash setup.sh --clone     also installs the voice clone (owner's voice) and the premium voice finish
 #   bash setup.sh --youtube   also installs the YouTube API client (scripts/youtube.py: full-quality upload, scheduling, stats)
 set -u
 ok=1; say() { printf '%-12s %s\n' "$1" "$2"; }
@@ -30,12 +31,27 @@ if [ -x "$PY" ]; then
   if "$PY" -c "$CHECK" 2>/dev/null; then say python-env "ok ($VENV)"; else say python-env "BROKEN: run  $PY -m pip install numpy scipy kokoro-onnx faster-whisper"; ok=0; fi
   if "$PY" "$SKILL/scripts/voice.py" --download >/dev/null 2>&1; then say voice "ok (Kokoro, $FH/kokoro)"; else say voice "model download FAILED (check the internet connection, re-run)"; ok=0; fi
   if "$PY" -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8')" >/dev/null 2>&1; then say whisper "ok (small.en)"; else say whisper "model download FAILED (re-run setup.sh)"; ok=0; fi
+  # Forced aligner (Apple Silicon only, ~1.8 GB model on first use): words.py re-times each line with it; without it Whisper's times stand
+  if [ "$(uname -m)" = "arm64" ] && [ "$(uname -s)" = "Darwin" ]; then
+    "$PY" -c "import mlx_qwen3_asr" 2>/dev/null || { if command -v uv >/dev/null; then uv pip install --python "$PY" -q "mlx-qwen3-asr[aligner]==0.4.4" >/dev/null 2>&1; else "$PY" -m pip install -q "mlx-qwen3-asr[aligner]==0.4.4" >/dev/null 2>&1; fi; }
+    "$PY" -c "import mlx_qwen3_asr" 2>/dev/null && say aligner "ok (Qwen3-ForcedAligner, MLX)" || say aligner "not installed (optional: word times fall back to Whisper)"
+  fi
 else say python-env "MISSING: install Python 3.10+ (python.org) or uv (docs.astral.sh/uv)"; ok=0; fi
 # Optional emotion engine (Chatterbox, MIT): its own env so torch never disturbs the Kokoro env. ~3 GB with models.
 if [ "${1:-}" = "--youtube" ] && [ -x "${PY:-}" ]; then
   if command -v uv >/dev/null; then uv pip install --python "$PY" -q google-api-python-client google-auth-oauthlib >/dev/null 2>&1
   else "$PY" -m pip install -q google-api-python-client google-auth-oauthlib >/dev/null 2>&1; fi
   "$PY" -c "import googleapiclient, google_auth_oauthlib" 2>/dev/null && say youtube-api "ok (next: scripts/py scripts/youtube.py auth)" || { say youtube-api "FAILED"; ok=0; }
+fi
+# Optional voice clone (Qwen3-TTS Base on MLX, Apache-2.0) + premium finish (Resemble Enhance, MIT): voice.py "engine": "clone",
+# "voice_fx": "premium". Two own environments; the enhancer model (~690 MB) comes from Hugging Face. Apple Silicon only.
+if [ "${1:-}" = "--clone" ] && command -v uv >/dev/null; then
+  uv venv -q --python 3.12 "$FH/venv-clone" >/dev/null 2>&1; uv pip install --python "$FH/venv-clone/bin/python" -q "mlx-audio==0.6.7" scipy >/dev/null 2>&1
+  uv venv -q --python 3.11 "$FH/venv-enhance" >/dev/null 2>&1; uv pip install --python "$FH/venv-enhance/bin/python" -q resemble-enhance >/dev/null 2>&1
+  M="$FH/resemble-enhance"; for f in enhancer_stage2/ds/G/default/mp_rank_00_model_states.pt enhancer_stage2/ds/G/latest enhancer_stage2/hparams.yaml; do
+    [ -s "$M/$f" ] || { mkdir -p "$M/$(dirname "$f")"; curl -sL -o "$M/$f" "https://huggingface.co/ResembleAI/resemble-enhance/resolve/main/$f"; }; done
+  "$FH/venv-clone/bin/python" -c "import mlx_audio" 2>/dev/null && "$FH/venv-enhance/bin/python" -c "import resemble_enhance" 2>/dev/null \
+    && say clone "ok (voice profiles: $FH/voices/<name>/ref.wav + profile.json)" || { say clone "FAILED"; ok=0; }
 fi
 if [ "${1:-}" = "--emotion" ]; then
   EV="$FH/venv-emotion"

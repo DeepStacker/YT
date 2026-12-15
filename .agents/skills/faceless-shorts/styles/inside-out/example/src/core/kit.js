@@ -1,34 +1,8 @@
 // Inside Out engine: the COMPONENT ZOO. Every reusable thing on screen lives here.
 // All functions draw immediately with the shared ctx, in 1080x1920 canvas pixels unless a scale is given.
-import { ctx, C, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, fillAll } from './lib.js';
+import { ctx, C, W, H, VIEW, TAU, lerp, clamp, rnd, rr, circle, ell, line, fillAll } from './lib.js';
 
 // ═════════════════════════ PROPS ═════════════════════════
-/** a piece of gum (pill shape). s = scale (1 = 80x52 px) */
-export function gum(x, y, s, rot = 0, sx = 1, sy = 1) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sx, s * sy);
-  rr(-40, -26, 80, 52, 24); ctx.fillStyle = C.gum; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.gumEdge; ctx.stroke();
-  ell(-14, -11, 14, 6, C.white, -0.3);
-  circle(14, 8, 4, '#E2DCD0'); circle(24, -4, 3, '#E2DCD0'); circle(-4, 10, 3, '#E2DCD0');
-  ctx.restore();
-}
-
-/** the J-shaped stomach (flat, pink, highlight). s = scale; pulse 0..1 swells it */
-function stomachPath() {
-  ctx.beginPath(); ctx.moveTo(-30, -110);
-  ctx.bezierCurveTo(-30, -40, -120, -20, -100, 50);
-  ctx.bezierCurveTo(-80, 120, 40, 120, 90, 60);
-  ctx.bezierCurveTo(120, 25, 110, -10, 95, -20);
-}
-export function stomach(x, y, s, pulse = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  stomachPath(); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 92 + pulse * 14; ctx.stroke();
-  stomachPath(); ctx.strokeStyle = C.pink; ctx.lineWidth = 80 + pulse * 14; ctx.stroke();
-  ctx.save(); ctx.translate(-8, -8); stomachPath(); ctx.strokeStyle = C.pinkLight; ctx.globalAlpha = 0.7; ctx.lineWidth = 22; ctx.stroke(); ctx.restore();
-  ctx.restore();
-}
-/** the stomach's top opening in local units (where the esophagus joins), for a stomach drawn at (x, y, s) */
-export const stomachTop = (x, y, s) => [x - 30 * s, y - 110 * s];
-
 /** flat heart icon. beat 0..1 scales it up */
 export function heart(x, y, s, beat = 0) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s * (1 + beat * 0.12), s * (1 + beat * 0.12));
@@ -134,7 +108,7 @@ export function shockLines(x, y, r, a) {
 /** (A) real world: a simple room with a window, framed picture, plant and floor */
 export function room() {
   fillAll(C.bg);
-  ctx.fillStyle = C.floor; ctx.fillRect(-300, 1560, W + 600, 700);
+  ctx.fillStyle = C.floor; ctx.fillRect(VIEW.x, 1560, VIEW.w, 700);
   rr(600, 230, 360, 440, 22); ctx.fillStyle = C.white; ctx.fill();
   rr(622, 252, 316, 396, 12); ctx.fillStyle = C.sky; ctx.fill();
   ell(720, 360, 70, 30, C.white); ell(770, 345, 50, 34, C.white);
@@ -151,8 +125,8 @@ export function xray(t) {
   for (let x = 0; x <= W; x += 90) { ctx.beginPath(); ctx.moveTo(x, -300); ctx.lineTo(x, H + 300); ctx.stroke(); }
   for (let y = 0; y <= H; y += 90) { ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); ctx.stroke(); }
   const sy = ((t * 700) % (H + 400)) - 200;
-  ctx.globalAlpha = 0.1; ctx.fillStyle = C.cyan; ctx.fillRect(-300, sy, W + 600, 70);
-  ctx.globalAlpha = 0.25; ctx.fillRect(-300, sy + 66, W + 600, 6); ctx.globalAlpha = 1;
+  ctx.globalAlpha = 0.1; ctx.fillStyle = C.cyan; ctx.fillRect(VIEW.x, sy, VIEW.w, 70);
+  ctx.globalAlpha = 0.25; ctx.fillRect(VIEW.x, sy + 66, VIEW.w, 6); ctx.globalAlpha = 1;
 }
 /** (C) inside the stomach: wobbling pink wall, folds, acid pool (acid = 0..1 strength), rising bubbles */
 export function insideStomach(t, acid = 1) {
@@ -213,134 +187,5 @@ export function gutTube(y, t = 0, width = 300) {
   tube(); ctx.strokeStyle = C.pinkLight; ctx.globalAlpha = 0.5; ctx.lineWidth = width * 0.2; ctx.stroke(); ctx.globalAlpha = 1;
 }
 
-// ═════════════════════════ CHARACTER ═════════════════════════
-// One hero: flat man, blue tee, navy pants. Origin = chest centre; at s = 1 he is ~950 px tall (head top -480, feet +620).
-// Arm poses are elbow/hand points for the RIGHT arm (the left mirrors). Blend them with armPose(a, b, t).
-export const ARM = {
-  down: { e: [172, 0], h: [176, 138] },
-  mouth: { e: [220, -50], h: [58, -262] },     // hand at the mouth (eating, gasp)
-  point: { e: [240, -90], h: [205, -300] },    // index finger up (pass finger: angle)
-  wave: { e: [250, -120], h: [300, -330] },
-  hip: { e: [250, 20], h: [150, 110] },
-};
-export const armPose = (a, b, t) => ({ e: [lerp(a.e[0], b.e[0], t), lerp(a.e[1], b.e[1], t)], h: [lerp(a.h[0], b.h[0], t), lerp(a.h[1], b.h[1], t)] });
-/** mouth position in the man's local coords (for things going in / out of the mouth) */
-export const MOUTH = [0, -272];
-/** points along the food path in local coords: mouth -> throat -> stomach top -> inside stomach */
-export const FOOD_PATH = [[0, -262], [0, -200], [-4, -80], [-12, 58]];
-
-function arm(side, pose, finger, xr, tee = C.shirt) {
-  const sx = side, sh = [140 * sx, -170], e = [pose.e[0] * sx, pose.e[1]], h = [pose.h[0] * sx, pose.h[1]];
-  const ang = Math.atan2(h[1] - e[1], h[0] - e[0]);
-  if (xr) {
-    line([sh, e], C.cyan, 58); line([e, h], C.cyan, 52);
-    ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 38, 32, C.cyan); ctx.restore();
-    if (finger != null) { ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(finger); rr(-15, -90, 30, 88, 15); ctx.fillStyle = C.cyan; ctx.fill(); rr(-10, -85, 20, 78, 10); ctx.fillStyle = C.xnavy; ctx.fill(); line([[0, -76], [0, -10]], C.cyan, 6); ctx.restore(); }
-    line([sh, e], C.xnavy, 48); line([e, h], C.xnavy, 42);
-    ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 33, 27, C.xnavy); for (const k of [-12, 0, 12]) line([[-10, k * 0.8], [28, k]], C.cyan, 6); ctx.restore();
-    line([sh, e], C.cyan, 13); circle(e[0], e[1], 11, C.cyan);
-    const nx = -(h[1] - e[1]), ny = h[0] - e[0], nl = Math.hypot(nx, ny) || 1, ox = nx / nl * 7, oy = ny / nl * 7;
-    line([[e[0] + ox, e[1] + oy], [h[0] + ox, h[1] + oy]], C.cyan, 7); line([[e[0] - ox, e[1] - oy], [h[0] - ox, h[1] - oy]], C.cyan, 7);
-    return;
-  }
-  line([sh, e], C.skin, 50); line([e, h], C.skin, 44);
-  line([sh, [lerp(sh[0], e[0], 0.55), lerp(sh[1], e[1], 0.55)]], tee, 72);       // short sleeve
-  if (finger != null) { ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(finger); rr(-11, -86, 22, 80, 11); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore(); }
-  ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 34, 28, C.skin); ell(-2, -sx * 22, 15, 10, C.skin, -0.5 * sx); ctx.restore();
-}
-function torsoPath() {
-  ctx.beginPath(); ctx.moveTo(-50, -214);
-  ctx.bezierCurveTo(-130, -214, -162, -196, -164, -120); ctx.lineTo(-140, 192); ctx.quadraticCurveTo(-138, 210, -120, 210);
-  ctx.lineTo(120, 210); ctx.quadraticCurveTo(138, 210, 140, 192); ctx.lineTo(164, -120); ctx.bezierCurveTo(162, -196, 130, -214, 50, -214); ctx.closePath();
-}
-function skeletonTorso(pulse) {
-  ctx.save(); torsoPath(); ctx.clip();
-  ctx.fillStyle = C.xnavy; ctx.fillRect(-170, -220, 340, 440);
-  for (let y = -192; y < 200; y += 32) { rr(-14, y, 28, 24, 7); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.9; ctx.fill(); }
-  ctx.globalAlpha = 1; ctx.strokeStyle = C.cyan; ctx.lineCap = 'round';
-  for (const sd of [-1, 1]) {
-    ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(sd * 22, -186); ctx.quadraticCurveTo(sd * 80, -202, sd * 146, -180); ctx.stroke();
-    for (let i = 0; i < 6; i++) { const y = -150 + i * 37; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(sd * 18, y); ctx.quadraticCurveTo(sd * 152, y - 26, sd * 116, y + 56); ctx.stroke(); }
-    ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(sd * 72, 232, 74, 46, 0, Math.PI, TAU); ctx.stroke();
-  }
-  line([[0, -205], [-4, -80]], C.pink, 22);
-  stomach(20, 10, 0.8, pulse);
-  ctx.restore();
-  ctx.save(); ctx.globalAlpha = 0.8; torsoPath(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 7; ctx.stroke(); ctx.restore();
-}
-function head(o) {
-  ctx.save(); ctx.translate(0, -350);
-  ell(0, -34, 116, 94, C.hair);
-  for (const sd of [-1, 1]) { ell(sd * 104, 14, 22, 28, C.skin); ell(sd * 106, 14, 10, 15, C.skinShade); }
-  ell(0, 12, 102, 112, C.skin);
-  // fringe with side part
-  ctx.beginPath(); ctx.moveTo(-104, -6); ctx.quadraticCurveTo(-118, -112, -14, -124); ctx.quadraticCurveTo(96, -132, 112, -26);
-  ctx.quadraticCurveTo(92, -70, 40, -74); ctx.quadraticCurveTo(-20, -76, -58, -50); ctx.quadraticCurveTo(-86, -34, -104, -6); ctx.closePath();
-  ctx.fillStyle = C.hair; ctx.fill(); rr(-106, -40, 18, 46, 8); ctx.fill(); rr(88, -40, 18, 46, 8); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-60, -98); ctx.quadraticCurveTo(0, -118, 62, -96); ctx.strokeStyle = C.hairHi; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke();
-  // brows: brow 0..1 raises them; smirk tilts
-  const br = (o.brow || 0) * 16, tl = o.smirk ? 1 : 0, fr = o.frown ? 1 : 0;
-  ctx.strokeStyle = C.hair; ctx.lineWidth = 12;
-  ctx.beginPath(); ctx.moveTo(-66, -26 - br - fr * 6); ctx.quadraticCurveTo(-44, -40 - br - tl * 4, -20, -32 - br + tl * 6 + fr * 12); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(20, -32 - br - tl * 8 + fr * 12); ctx.quadraticCurveTo(44, -42 - br - tl * 10, 66, -28 - br - tl * 6 - fr * 6); ctx.stroke();
-  // eyes: 'n' | 'wide' | 'closed'
-  if (o.eyes === 'wide') {
-    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 40, 6, 24, 27, 0, 0, TAU); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); circle(sd * 40, 8, 12, C.ink); circle(sd * 40 + 4, 3, 4, C.white); }
-  } else if (o.eyes === 'closed') {
-    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 40, 2, 13, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); }
-  } else {
-    const look = o.look || 0;
-    for (const sd of [-1, 1]) { ell(sd * 40 + look * 6, 6, 11, 14, C.ink); circle(sd * 40 + 4 + look * 6, 1, 4, C.white); }
-  }
-  ctx.beginPath(); ctx.moveTo(4, 26); ctx.quadraticCurveTo(16, 44, 0, 48); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
-  ctx.globalAlpha = 0.3; for (const sd of [-1, 1]) ell(sd * 62, 46, 20, 12, C.pink); ctx.globalAlpha = 1;
-  // mouth: 'smile' | 'smirk' | 'chew' | 'o' | 'flat' | 'grin'
-  const m = o.mouth || 'smile'; ctx.lineCap = 'round'; ctx.strokeStyle = C.mouth; ctx.lineWidth = 8;
-  if (m === 'smile') { ctx.beginPath(); ctx.moveTo(-24, 70); ctx.quadraticCurveTo(0, 90, 24, 70); ctx.stroke(); }
-  if (m === 'smirk') { ctx.beginPath(); ctx.moveTo(-22, 74); ctx.quadraticCurveTo(8, 88, 32, 64); ctx.stroke(); }
-  if (m === 'flat') { ctx.beginPath(); ctx.moveTo(-20, 76); ctx.lineTo(20, 76); ctx.stroke(); }
-  if (m === 'chew') ell(0, 76, 18, 4 + 8 * (o.chew || 0), C.mouth);
-  if (m === 'o') { ell(0, 80, 20, 27, C.mouth); ell(0, 96, 13, 8, C.pink); }
-  if (m === 'grin') { ctx.beginPath(); ctx.moveTo(-34, 66); ctx.quadraticCurveTo(0, 112, 34, 66); ctx.closePath(); ctx.fillStyle = C.mouth; ctx.fill(); rr(-26, 66, 52, 12, 4); ctx.fillStyle = C.white; ctx.fill(); }
-  ctx.restore();
-}
-/**
- * The hero. o = { x, y, s, shirt, shirtShade (colour another character), arm (pose), finger (rad or null), eyes, mouth, chew, brow, smirk, frown, look (-1..1),
- *   xray (bool: whole body becomes x-ray, head stays normal), pulse (stomach swell 0..1),
- *   holding: [drawFn(x, y)] drawn at the right hand, inside: [x, y, rot] a gum drawn inside the body (local coords) }
- */
-export function man(o) {
-  const s = o.s || 1, XR = !!o.xray;
-  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s);
-  if (XR) {
-    for (const x of [-128, 6]) {
-      rr(x, 180, 122, 440, 40); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.cyan; ctx.stroke();
-      const cx = x + 61; line([[cx, 200], [cx, 380]], C.cyan, 16); circle(cx, 400, 20, C.cyan); line([[cx - 9, 420], [cx - 9, 600]], C.cyan, 8); line([[cx + 9, 420], [cx + 9, 600]], C.cyan, 8);
-    }
-    rr(-36, -250, 72, 60, 20); ctx.fillStyle = C.xnavy; ctx.fill();
-    for (let y = -246; y < -200; y += 22) { rr(-13, y, 26, 16, 6); ctx.fillStyle = C.cyan; ctx.fill(); }
-  } else {
-    rr(-128, 180, 122, 440, 40); ctx.fillStyle = C.pants; ctx.fill(); rr(6, 180, 122, 440, 40); ctx.fill();
-    rr(6, 180, 40, 440, [0, 0, 0, 30]); ctx.fillStyle = C.pantsShade; ctx.fill();
-    rr(-36, -250, 72, 60, 20); ctx.fillStyle = C.skin; ctx.fill();
-  }
-  const tee = o.shirt || C.shirt, teeShade = o.shirtShade || C.shirtShade;   // shirt colour tells characters apart
-  arm(-1, o.armL || ARM.down, null, XR, tee);
-  if (XR) skeletonTorso(o.pulse || 0);
-  else {
-    torsoPath(); ctx.fillStyle = tee; ctx.fill();
-    ctx.save(); torsoPath(); ctx.clip(); ctx.beginPath(); ctx.moveTo(95, -220); ctx.quadraticCurveTo(70, 0, 100, 220); ctx.lineTo(200, 220); ctx.lineTo(200, -220); ctx.closePath(); ctx.fillStyle = teeShade; ctx.fill(); ctx.restore();
-    ctx.beginPath(); ctx.ellipse(0, -214, 46, 26, 0, 0, Math.PI); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = teeShade; ctx.lineWidth = 12; ctx.stroke();
-  }
-  head(o);
-  const ra = o.arm || ARM.down;
-  arm(1, ra, o.finger ?? null, XR, tee);
-  if (o.holding) o.holding(ra.h[0] - 34, ra.h[1] - 14);
-  if (o.inside) gum(o.inside[0], o.inside[1], 0.5, o.inside[2] || 0);
-  ctx.restore();
-}
-/** follow FOOD_PATH: u 0..1 → [x, y] in the man's local coords */
-export function foodAt(u) {
-  const P = FOOD_PATH, n = P.length - 1, k = clamp(u) * n, i = Math.min(n - 1, Math.floor(k)), f = k - i;
-  return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)];
-}
+// The host and the props inside his body live in the shared engine (core/host.js, 2026-11-24); the kit re-exports them
+export { gum, stomach, stomachTop, ARM, armPose, MOUTH, FOOD_PATH, blinkAt, man, foodAt } from './host.js';

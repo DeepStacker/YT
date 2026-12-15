@@ -1,0 +1,295 @@
+{
+ "made": "2026-12-13",
+ "style": "studio-3d",
+ "title": "Delhi Iron Pillar Me Jang Kyun Nahi Lagta?",
+ "format": "short",
+ "music": "cinematic",
+ "channel": "hi",
+ "series": "invented",
+ "lang": "hi",
+ "title_variants": [
+  "1600 Saal Se Jang Nahi: Lauh Stambh Ka Science",
+  "लौह स्तंभ को जंग क्यों नहीं लगती? Phosphorus Ka Kamaal"
+ ],
+ "engine": "emotion",
+ "voice_ref": "~/.faceless-shorts/voices/hi-narrator",
+ "voice_fx": "premium",
+ "seed": 31,
+ "speed": 1.1,
+ "lead": 0.05,
+ "outro": 1.5,
+ "gap": 0.2,
+ "flow": true,
+ "emotion": "serious",
+ "written": {
+  "मॉनसून": "Monsoon",
+  "फ़ॉस्फ़ोरस": "Phosphorus",
+  "मिसावाइट": "Misawite",
+  "कमेंट": "comment",
+  "सब्सक्राइब": "Subscribe",
+  "एसी": "AC"
+ },
+ "qa_alias": {
+  "monsoon": "मॉनसून",
+  "phosphorus": "फ़ॉस्फ़ोरस",
+  "misawite": "मिसावाइट",
+  "comment": "कमेंट",
+  "subscribe": "सब्सक्राइब",
+  "ac": "एसी",
+  "delhi": "दिल्ली"
+ },
+ "photos": [
+  {
+   "commons": "File:Iron Pillar of Delhi with Qutb Minar.jpg",
+   "file": "commons-file-iron-pillar-of-delhi-with-qutb-minar-jpg-0.jpg",
+   "note": "फ़ोटो: Subrata Rationalist, CC BY-SA 4.0, Wikimedia Commons"
+  }
+ ],
+ "lines": [
+  {
+   "text": "दिल्ली का लोहे का खंभा: सोलह सौ बरसातें, ज़ंग नहीं!",
+   "caps": "*दिल्ली का | लोहे का *खंभा | *1600 बरसातें | *ज़ंग नहीं!",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "monsoon rain lashes the dark iron pillar in the Qutb courtyard at dusk; water streams down its shaft and lightning flashes through the great stone arch behind it",
+   "cam": "crane+push"
+  },
+  {
+   "text": "और आपका लोहे का गेट, एक मॉनसून में लाल पड़ जाता है।",
+   "caps": "और *आपका | लोहे का *गेट | *एक | *Monsoon में | *लाल पड़ जाता है",
+   "beat": "tension",
+   "caps_ok": true,
+   "gap": 0.25,
+   "act": "your green steel gate in the rain, in time-lapse: rust blooms orange from every joint, paint blisters and flakes fall; you push it and the rotten bottom hinge gives, the leaf drops and scrapes the ground",
+   "cam": "track+handheld"
+  },
+  {
+   "text": "छह टन से भारी ये लोहा, आख़िर बचा कैसे?",
+   "caps": "*छह टन से | *भारी ये लोहा | *आख़िर | *बचा कैसे?",
+   "open_loop": true,
+   "rehook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "gap": 0.2,
+   "act": "the camera circles the pillar in the rain while the real photograph of the pillar slides in beside it",
+   "cam": "orbit+pull"
+  },
+  {
+   "text": "लोहे पर पानी और हवा मिलें, तो ज़ंग बनती है,",
+   "caps": "*लोहे पर | *पानी और *हवा | तो *ज़ंग | *बनती है",
+   "beat": "tension",
+   "emotion": "serious",
+   "gap": 0.1,
+   "act": "macro on one bar of your gate: a raindrop lands on the bare steel and an orange bloom of rust spreads out from under it",
+   "cam": "push+tilt"
+  },
+  {
+   "text": "जो फूलकर झड़ती है, और नीचे का लोहा फिर खुलता है।",
+   "caps": "जो *फूलकर | *झड़ती है | और *नीचे का | *लोहा फिर | *खुलता है",
+   "beat": "tension",
+   "gap": 0.3,
+   "act": "the bar cut open in section: the orange rust layer swells, cracks and peels off in flakes, fresh grey steel shows underneath and starts to rust again, the bar getting thinner",
+   "cam": "track+pan"
+  },
+  {
+   "text": "पर इस खंभे का लोहा, अलग तरह से बना था।",
+   "caps": "*पर | इस *खंभे का | *लोहा | *अलग तरह | से बना था",
+   "rehook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "gap": 0.1,
+   "act": "the camera whips from the crumbling gate bar back to the pillar standing dark and whole in the rain, then pushes in on its base",
+   "cam": "pan+push"
+  },
+  {
+   "text": "हथौड़े से बने इस लोहे में, आज से दोगुना फ़ॉस्फ़ोरस है।",
+   "caps": "*हथौड़े से | *बने | इस लोहे में | *आज से | *दोगुना | *Phosphorus है",
+   "beat": "awe",
+   "emotion": "warm",
+   "caps_ok": true,
+   "gap": 0.25,
+   "act": "reconstruction: glowing lumps of hot iron are hammered together into the shaft, sparks flying at every blow; the hot metal then turns x-ray and shows yellow specks of phosphorus all through it",
+   "cam": "orbit+crane"
+  },
+  {
+   "text": "आपके घर का सबसे पुराना लोहा? कमेंट कीजिए।",
+   "caps": "आपके घर का | *सबसे पुराना | *लोहा? | *comment कीजिए",
+   "cta": "mid",
+   "emotion": "warm",
+   "caps_ok": true,
+   "gap": 0.3,
+   "act": "the camera rises up the pillar past its carved bell capital as the rain thins and the sky behind the arch brightens",
+   "cam": "crane+tilt"
+  },
+  {
+   "text": "शुरू में ये खंभा भी तेज़ी से जंगाया,",
+   "caps": "*शुरू में | ये *खंभा भी | *तेज़ी से | *जंगाया",
+   "rehook": true,
+   "beat": "tension",
+   "emotion": "serious",
+   "gap": 0.1,
+   "act": "time-lapse on the freshly made, bright grey pillar: in its first few years an orange skin of rust creeps over it while days and rains flicker past",
+   "cam": "orbit+push"
+  },
+  {
+   "text": "पर फ़ॉस्फ़ोरस ने उसके नीचे, एक पतली कसी परत बना दी: मिसावाइट।",
+   "caps": "पर *Phosphorus ने | *उसके नीचे | एक *पतली | *कसी परत | बना दी: | *Misawite",
+   "beat": "awe",
+   "caps_ok": true,
+   "gap": 0.2,
+   "act": "the pillar's skin in section: yellow phosphorus specks gather at the line between the iron and the orange rust, and a thin, dark, glassy layer grows along it and seals it",
+   "cam": "push+crane"
+  },
+  {
+   "text": "बारिश में भीगना, धूप में सूखना, हर चक्कर ने इसे और कस दिया,",
+   "caps": "*बारिश में भीगना | *धूप में सूखना | हर *चक्कर ने | इसे और *कस दिया",
+   "rehook": true,
+   "beat": "relief",
+   "gap": 0.1,
+   "act": "in section, rain films the skin and sun dries it again and again; at every cycle the dark layer packs tighter, its pores closing, while outside the courtyard flicks between rain and sun",
+   "cam": "track+pan"
+  },
+  {
+   "text": "सोलह सौ साल में भी, ये परत काग़ज़ से पतली रही।",
+   "caps": "*1600 साल में भी | ये *परत | *काग़ज़ से | *पतली रही",
+   "beat": "awe",
+   "gap": 0.35,
+   "act": "in section, a sheet of paper slides in edge-on beside the dark layer for scale: the layer is thinner than the paper, and the iron beneath it is untouched",
+   "cam": "push+orbit",
+   "caps_ok": true
+  },
+  {
+   "text": "यानी ज़ंग ही इसकी ढाल बन गई!",
+   "caps": "यानी *ज़ंग ही | इसकी *ढाल | *बन गई!",
+   "payoff": true,
+   "beat": "awe",
+   "emotion": "warm",
+   "caps_ok": true,
+   "gap": 0.3,
+   "act": "a raindrop hits the dark sealed layer and beads off, the iron under it untouched; the camera pulls out of the skin to the whole pillar standing in golden evening sun",
+   "cam": "pull+crane"
+  },
+  {
+   "text": "आपका गेट कब रंगा था? सब्सक्राइब कीजिए, कल: बावड़ी, बिना बिजली का एसी!",
+   "caps": "आपका *गेट | *कब रंगा था? | *Subscribe कीजिए | *कल: बावड़ी | बिना *बिजली का | *AC!",
+   "cta": "end",
+   "end_card": true,
+   "emotion": "warm",
+   "caps_ok": true,
+   "act": "the camera cranes high over the sunlit courtyard and orbits the pillar against the golden sky; the end card comes up",
+   "cam": "crane+orbit"
+  }
+ ],
+ "hook": {
+  "pattern": "belief-flip",
+  "subject": "खंभा",
+  "frame0": "खंभा (the Delhi iron pillar) in monsoon rain: the dark pillar with its capital large in frame from low outside the railing, rain streaming down the shaft, lightning at 0.55 s, the arch behind; only the caption on screen",
+  "demand": {
+   "url": "https://www.youtube.com/watch?v=wZZX4GKHisk",
+   "views": 117425,
+   "subs": 8010,
+   "checked": "2026-12-13"
+  },
+  "asks": "दिल्ली के लौह स्तंभ को 1600 साल से ज़ंग क्यों नहीं लगी? (Concepts Unfolder | jitesh Yadav, '1600 साल पुराने लोहे का डरावना सच! | Iron Pillar of Delhi', 117,425 views on 8,010 subscribers, uploaded 2026-11-24, 14.7x subs; PraveenMohan, 'Iron Pillar that never RUSTS - Ancient Secret Revealed?', 874,242 views; Historic Hindi, 'जानिए लौह स्तम्भ को क्यों नहीं लगता ज़ंग?', 244,161 views; RAHASYA Tv India, 68,905 views. Read from YouTube's public metadata with yt-dlp on 2026-12-13, nothing downloaded. Most Hindi results call it an 'unsolved mystery' or 'ancient secret'; none shows the protective layer forming in 3D)"
+ },
+ "strategy": {
+  "audience": "Hindi-speaking viewers in India who have seen or heard of the Qutb Minar iron pillar (school textbooks, Delhi trips) and live with rusting gates, grilles and bikes every monsoon; How It Was Invented (ये कैसे बना) on @PeeltheStackHindi; promised by yesterday's Short (tyreburst-hi: 'कल: सोलह सौ साल का लौह स्तंभ, ज़ंग क्यों नहीं?')",
+  "search": "delhi iron pillar jang kyu nahi lagta; lauh stambh me jang kyon nahi lagti; iron pillar of delhi rust; qutub minar iron pillar; loha jang kyu khata hai; iron pillar mystery",
+  "hook_number": "R. Balasubramaniam (IIT Kanpur), Current Science 82(11), 10 June 2002, pp. 1357-1365: the 1600-year-old pillar's resistance comes from a protective passive film; P (> 0.1 % in ancient Indian iron) at the metal-scale interface catalyses delta-FeOOH (misawite), an amorphous, adherent, compact layer next to the metal; alternate wetting and drying turns amorphous phosphates crystalline with a large drop in porosity; an initial fast corrosion rate (modelled as the first three years), after which corrosion 'virtually ceases'; the protective film after about 1600 years is about 2 mils (0.05 mm) thick. Wikipedia (citing Balasubramaniam): more than six tonnes; modern blast-furnace iron usually under 0.05 % P",
+  "why_views": "Promised by name in yesterday's Hindi Short (rule 10). The pillar is one of India's most-searched 'mystery' objects; a recent Hindi upload on a 8K-sub channel has 117K views (14.7x subs) and PraveenMohan's has 874K, but the Hindi results sell it as unsolved. We show the real, sourced answer happening in 3D: the stake is the viewer's own rusting gate (line 2), the open loop (how did six tonnes of iron survive?) is answered in the last 20 % with the twist that the rust itself became its shield",
+  "earning": "Hindi Shorts views toward the expanded YPP tier (plan §4b); the same file as a Facebook Reel; no product (upload.no_products)",
+  "next": "Kal: Baoli, bina bijli ka AC? (promised in the end line; the coordinator makes it)"
+ },
+ "upload": {
+  "intro": "Delhi iron pillar me jang kyun nahi lagta? Qutub Minar ke paas khada ye lauh stambh lagbhag 1600 saal se khule aasmaan ke neeche hai, jabki aapke ghar ka loha ek monsoon mein laal pad jaata hai. Is Short mein dekhiye ki aam loha kaise jang khaata hai, aur is khambhe ka loha alag kyun hai: Phosphorus, aur ek patli Misawite ki parat jo khud jang se bani aur dhaal ban gayi.",
+  "summary": "Delhi iron pillar (Qutub Minar ke paas ka lauh stambh) mein jang kyun nahi lagta? Aam lohe par paani aur hawa milte hain to jang (rust) banti hai, jo phool kar papdi ki tarah jhad jaati hai aur neeche naya loha khul jaata hai. Is khambhe ka loha hathode se peet-peet kar (forge welding) bana tha aur usmein Phosphorus aaj ke lohe se dugne se bhi zyada hai (0.1 % se upar). Shuru mein khambha bhi tezi se jangaya, par Phosphorus ne lohe aur jang ke beech ek patli, kasi hui parat banwa di: Misawite (delta-FeOOH), aur saath mein phosphate ki parat. Baarish mein bheegna aur dhoop mein sookhna is parat ko aur kasta gaya. IIT Kanpur ke Prof. R. Balasubramaniam ke mutaabik 1600 saal mein ye surakshit parat sirf lagbhag 0.05 mm moti hai: jang hi iski dhaal ban gayi.",
+  "pin": "Aapke ghar ke gate par aakhri baar paint kab hua tha? Saal likhiye!",
+  "audio_langs": [
+   "hi"
+  ],
+  "no_products": "The Short explains a natural protective film on ancient iron; no product is shown or discussed, and linking a rust spray or primer would suggest the pillar's protection can be bought",
+  "disclaimer": "Lohe ka banna (garam tukdon ko peet kar jodna) aur pehle saalon ki jang 3D reconstruction mein dikhaye gaye hain; parat aur Phosphorus ke kan samjhaane ke liye bade aur rang mein dikhaye gaye hain. Tathya: R. Balasubramaniam (IIT Kanpur), Current Science, 2002, aur ASI.",
+  "hashtags": "#History #IronPillar #HowItWasInvented #Delhi #shorts",
+  "seo": {
+   "primary": "delhi iron pillar",
+   "secondary": [
+    "iron pillar of delhi why doesn't it rust",
+    "why does the iron pillar of delhi not rusted",
+    "qutub minar iron pillar",
+    "mehrauli lauh stambh",
+    "iron pillar of delhi history"
+   ],
+   "questions": [
+    "Delhi iron pillar mein jang kyun nahi lagta?",
+    "Misawite kya hai?",
+    "Lohe mein jang kyun lagti hai?"
+   ],
+   "faq": [
+    {
+     "q": "Delhi iron pillar mein jang kyun nahi lagta?",
+     "a": "Is lohe mein Phosphorus aaj ke lohe se dugne se bhi zyada hai (0.1 % se upar). Shuru ke kuch saal ye bhi tezi se jangaya, par Phosphorus ne lohe aur jang ke beech ek patli, kasi hui parat banwa di (Misawite, delta-FeOOH, aur phosphate ki parat). Baarish aur dhoop ke chakkar is parat ko aur kaste gaye, aur uske baad jang lagbhag ruk gayi (R. Balasubramaniam, IIT Kanpur, Current Science 2002)."
+    },
+    {
+     "q": "Misawite kya hai?",
+     "a": "Misawite (delta-FeOOH) lohe ka ek oxy-hydroxide hai, yaani jang ka hi ek roop. Delhi ke lauh stambh par ye lohe ki sateh se chipki ek ghani, patli parat banata hai jo paani aur hawa ko andar jaane se rokti hai. 1600 saal mein ye surakshit parat sirf lagbhag 0.05 mm moti hai."
+    },
+    {
+     "q": "Lohe mein jang kyun lagti hai?",
+     "a": "Lohe par paani aur hawa (oxygen) milte hain to jang banti hai. Aam lohe ki jang phool kar papdi ki tarah jhad jaati hai, neeche naya loha khul jaata hai aur wo bhi jang khaata rehta hai, isliye gate aur grill ko paint ki zaroorat hoti hai."
+    }
+   ],
+   "in_video": "Delhi iron pillar (Qutub Minar ke paas ka lauh stambh) mein jang kyun nahi lagta? Aam lohe par paani aur hawa milte hain to jang (rust) banti hai, jo phool kar papdi ki tarah jhad jaati hai aur neeche naya loha khul jaata hai. Is khambhe ka loha hathode se peet-peet kar (forge welding) bana tha aur usmein Phosphorus aaj ke lohe se dugne se bhi zyada hai (0.1 % se upar). Shuru mein khambha bhi tezi se jangaya, par Phosphorus ne lohe aur jang ke beech ek patli, kasi hui parat banwa di: Misawite (delta-FeOOH), aur saath mein phosphate ki parat. Baarish mein bheegna aur dhoop mein sookhna is parat ko aur kasta gaya. IIT Kanpur ke Prof. R. Balasubramaniam ke mutaabik 1600 saal mein ye surakshit parat sirf lagbhag 0.05 mm moti hai: jang hi iski dhaal ban gayi.",
+   "reels_hashtags": [
+    "#IronPillar",
+    "#History",
+    "#Delhi"
+   ],
+   "checked": "2026-12-13",
+   "locked": true
+  },
+  "tags": [
+   "delhi iron pillar",
+   "iron pillar of delhi",
+   "delhi iron pillar jang kyu nahi lagta",
+   "iron pillar of delhi why doesn't it rust",
+   "qutub minar iron pillar",
+   "qutub minar iron pillar history in hindi",
+   "mehrauli lauh stambh",
+   "lauh stambh",
+   "iron pillar of delhi history",
+   "misawite",
+   "Peel the Stack Hindi",
+   "How It Was Invented",
+   "why does the iron pillar of delhi not rusted"
+  ]
+ },
+ "sources": [
+  "R. Balasubramaniam, 'On the growth kinetics of the protective passive film of the Delhi iron pillar', Current Science 82(11), 10 June 2002, pp. 1357-1365 (IIT Kanpur), https://www.currentscience.ac.in/Volumes/82/11/1357.pdf :: 'The corrosion resistance of the 1600-year-old Delhi iron pillar (DIP) is due to the formation of a protective passive film'; 'In the initial stages, the rust comprises of lepidocrocite and goethite. These forms of rust do not offer excellent protection'; 'The first step in enhanced corrosion resistance of the DIP results from the catalytic formation of delta-FeOOH. This phase is amorphous in nature and forms as an adherent compact layer next to the metal-scale interface. Its formation is catalysed by the presence of phosphorus'; 'delta-FeOOH forms a barrier between the rust and the metal'; 'ancient Indian irons, the presence of significant amounts of P in the metal (> 0.1%)'; 'In case of alternate wetting and drying cycles ... the amorphous phosphates can transform to crystalline modifications and in this process there is a large reduction in porosity'; 'The initial fast rate of corrosion is aided by the entrapped slag inclusions'; a linear rate 'for the first three years' is assumed; 'its thickness after a period of approximately 1600 years is 2 mils' (1 mil = 25.4 micrometres, so about 0.05 mm, thinner than a sheet of ordinary paper, about 0.1 mm); 'the corrosion of the pillar virtually ceases once the protective film forms' (lines 0, 3-4, 8-11)",
+  "R. Balasubramaniam, 'On the corrosion resistance of the Delhi iron pillar', Corrosion Science 42 (2000) 2103-2129 (cited by the 2002 paper as ref. 1 for the rust characterisation: amorphous oxyhydroxides, magnetite, crystalline iron hydrogen phosphate hydrate) (lines 9-10, background)",
+  "R. Balasubramaniam, 'Delhi Iron Pillar: New Insights' (Indian Institute of Advanced Study, Shimla, and Aryan Books International, New Delhi, 2002), ISBN 81-7305-223-9; book summary https://home.iitk.ac.in/~bala/journalpaper/books/book_1.pdf :: chapters on 'the origin of high phosphorus contents in the Delhi pillar iron', the oldest Sanskrit inscription and 'the identity of Chandra', 'the manufacturing methodology employed to construct the main body of the pillar' and 'the process of formation of the protective passive film (which is responsible for the superior corrosion resistance of the pillar)' (lines 6, 9)",
+  "Archaeological Survey of India, 'Qutb Minar' https://asi.nic.in/qutb-minar/ :: 'The Iron Pillar in the courtyard bears an inscription in Sanskrit in Brahmi script of fourth century AD, according to which the pillar was set up as a Vishnudhvaja (standard of god Vishnu) on the hill known as Vishnupada in memory of a mighty king named Chandra' (line 0: about 1,600 years old; read via search excerpt 2026-12-13, asi.nic.in serves a script page to fetchers)",
+  "UNESCO World Heritage Centre, 'Qutb Minar and its Monuments, Delhi' (No. 233) https://whc.unesco.org/en/list/233 :: 'a 4th century AD Sanskrit inscription describing the exploits of a ruler named Chandra, believed to be the Gupta king Chandragupta II (375-413)' (age, background)",
+  "Wikipedia, 'Iron pillar of Delhi' https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi (read 2026-12-13; cross-check only, every figure traced to Balasubramaniam) :: 'more than six tonnes'; height 7.21 m from top to bottom of base, 1.12 m of it below ground; phosphorus in the pillar's iron '> 0.1%, average 0.25%' against modern blast-furnace iron 'usually less than 0.05%'; constructed by forge welding; Balasubramaniam's three factors: slag and unreduced iron oxide particles, high phosphorus, 'alternate wetting and drying' (lines 2, 6, 10)",
+  "Dropped as unverifiable or contested: 'no manganese' (a near-surface microprobe reading reports traces), the exact 402 CE date (sources give the 4th or early 5th century and the reign 375-415 CE), ghee anointing (UNESCO calls it probable only), the 'nobody knows' and alien myths. The pillar did rust at first; the video says so (line 8)",
+  "Visual honesty: the forging (line 6) and the pillar's first years (line 8) are labelled 3D reconstructions; the layers in section are drawn enlarged and in colour; the real pillar is shown with its Commons photo (credited on screen and in the description)",
+  "Next Short (line 12): stepwells (baoli) of India and why their depths stay cooler than the surface; to be sourced in that Short",
+  "Demand: YouTube public metadata read 2026-12-13 (see hook.asks)"
+ ],
+ "thumb": {
+  "t": 1.6,
+  "title": "1600 Saal, *Jang Nahi!"
+ },
+ "thumb_variants": [
+  {
+   "t": 40.0,
+   "title": "Jang Hi *Dhaal Bani"
+  },
+  {
+   "t": 5.5,
+   "title": "Aapka Gate *Kyun Sada?"
+  }
+ ]
+}

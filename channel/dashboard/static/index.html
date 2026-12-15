@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dashboard-token" content="__TOKEN__">
+<title>Peel the Stack Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Peel the Stack: operations</h1>
+  <nav id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="videos">Videos</button>
+    <button data-tab="todos">Your to-dos</button>
+    <button data-tab="income">Income</button>
+  </nav>
+  <span id="stamp"></span>
+</header>
+<main>
+  <section id="overview"></section>
+  <section id="videos" hidden></section>
+  <section id="todos" hidden></section>
+  <section id="income" hidden></section>
+</main>
+<dialog id="confirm"><form method="dialog"><h2 id="c-title"></h2><p id="c-body"></p>
+  <div class="row"><button value="cancel">Cancel</button><button value="ok" id="c-ok" class="danger">Upload to YouTube</button></div></form></dialog>
+<dialog id="logbox"><h2 id="l-title">Upload</h2><pre id="l-log"></pre><div id="l-result"></div>
+  <div class="row"><button id="l-close">Close</button></div></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

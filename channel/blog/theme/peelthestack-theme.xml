@@ -1,0 +1,1307 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<!--
+  Peel the Stack: custom Blogger theme, v1.0.0 (2026-11-22).
+  Source of truth: channel/blog/theme/peelthestack-theme.xml in the channel workspace.
+  Install and widget notes: channel/blog/theme/README.md.
+  Layout: sticky navy header (Header1 + PageList1), main column (Blog1, ContactForm1 on the
+  Contact page), sidebar (HTML1 About, PopularPosts1, Label1, BlogArchive1), footer.
+  Ads: AdSense Auto ads only. No ad units are hard-coded and Blog1 inline ads are off.
+-->
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title.escaped/></title>
+  <b:else/>
+    <title><data:view.title.escaped/> | Peel the Stack</title>
+  </b:if>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- all-head-content already writes canonical, og:url, og:title, og:description and og:image. -->
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+  </b:if>
+  <meta expr:content='data:view.isPost ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
+  <meta content='Peel the Stack' property='og:site_name'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:view.title.escaped' name='twitter:title'/>
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+  </b:if>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='data:view.featuredImage' name='twitter:image'/>
+  </b:if>
+  <meta content='#151A26' name='theme-color'/>
+  <link href='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s180-c-k-c0x00ffffff-no-rj' rel='apple-touch-icon'/>
+
+  <b:if cond='data:view.isHomepage'>
+    <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@graph&quot;:[{&quot;@type&quot;:&quot;Organization&quot;,&quot;@id&quot;:&quot;<data:blog.canonicalHomepageUrl/>#org&quot;,&quot;name&quot;:&quot;Peel the Stack&quot;,&quot;url&quot;:&quot;<data:blog.canonicalHomepageUrl/>&quot;,&quot;logo&quot;:&quot;https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s240-c-k-c0x00ffffff-no-rj&quot;,&quot;sameAs&quot;:[&quot;https://www.youtube.com/@PeeltheStack&quot;,&quot;https://www.youtube.com/@PeeltheStackHindi&quot;,&quot;https://www.instagram.com/peelthestack&quot;,&quot;https://www.facebook.com/peelthestack&quot;]},{&quot;@type&quot;:&quot;WebSite&quot;,&quot;name&quot;:&quot;<data:blog.title.jsonEscaped/>&quot;,&quot;url&quot;:&quot;<data:blog.canonicalHomepageUrl/>&quot;,&quot;publisher&quot;:{&quot;@id&quot;:&quot;<data:blog.canonicalHomepageUrl/>#org&quot;},&quot;potentialAction&quot;:{&quot;@type&quot;:&quot;SearchAction&quot;,&quot;target&quot;:&quot;<data:blog.canonicalHomepageUrl/>search?q={search_term_string}&quot;,&quot;query-input&quot;:&quot;required name=search_term_string&quot;}}]}</script>
+  </b:if>
+
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+
+<b:skin version='1.0.0'><![CDATA[
+/* ==========================================================================
+   Peel the Stack theme. Light only, mobile first.
+   Tokens first; every colour used below comes from here.
+   ========================================================================== */
+:root{
+  --navy:#151A26;
+  --navy-2:#1F2636;
+  --navy-line:rgba(255,255,255,.09);
+  --yellow:#FFD43B;
+  --green:#3FA45B;
+  --blue:#3A7BD5;
+  --red:#E62117;
+  --red-dark:#C41B12;
+  --bg:#F7F6F2;
+  --card:#FFFFFF;
+  --ink:#1A1A1E;
+  --ink-2:#383B45;
+  --muted:#5C606B;
+  --on-navy:#C9CEDA;
+  --line:#E6E3DA;
+  --line-2:#D5D1C5;
+  --link:#1F5FBF;
+  --link-hover:#123F86;
+  --green-ink:#22703A;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(21,26,38,.05),0 6px 18px rgba(21,26,38,.06);
+  --shadow-hover:0 2px 6px rgba(21,26,38,.08),0 16px 36px rgba(21,26,38,.13);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --wrap:1200px;
+  --gutter:16px;
+}
+@media (min-width:768px){:root{--gutter:24px}}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,svg,video,iframe{max-width:100%}
+img{height:auto;border:0}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--link-hover)}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{color:var(--ink);font-weight:800;line-height:1.2;letter-spacing:-.015em}
+button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.section,.widget{margin:0;padding:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-64px;z-index:200;background:var(--yellow);color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px;color:var(--navy)}
+.icon{width:18px;height:18px;flex:none;fill:currentColor}
+.icon-stroke{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{margin:0 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green-ink)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn-ghost-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost-dark:hover{border-color:#fff;color:#fff}
+
+/* ---------- Header ---------- */
+.site-header{position:-webkit-sticky;position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;transition:box-shadow .2s ease}
+.site-header.is-compact{box-shadow:0 8px 24px rgba(10,12,20,.28)}
+.site-header .bar{position:relative;display:flex;align-items:center;gap:10px;height:64px;transition:height .2s ease}
+.site-header.is-compact .bar{height:54px}
+.brand{flex:1 1 auto;min-width:0}
+.brand-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;color:#fff;text-decoration:none}
+.brand-link:hover{color:#fff}
+.brand-logo{display:block;width:38px;height:38px;border-radius:10px;flex:none;transition:width .2s ease,height .2s ease}
+.is-compact .brand-logo{width:32px;height:32px}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{margin:0;font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.brand-tagline{display:none;margin:2px 0 0;font-size:12.5px;font-weight:500;line-height:1.3;color:var(--on-navy);white-space:nowrap}
+.btn-subscribe{flex:none;min-height:40px;padding:0 12px;font-size:14px;gap:6px}
+.btn-subscribe .icon{width:16px;height:16px}
+.btn-subscribe .label-long{display:none}
+.nav-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer}
+.nav-toggle:hover{background:rgba(255,255,255,.08)}
+.nav-toggle .icon{width:24px;height:24px}
+.nav-toggle .icon-close{display:none}
+.nav-open .nav-toggle .icon-open{display:none}
+.nav-open .nav-toggle .icon-close{display:block}
+.site-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:4px var(--gutter) 16px;background:var(--navy);border-top:1px solid var(--navy-line);box-shadow:0 16px 28px rgba(10,12,20,.3)}
+.nav-open .site-nav{display:block}
+.nav-list{list-style:none;margin:0;padding:0}
+.nav-list a{display:block;padding:13px 2px;border-bottom:1px solid var(--navy-line);color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.nav-list li:last-child a{border-bottom:0}
+.nav-list a:hover{color:var(--yellow)}
+.nav-list a[aria-current]{color:var(--yellow)}
+@media (max-width:359px){.brand-name{font-size:15px}.brand-logo{width:32px;height:32px}}
+@media (max-width:374px){.btn-subscribe{width:40px;padding:0}.btn-subscribe .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (min-width:960px){
+  .site-header .bar{height:72px;gap:16px}
+  .site-header.is-compact .bar{height:58px}
+  .brand-logo{width:42px;height:42px}
+  .brand-name{font-size:19px}
+  .nav-toggle{display:none}
+  .site-nav{display:block;position:static;padding:0;background:none;border:0;box-shadow:none}
+  .nav-list{display:flex;align-items:center;gap:2px}
+  .nav-list a{padding:8px 12px;border:0;border-radius:8px;color:#D9DDE6;font-size:15px;font-weight:600}
+  .nav-list a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav-list a[aria-current]{color:#fff;background:rgba(255,212,59,.12);box-shadow:inset 0 -2px 0 var(--yellow);border-radius:8px 8px 2px 2px}
+  .btn-subscribe{min-height:42px;padding:0 18px}
+}
+@media (min-width:1180px){
+  .brand-tagline{display:block}
+  .is-compact .brand-tagline{display:none}
+  .btn-subscribe .label-long{display:inline}
+}
+
+/* ---------- Page layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:24px;padding-bottom:56px}
+.main{min-width:0}
+@media (min-width:1024px){.layout{grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding-top:36px;padding-bottom:72px}}
+
+/* ---------- Home intro and series chips ---------- */
+.home-intro{margin:0 0 24px}
+.home-title{margin:0 0 10px;font-size:30px;line-height:1.12;letter-spacing:-.028em}
+.home-title .hl{background:linear-gradient(transparent 62%,rgba(255,212,59,.75) 62%);padding:0 2px}
+.home-lede{margin:0 0 18px;max-width:60ch;font-size:17px;line-height:1.55;color:var(--ink-2)}
+@media (min-width:768px){.home-title{font-size:40px}.home-lede{font-size:18px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+@media (max-width:639px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips li{flex:none}}
+.chip .dot{width:10px;height:10px;border-radius:3px;flex:none;background:var(--muted)}
+.chip-money .dot{background:var(--green)}
+.chip-ai .dot{background:var(--blue)}
+.chip-dark .dot{background:var(--navy)}
+.chip-game .dot{background:var(--yellow);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chip-net .dot{background:var(--red)}
+
+/* ---------- List headers (label, search, archive) ---------- */
+.list-header{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.list-title{margin:0;font-size:30px;letter-spacing:-.025em}
+.list-sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+@media (min-width:768px){.list-title{font-size:36px}}
+.section-heading{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin:12px 0 -4px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--line-2)}
+
+/* ---------- Pills (labels / series) ---------- */
+.pills{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:#EFEDE6;color:var(--ink-2);font-size:12px;font-weight:700;line-height:1;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.pill:hover{background:#E3E0D6;color:var(--ink)}
+.pill[data-label='How It Actually Makes Money']{background:#E1F2E6;color:#1C6432}
+.pill[data-label='AI Unmasked']{background:#E3EDFB;color:#1B4C98}
+.pill[data-label='Dark Files']{background:var(--navy);color:var(--yellow)}
+.pill[data-label='Game Money']{background:#FFF1C2;color:#6E5100}
+.pill[data-label='Internet Breakdowns']{background:#FCE5E3;color:#A0150E}
+.pill[data-label='Is It Worth It?']{background:#EAE5F7;color:#4A3A86}
+.card .pills .pill:nth-child(n+3){display:none}
+
+/* ---------- Post cards ---------- */
+.post-list{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:640px){.post-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.card-thumb{position:relative;display:block;aspect-ratio:16 / 9;background:var(--navy);overflow:hidden}
+.card-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card:hover .card-thumb img{transform:scale(1.035)}
+.thumb-fallback{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1F2636 0%,#151A26 60%)}
+.thumb-fallback img{width:72px !important;height:72px !important;border-radius:16px;opacity:.9}
+img.is-fallback{object-fit:contain !important;padding:8%;background:linear-gradient(135deg,#1F2636 0%,#151A26 60%)}
+.post-body img.is-fallback{max-width:320px;padding:24px}
+.card-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:16px 18px 18px}
+.card-title{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.012em}
+.card-title a{color:var(--ink);text-decoration:none}
+.card-title a::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;border-radius:var(--radius)}
+.card:hover .card-title a{color:var(--link-hover)}
+.card-title a:focus-visible{outline:none}
+.card-title a:focus-visible::after{outline:3px solid var(--blue);outline-offset:-3px}
+.card-snippet{margin:0;color:var(--muted);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--muted);font-size:13.5px;font-weight:500}
+.card .meta{margin-top:auto;padding-top:2px}
+.meta .sep{color:#9A968B}
+.meta .rt:empty{display:none}
+.meta .rt::before{content:'\00B7';margin-right:8px;color:#9A968B}
+
+/* Featured (latest) post on the home page */
+.card-featured{grid-column:1 / -1}
+.card-featured .card-title{font-size:23px;line-height:1.22;letter-spacing:-.02em}
+.card-featured .card-snippet{-webkit-line-clamp:3;font-size:16px}
+.badge-latest{position:absolute;top:12px;left:12px;z-index:2;padding:6px 10px;border-radius:999px;background:var(--yellow);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+@media (min-width:768px){
+  .card-featured{flex-direction:row}
+  .card-featured .card-thumb{flex:0 0 56%;aspect-ratio:auto;min-height:280px}
+  .card-featured .card-body{justify-content:center;padding:26px 28px}
+  .card-featured .card-title{font-size:27px}
+}
+
+/* Pager on list pages */
+.list-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:32px 0 0}
+.list-pager .older{margin-left:auto}
+.empty-state{padding:32px 24px;background:#fff;border:1px dashed var(--line-2);border-radius:var(--radius);text-align:center;color:var(--muted)}
+.empty-state h2{margin:0 0 6px;font-size:22px}
+
+/* ---------- Article (post and static page) ---------- */
+.entry{margin:0 calc(-1 * var(--gutter));padding:22px var(--gutter) 30px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media (min-width:768px){.entry{margin:0;padding:40px 56px 48px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}}
+@media (max-width:559px){.entry .byline{flex-basis:100%;margin-bottom:2px}.entry .byline + .sep{display:none}}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px;font-size:14px;font-weight:500;color:var(--muted)}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--link-hover);text-decoration:underline}
+.breadcrumb .sep{color:#9A968B}
+.entry-header{margin:0 0 26px}
+.entry-header .pills{margin:0 0 14px}
+.entry-title{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.028em}
+@media (min-width:768px){.entry-title{font-size:40px}}
+.is-page .entry-header{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.entry .meta{margin-top:16px;font-size:14.5px}
+.byline{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700}
+.byline img{width:28px;height:28px;border-radius:8px}
+
+/* Article typography */
+.post-body{max-width:72ch;font-size:18px;line-height:1.7;color:var(--ink);overflow-wrap:break-word}
+@media (min-width:768px){.post-body{font-size:19px}}
+.post-body > :first-child{margin-top:0}
+.post-body p{margin:0 0 1.15em}
+.is-post .post-body > p:first-child{font-size:1.1em;line-height:1.6;color:var(--ink-2)}
+.post-body h2{margin:1.9em 0 .55em;font-size:1.42em;line-height:1.25}
+.post-body h3{margin:1.6em 0 .45em;font-size:1.15em;line-height:1.3}
+.post-body h4{margin:1.4em 0 .4em;font-size:1em}
+.post-body ul,.post-body ol{margin:0 0 1.2em;padding-left:1.35em}
+.post-body li{margin:.4em 0;padding-left:.15em}
+.post-body li::marker{color:var(--green);font-weight:700}
+.post-body b,.post-body strong{font-weight:700}
+.post-body a{font-weight:500}
+.post-body img{display:block;max-width:100%;height:auto;margin:1.3em auto !important;border-radius:12px !important}
+.post-body figure{margin:1.4em 0}
+.post-body figcaption,.post-body .tr-caption{font-size:.8em;color:var(--muted);text-align:center;margin-top:6px}
+.post-body blockquote{margin:1.6em 0;padding:6px 0 6px 20px;border-left:4px solid var(--yellow);font-size:1.06em;color:var(--ink-2)}
+.post-body blockquote p:last-child{margin-bottom:0}
+.post-body hr{height:1px;margin:2.2em 0;border:0;background:var(--line)}
+.post-body code{padding:.12em .35em;border-radius:6px;background:#F1EFE8;font-size:.88em}
+.post-body pre{overflow:auto;padding:16px;border-radius:12px;background:var(--navy);color:#E9ECF2;font-size:.85em;line-height:1.55}
+.post-body pre code{padding:0;background:none}
+.post-body iframe{max-width:100%;border:0}
+.post-body div[style*='padding-bottom:56.25%']{border-radius:14px;box-shadow:0 10px 28px rgba(21,26,38,.16);background:var(--navy)}
+.post-body h3 + ul{font-size:.86em !important;color:var(--muted)}
+.post-body h3 + ul a{font-weight:400}
+
+/* Tables */
+.table-scroll{margin:1.5em 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.post-body table{width:100%;border-collapse:collapse;font-size:.86em;line-height:1.5;background:#fff}
+.table-scroll table{margin:0}
+.post-body th,.post-body td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.post-body th{background:#F3F1EA;font-weight:700;white-space:nowrap}
+.post-body tr:last-child td{border-bottom:0}
+.post-body tbody tr:nth-child(even) td{background:#FBFAF7}
+
+/* The "Key numbers" box the articles use (inline-styled div; !important beats its inline style) */
+.post-body .key-numbers,.post-body div[style*='border:2px solid']{margin:1.8em 0 !important;padding:18px 22px !important;border:1px solid #EED98A !important;border-left:5px solid var(--yellow) !important;border-radius:14px !important;background:#FFFBEA !important}
+.post-body .key-numbers > p:first-child,.post-body div[style*='border:2px solid'] > p:first-child{margin:0 0 8px !important;font-size:.74em;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#6E5100}
+.post-body .key-numbers ul,.post-body div[style*='border:2px solid'] ul{margin:0 !important}
+.post-body .key-numbers li::marker,.post-body div[style*='border:2px solid'] li::marker{color:#C9A100}
+
+/* FAQ (h2 "FAQ" followed by <p><b>Question</b><br/>Answer</p>) */
+.post-body .faq-item{margin:0 0 12px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:.95em}
+.post-body .faq-item > b:first-child,.post-body .faq-item > strong:first-child{display:block;margin-bottom:6px;font-size:1.03em;line-height:1.4;color:var(--ink)}
+.post-body .faq-item > b:first-child + br,.post-body .faq-item > strong:first-child + br{display:none}
+
+/* ---------- Under the article ---------- */
+.watch-cta{display:flex;flex-direction:column;gap:16px;margin:36px 0 0;padding:22px;border-radius:18px;background:var(--navy);color:#fff;background-image:radial-gradient(circle at 100% 0,rgba(58,123,213,.35),transparent 55%)}
+.watch-cta-icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--red);flex:none}
+.watch-cta-icon .icon{width:24px;height:24px}
+.watch-cta-copy{flex:1;min-width:0}
+.watch-cta-title{margin:0 0 4px;color:#fff;font-size:20px}
+.watch-cta-text{margin:0;color:var(--on-navy);font-size:15px;line-height:1.5}
+.watch-cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media (min-width:640px){.watch-cta{flex-direction:row;align-items:flex-start;gap:20px;padding:26px 28px}}
+
+.share{margin:32px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.share-title{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.share-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.share-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.share-btn:hover{border-color:var(--ink);color:var(--ink)}
+.share-btn .icon{width:16px;height:16px}
+.share-btn.is-done{border-color:var(--green);background:#E1F2E6;color:#1C6432}
+
+.about-box{display:flex;gap:16px;align-items:flex-start;margin:28px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.about-box img{width:56px;height:56px;border-radius:14px;flex:none}
+.about-box h2{margin:0 0 4px;font-size:17px}
+.about-box p{margin:0 0 8px;color:var(--ink-2);font-size:15px;line-height:1.55}
+.about-box .links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:600}
+
+.related{margin:40px 0 0}
+.related-title,.comments-title{margin:0 0 16px;font-size:22px}
+.related-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:560px){.related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mini-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;transition:box-shadow .2s ease,transform .2s ease}
+.mini-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);color:var(--ink)}
+.mini-card .card-thumb{aspect-ratio:16 / 9}
+.mini-card-body{padding:12px 14px 14px}
+.mini-card-title{display:-webkit-box;margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.35;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini-card-date{font-size:12.5px;color:var(--muted)}
+@media (max-width:559px){.mini-card{flex-direction:row;align-items:stretch}.mini-card .card-thumb{flex:0 0 128px;aspect-ratio:auto;min-height:78px}.mini-card .card-thumb img{position:absolute;top:0;left:0}.mini-card-body{display:flex;flex-direction:column;justify-content:center;padding:10px 12px}}
+
+.post-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:36px 0 0}
+@media (min-width:640px){.post-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.post-nav a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s ease}
+.post-nav a:hover{border-color:var(--ink);color:var(--ink)}
+.post-nav .dir{display:block;margin-bottom:4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.post-nav .ttl{display:block;font-size:15.5px;font-weight:700;line-height:1.35}
+.post-nav .older{text-align:right}
+@media (min-width:640px){.post-nav .older{grid-column:2}}
+
+/* ---------- Comments (Blogger's threaded comment markup) ---------- */
+.comments{margin:40px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.comments h3.title{margin:0 0 16px;font-size:22px}
+.comments .comment-thread ol{margin:0;padding:0;list-style:none}
+.comments .comment-thread li{margin:0}
+.comments .comment{margin:0 0 18px}
+.comments .avatar-image-container{float:left;width:36px;height:36px;margin-right:12px;border-radius:50%;overflow:hidden;background:#EFEDE6}
+.comments .avatar-image-container img{width:36px;height:36px;object-fit:cover}
+.comments .comment-block{margin-left:48px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.comments .comment-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:4px}
+.comments .comment-header .user,.comments .comment-header .user a{color:var(--ink);font-weight:700;font-style:normal;text-decoration:none}
+.comments .datetime,.comments .datetime a{font-size:12.5px;color:var(--muted);text-decoration:none}
+.comments .comment-content{margin:0;font-size:15.5px;line-height:1.6}
+.comments .comment-actions{display:flex;gap:14px;margin-top:6px;font-size:13px;font-weight:600}
+.comments .comment-replies{margin:12px 0 0 24px}
+@media (min-width:640px){.comments .comment-replies{margin-left:48px}}
+.comments .thread-toggle,.comments .thread-count{font-size:13px}
+.comments .continue a{display:inline-block;margin:6px 0 0 48px;font-size:14px;font-weight:600}
+.comments .comment-footer{margin:16px 0 0}
+.comments #comment-post-message,.comments .comment-form h4{margin:0 0 8px;font-size:17px}
+.comments #comment-editor{width:100%;min-height:90px;border:0}
+.comments .loadmore{display:none}
+
+/* ---------- Contact page form (ContactForm1) ---------- */
+.contact-section{display:none;margin:24px 0 0}
+.page-contact .contact-section{display:block}
+.contact-card{margin:0 calc(-1 * var(--gutter));padding:22px var(--gutter) 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+@media (min-width:768px){.contact-card{margin:0;padding:32px 56px 36px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}}
+.contact-card h2{margin:0 0 4px;font-size:22px}
+.contact-card .hint{margin:0 0 18px;color:var(--muted);font-size:15px}
+.contact-form .field{margin:0 0 14px}
+.contact-form label{display:block;margin:0 0 6px;font-size:14px;font-weight:700}
+.contact-form input[type='text'],.contact-form textarea{display:block;width:100%;max-width:560px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg);font-size:16px;line-height:1.4;transition:border-color .15s ease,background-color .15s ease}
+.contact-form textarea{min-height:150px;resize:vertical}
+.contact-form input[type='text']:focus,.contact-form textarea:focus{border-color:var(--blue);background:#fff;outline:3px solid rgba(58,123,213,.25);outline-offset:0}
+.contact-form .contact-form-button-submit{min-height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.contact-form .contact-form-button-submit:hover{background:#0B0E16}
+.contact-form-error-message,.contact-form-success-message{margin:10px 0 0;font-size:14px;font-weight:600}
+.contact-form-error-message{color:#A0150E}
+.contact-form-success-message{color:#1C6432}
+
+/* ---------- Sidebar ---------- */
+.sidebar{min-width:0}
+.sidebar .widget + .widget,.sidebar .search-card + .section{margin-top:20px}
+.side-card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.side-title{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.side-title::before{content:'';width:4px;height:14px;border-radius:2px;background:var(--yellow)}
+.search-card{margin-bottom:20px}
+.search-form{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;border:1px solid var(--line-2);border-radius:999px;background:#fff}
+.search-form:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,123,213,.2)}
+.search-form input{flex:1;min-width:0;height:40px;border:0;background:transparent;font-size:15px}
+.search-form input:focus{outline:none}
+.search-form button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer}
+.search-form button:hover{background:#0B0E16}
+
+/* About gadget (HTML1) */
+.about-card{text-align:left}
+.about-card .about-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.about-card .about-head img{width:56px !important;height:56px !important;border-radius:14px !important}
+.about-card .about-name{margin:0;font-size:18px;font-weight:800;line-height:1.2}
+.about-card .about-tag{margin:2px 0 0;font-size:13.5px;font-weight:600;color:var(--green-ink)}
+.about-card p{margin:0 0 14px;color:var(--ink-2);font-size:15px;line-height:1.55}
+.about-card .btn{width:100%}
+.about-card .about-series{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.about-card .about-series h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.about-card ul{margin:0;padding:0;list-style:none}
+.about-card li a{display:block;padding:6px 0;color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.about-card li a:hover{color:var(--link-hover)}
+.about-card .about-social{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:13.5px;font-weight:600}
+
+/* Popular posts */
+.popular-list{margin:0;padding:0;list-style:none;counter-reset:pop}
+.popular-list li{counter-increment:pop}
+.popular-list li + li{border-top:1px solid var(--line)}
+.popular-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none}
+.popular-list li:first-child .popular-item{padding-top:0}
+.popular-list li:last-child .popular-item{padding-bottom:0}
+.popular-item:hover{color:var(--link-hover)}
+.popular-item::before{content:counter(pop);flex:none;width:24px;font-size:20px;font-weight:800;line-height:1.1;color:#9A968B}
+.popular-item img{width:84px;height:48px;flex:none;border-radius:8px;object-fit:cover;background:var(--navy)}
+.popular-title{font-size:14.5px;font-weight:700;line-height:1.35}
+
+/* Labels as series */
+.label-cloud{display:flex;flex-wrap:wrap;gap:8px}
+.label-cloud .pill{min-height:30px;padding:0 12px;font-size:13px}
+.label-cloud .count{margin-left:6px;opacity:.6;font-weight:600}
+
+/* Archive */
+.archive-list{margin:0;padding:0;list-style:none}
+.archive-list a{display:flex;justify-content:space-between;padding:7px 0;color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.archive-list a:hover{color:var(--link-hover)}
+.archive-list .count{min-width:28px;padding:2px 8px;border-radius:999px;background:#EFEDE6;color:var(--muted);font-size:12px;text-align:center}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy);color:var(--on-navy);font-size:15px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:44px;padding-bottom:32px}
+@media (min-width:640px){.footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.footer-top{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}}
+.footer-brand .brand-link{margin-bottom:12px}
+.footer-brand p{margin:0;max-width:40ch;line-height:1.6}
+.footer-brand .btn{margin-top:16px}
+.footer-col h2{margin:0 0 12px;color:#fff;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.footer-col ul{margin:0;padding:0;list-style:none}
+.footer-col li{margin:0 0 8px}
+.site-footer a{color:#E6E9F0;text-decoration:none}
+.site-footer a:hover{color:var(--yellow);text-decoration:underline}
+.footer-bottom{display:flex;flex-direction:column;gap:8px;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--navy-line);font-size:13.5px;color:#A9B0BF}
+.footer-bottom p{margin:0}
+.footer-bottom .small-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.footer-bottom .small-links .widget{display:inline}
+@media (min-width:768px){.footer-bottom{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}}
+
+/* ---------- 404 ---------- */
+.not-found{padding:40px 22px;text-align:center}
+.not-found .code{margin:0;font-size:64px;font-weight:800;line-height:1;color:var(--yellow);-webkit-text-stroke:2px var(--navy)}
+.not-found h1{margin:12px 0 8px;font-size:28px}
+.not-found p{margin:0 auto 20px;max-width:46ch;color:var(--muted)}
+
+/* ---------- Motion and print ---------- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media print{.site-header,.sidebar,.site-footer,.share,.watch-cta,.related,.post-nav,.comments,.contact-section{display:none !important}.entry{border:0;box-shadow:none;padding:0}body{background:#fff}}
+]]></b:skin>
+
+<b:template-skin><![CDATA[
+/* Layout editor (Blogger > Layout) only */
+body#layout{background:#f4f4f4}
+body#layout .site-header,body#layout .site-footer{background:#151A26;padding:8px}
+body#layout .bar,body#layout .layout,body#layout .footer-top{display:flex !important;flex-wrap:wrap}
+body#layout .brand,body#layout .site-nav{display:block !important;position:static !important;width:48%}
+body#layout .main{width:62%;float:left}
+body#layout .sidebar{width:34%;float:right}
+body#layout .nav-toggle,body#layout .btn-subscribe,body#layout .home-intro{display:none}
+body#layout .contact-section{display:block}
+body#layout .footer-bottom{display:block}
+]]></b:template-skin>
+
+  <b:if cond='(data:widgets.AdSense.first or data:blog.adsenseClientId) and not data:blog.adsenseAutoAds'>
+    <script async='async' src='//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'/>
+  </b:if>
+  <b:include data='blog' name='google-analytics'/>
+</head>
+
+<body>
+  <b:class cond='data:view.isHomepage' name='is-home'/>
+  <b:class cond='data:view.isPost' name='is-post'/>
+  <b:class cond='data:view.isPage' name='is-page'/>
+  <b:class cond='data:view.isMultipleItems' name='is-list'/>
+  <b:class cond='data:view.isPage and data:view.title == &quot;Contact&quot;' name='page-contact'/>
+
+  <a class='skip-link' href='#main'>Skip to content</a>
+
+  <header class='site-header' id='site-header'>
+    <div class='wrap bar'>
+      <b:section class='brand' id='header' maxwidgets='1' name='Logo and blog name' showaddelement='no'>
+        <b:widget id='Header1' locked='true' title='Peel the Stack (Header)' type='Header' version='2' visible='true'>
+          <b:includable id='main' var='this'>
+            <a class='brand-link' expr:href='data:blog.homepageUrl' rel='home'>
+              <img alt='' class='brand-logo' height='42' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='42'/>
+              <span class='brand-text'>
+                <span class='brand-name'>Peel the Stack</span>
+                <span class='brand-tagline'>Tech, AI and money, one layer at a time</span>
+              </span>
+            </a>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <nav aria-label='Main' class='site-nav' id='site-nav'>
+        <b:section class='nav-section' id='nav' maxwidgets='1' name='Pages menu' showaddelement='no'>
+          <b:widget id='PageList1' locked='true' title='Pages' type='PageList' version='2' visible='true'>
+            <b:includable id='main'>
+              <ul class='nav-list'>
+                <b:loop values='data:links' var='link'>
+                  <li>
+                    <a expr:href='data:link.href'>
+                      <b:attr cond='data:link.isCurrentPage' name='aria-current' value='page'/>
+                      <data:link.title/>
+                    </a>
+                  </li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </nav>
+
+      <a class='btn btn-red btn-subscribe' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>
+        <svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M8 5.5v13l10.5-6.5z'/></svg>
+        <span class='label'>Subscribe<span class='label-long'> on YouTube</span></span>
+      </a>
+      <button aria-controls='site-nav' aria-expanded='false' aria-label='Open menu' class='nav-toggle' type='button'>
+        <svg aria-hidden='true' class='icon icon-stroke icon-open' viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'/></svg>
+        <svg aria-hidden='true' class='icon icon-stroke icon-close' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class='wrap layout'>
+    <main class='main' id='main' tabindex='-1'>
+
+      <b:if cond='data:view.isHomepage'>
+        <section aria-labelledby='home-title' class='home-intro'>
+          <p class='eyebrow'>The Peel the Stack blog</p>
+          <h1 class='home-title' id='home-title'>Tech, AI and money, <span class='hl'>one layer at a time</span></h1>
+          <p class='home-lede'>How the companies, gadgets and money you deal with every day really work, with sourced numbers in plain English. Every article goes with one of our videos.</p>
+          <ul aria-label='Browse by series' class='chips'>
+            <li><a class='chip chip-money' expr:href='data:blog.homepageUrl + &quot;search/label/How%20It%20Actually%20Makes%20Money&quot;'><span aria-hidden='true' class='dot'/>How It Actually Makes Money</a></li>
+            <li><a class='chip chip-ai' expr:href='data:blog.homepageUrl + &quot;search/label/AI%20Unmasked&quot;'><span aria-hidden='true' class='dot'/>AI Unmasked</a></li>
+            <li><a class='chip chip-dark' expr:href='data:blog.homepageUrl + &quot;search/label/Dark%20Files&quot;'><span aria-hidden='true' class='dot'/>Dark Files</a></li>
+            <li><a class='chip chip-game' expr:href='data:blog.homepageUrl + &quot;search/label/Game%20Money&quot;'><span aria-hidden='true' class='dot'/>Game Money</a></li>
+            <li><a class='chip chip-net' expr:href='data:blog.homepageUrl + &quot;search/label/Internet%20Breakdowns&quot;'><span aria-hidden='true' class='dot'/>Internet Breakdowns</a></li>
+          </ul>
+        </section>
+      </b:if>
+
+      <b:section class='posts-section' id='main-posts' maxwidgets='1' name='Posts' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+            <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+            <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+            <b:widget-setting name='showAuthor'>false</b:widget-setting>
+            <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+            <b:widget-setting name='showLabels'>true</b:widget-setting>
+            <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+            <b:widget-setting name='showLocation'>false</b:widget-setting>
+            <b:widget-setting name='showReactions'>false</b:widget-setting>
+            <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+            <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+            <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+          </b:widget-settings>
+
+          <b:includable id='main' var='this'>
+            <b:if cond='data:view.isError'>
+              <b:include name='ptsNotFound'/>
+            <b:elseif cond='data:view.isMultipleItems'/>
+              <b:include name='ptsListHeader'/>
+              <b:if cond='data:posts.size == 0'>
+                <div class='empty-state'>
+                  <h2>Nothing here yet</h2>
+                  <p>No articles match this page. Try the search box or <a expr:href='data:blog.homepageUrl'>go to the latest explainers</a>.</p>
+                </div>
+              <b:else/>
+                <div class='post-list'>
+                  <b:loop index='i' values='data:posts' var='post'>
+                    <b:if cond='data:view.isHomepage and data:i == 0'>
+                      <b:include data='post' name='ptsFeatured'/>
+                      <h2 class='section-heading'>More explainers</h2>
+                    <b:else/>
+                      <b:include data='post' name='ptsCard'/>
+                    </b:if>
+                  </b:loop>
+                </div>
+              </b:if>
+              <b:include name='ptsPager'/>
+            <b:else/>
+              <b:loop values='data:posts' var='post'>
+                <b:include data='post' name='ptsSingle'/>
+              </b:loop>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='ptsListHeader'>
+            <b:if cond='data:view.isLabelSearch'>
+              <header class='list-header' expr:data-label='data:view.search.label'>
+                <p class='eyebrow'>Series and topics</p>
+                <h1 class='list-title'><data:view.search.label/></h1>
+                <p class='list-sub'>Every Peel the Stack explainer filed under this label, newest first.</p>
+              </header>
+            <b:elseif cond='data:view.isSearch and data:view.search.query'/>
+              <header class='list-header'>
+                <p class='eyebrow'>Search</p>
+                <h1 class='list-title'>Results for &#8220;<data:view.search.query/>&#8221;</h1>
+              </header>
+            <b:elseif cond='data:view.isArchive'/>
+              <header class='list-header'>
+                <p class='eyebrow'>Archive</p>
+                <h1 class='list-title'><data:view.archive.rangeMessage/></h1>
+              </header>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='ptsPills' var='post'>
+            <b:if cond='data:post.labels'>
+              <div class='pills'>
+                <b:loop values='data:post.labels' var='label'>
+                  <a class='pill' expr:data-label='data:label.name' expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                </b:loop>
+              </div>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='ptsThumb' var='post'>
+            <b:if cond='data:post.featuredImage'>
+              <img decoding='async' expr:alt='data:post.title' expr:src='data:post.featuredImage.isResizable ? resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;) : data:post.featuredImage' height='360' loading='lazy' width='640'/>
+            <b:else/>
+              <span class='thumb-fallback'><img alt='' height='72' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s144-c-k-c0x00ffffff-no-rj' width='72'/></span>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='ptsCard' var='post'>
+            <article class='card' expr:data-post-id='data:post.id'>
+              <div class='card-thumb'><b:include data='post' name='ptsThumb'/></div>
+              <div class='card-body'>
+                <b:include data='post' name='ptsPills'/>
+                <h3 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                <p class='card-snippet'><b:eval expr='snippet(data:post.body, {length: 170, links: false, linebreaks: false})'/></p>
+                <div class='meta'>
+                  <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format &quot;MMM d, yyyy&quot;'/></time>
+                  <span class='rt'/>
+                </div>
+              </div>
+            </article>
+          </b:includable>
+
+          <b:includable id='ptsFeatured' var='post'>
+            <article class='card card-featured' expr:data-post-id='data:post.id'>
+              <div class='card-thumb'>
+                <span class='badge-latest'>Latest</span>
+                <b:if cond='data:post.featuredImage'>
+                  <img decoding='async' expr:alt='data:post.title' expr:src='data:post.featuredImage.isResizable ? resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;) : data:post.featuredImage' fetchpriority='high' height='675' width='1200'/>
+                <b:else/>
+                  <span class='thumb-fallback'><img alt='' height='72' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s144-c-k-c0x00ffffff-no-rj' width='72'/></span>
+                </b:if>
+              </div>
+              <div class='card-body'>
+                <b:include data='post' name='ptsPills'/>
+                <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                <p class='card-snippet'><b:eval expr='snippet(data:post.body, {length: 240, links: false, linebreaks: false})'/></p>
+                <div class='meta'>
+                  <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format &quot;MMM d, yyyy&quot;'/></time>
+                  <span class='rt'/>
+                </div>
+              </div>
+            </article>
+          </b:includable>
+
+          <b:includable id='ptsPager'>
+            <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+              <nav aria-label='More articles' class='list-pager'>
+                <b:if cond='data:newerPageUrl'>
+                  <a class='btn btn-ghost newer' expr:href='data:newerPageUrl'>&#8592; Newer articles</a>
+                </b:if>
+                <b:if cond='data:olderPageUrl'>
+                  <a class='btn btn-ghost older' expr:href='data:olderPageUrl'>Older articles &#8594;</a>
+                </b:if>
+              </nav>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='ptsArticleLd' var='post'>
+            <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;Article&quot;,&quot;mainEntityOfPage&quot;:{&quot;@type&quot;:&quot;WebPage&quot;,&quot;@id&quot;:&quot;<data:post.url.canonical/>&quot;},&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;description&quot;:&quot;<data:view.description.jsonEscaped/>&quot;,<b:if cond='data:post.featuredImage'>&quot;image&quot;:[&quot;<data:post.featuredImage/>&quot;],</b:if>&quot;datePublished&quot;:&quot;<data:post.date.iso8601/>&quot;,&quot;dateModified&quot;:&quot;<data:post.lastUpdated.iso8601/>&quot;,&quot;author&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;Peel the Stack&quot;,&quot;url&quot;:&quot;<data:blog.canonicalHomepageUrl/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;Peel the Stack&quot;,&quot;logo&quot;:{&quot;@type&quot;:&quot;ImageObject&quot;,&quot;url&quot;:&quot;https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s240-c-k-c0x00ffffff-no-rj&quot;}}}</script>
+          </b:includable>
+
+          <b:includable id='ptsSingle' var='post'>
+            <b:include cond='data:view.isPost' data='post' name='ptsArticleLd'/>
+            <article class='entry' expr:id='&quot;post-&quot; + data:post.id'>
+              <b:if cond='data:view.isPost'>
+                <nav aria-label='Breadcrumb' class='breadcrumb'>
+                  <a expr:href='data:blog.homepageUrl'>Home</a>
+                  <b:loop index='i' values='data:post.labels' var='label'>
+                    <b:if cond='data:i == 0'>
+                      <span aria-hidden='true' class='sep'>&#8250;</span>
+                      <a class='crumb-label' expr:href='data:label.url'><data:label.name/></a>
+                    </b:if>
+                  </b:loop>
+                </nav>
+              </b:if>
+
+              <header class='entry-header'>
+                <b:include cond='data:view.isPost' data='post' name='ptsPills'/>
+                <h1 class='entry-title'><data:post.title/></h1>
+                <b:if cond='data:view.isPost'>
+                  <div class='meta'>
+                    <span class='byline'><img alt='' height='28' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s56-c-k-c0x00ffffff-no-rj' width='28'/>Peel the Stack</span>
+                    <span aria-hidden='true' class='sep'>&#183;</span>
+                    <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format &quot;MMMM d, yyyy&quot;'/></time>
+                    <span class='rt' data-rt-self='true'/>
+                  </div>
+                </b:if>
+              </header>
+
+              <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id'>
+                <data:post.body/>
+              </div>
+
+              <b:if cond='data:view.isPost'>
+                <aside aria-labelledby='watch-cta-title' class='watch-cta'>
+                  <span aria-hidden='true' class='watch-cta-icon'><svg class='icon' viewBox='0 0 24 24'><path d='M8 5.5v13l10.5-6.5z'/></svg></span>
+                  <div class='watch-cta-copy'>
+                    <h2 class='watch-cta-title' id='watch-cta-title'>Get the video explainers</h2>
+                    <p class='watch-cta-text'>New explainers on tech, AI and money every week on YouTube.</p>
+                    <div class='watch-cta-actions'>
+                      <a class='btn btn-red watch-cta-link' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe on YouTube</a>
+                      <a class='btn btn-ghost-dark watch-cta-sub' hidden='hidden' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe</a>
+                    </div>
+                  </div>
+                </aside>
+
+                <section aria-label='Share this article' class='share' expr:data-title='data:post.title' expr:data-url='data:post.url.canonical'>
+                  <p class='share-title'>Share this explainer</p>
+                  <ul class='share-list'>
+                    <li><a class='share-btn' data-share='x' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url.canonical' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z'/></svg>X</a></li>
+                    <li><a class='share-btn' data-share='facebook' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url.canonical' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z'/></svg>Facebook</a></li>
+                    <li><a class='share-btn' data-share='linkedin' expr:href='&quot;https://www.linkedin.com/sharing/share-offsite/?url=&quot; + data:post.url.canonical' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z'/></svg>LinkedIn</a></li>
+                    <li><a class='share-btn' data-share='whatsapp' expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url.canonical' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5zm5.3 13.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z'/></svg>WhatsApp</a></li>
+                    <li><button class='share-btn' data-copy='true' type='button'><svg aria-hidden='true' class='icon icon-stroke' viewBox='0 0 24 24'><path d='M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1'/></svg><span class='share-label'>Copy link</span></button></li>
+                  </ul>
+                </section>
+
+                <aside aria-labelledby='about-box-title' class='about-box'>
+                  <img alt='' height='56' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='56'/>
+                  <div>
+                    <h2 id='about-box-title'>About Peel the Stack</h2>
+                    <p>We explain tech, AI and money one layer at a time: how the companies and gadgets you use really work and make their money, with sourced numbers in plain English. Each article goes with a video on our YouTube channel.</p>
+                    <div class='links'>
+                      <a expr:href='data:blog.homepageUrl + &quot;p/about-peel-stack.html&quot;'>About us</a>
+                      <a href='https://www.youtube.com/@PeeltheStack' rel='noopener' target='_blank'>YouTube channel</a>
+                      <a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a>
+                    </div>
+                  </div>
+                </aside>
+
+                <section aria-labelledby='related-title' class='related' hidden='hidden'>
+                  <h2 class='related-title' id='related-title'>Keep reading</h2>
+                  <div class='related-grid'/>
+                </section>
+
+                <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+                  <nav aria-label='Newer and older articles' class='post-nav'>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='newer' expr:href='data:newerPageUrl'><span class='dir'>&#8592; Newer</span><span class='ttl'><data:newerPageTitle/></span></a>
+                    </b:if>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='older' expr:href='data:olderPageUrl'><span class='dir'>Older &#8594;</span><span class='ttl'><data:olderPageTitle/></span></a>
+                    </b:if>
+                  </nav>
+                </b:if>
+
+                <b:include cond='data:post.allowComments' data='post' name='commentPicker'/>
+              </b:if>
+            </article>
+          </b:includable>
+
+          <b:includable id='commentsTitle'>
+            <h3 class='title'>Comments</h3>
+          </b:includable>
+
+          <b:includable id='ptsNotFound'>
+            <div class='entry not-found'>
+              <p aria-hidden='true' class='code'>404</p>
+              <h1>This page has peeled away</h1>
+              <p>The link may be old or mistyped. Try the latest explainers, or search for what you were looking for.</p>
+              <a class='btn btn-red' expr:href='data:blog.homepageUrl'>Go to the latest explainers</a>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <b:section class='contact-section' cond='data:view.isPage or data:view.isLayoutMode' id='contact' maxwidgets='1' name='Contact page form' showaddelement='no'>
+        <b:widget id='ContactForm1' locked='false' title='Send us a message' type='ContactForm' version='2' visible='true'>
+          <b:includable id='main'>
+            <div class='contact-card'>
+              <h2><b:eval expr='data:title ?: &quot;Send us a message&quot;'/></h2>
+              <p class='hint'>Questions, corrections or business enquiries: we read every message and reply by email.</p>
+              <form class='contact-form' name='contact-form'>
+                <div class='field'>
+                  <label expr:for='data:widget.instanceId + &quot;_contact-form-name&quot;'>Name</label>
+                  <input autocomplete='name' class='contact-form-name' expr:id='data:widget.instanceId + &quot;_contact-form-name&quot;' name='name' size='30' type='text' value=''/>
+                </div>
+                <div class='field'>
+                  <label expr:for='data:widget.instanceId + &quot;_contact-form-email&quot;'>Email <span aria-hidden='true'>*</span></label>
+                  <input autocomplete='email' class='contact-form-email' expr:id='data:widget.instanceId + &quot;_contact-form-email&quot;' name='email' size='30' type='text' value=''/>
+                </div>
+                <div class='field'>
+                  <label expr:for='data:widget.instanceId + &quot;_contact-form-email-message&quot;'>Message <span aria-hidden='true'>*</span></label>
+                  <textarea class='contact-form-email-message' cols='25' expr:id='data:widget.instanceId + &quot;_contact-form-email-message&quot;' name='email-message' rows='6'/>
+                </div>
+                <input class='contact-form-button contact-form-button-submit' expr:id='data:widget.instanceId + &quot;_contact-form-submit&quot;' expr:value='data:contactFormSendMsg ?: &quot;Send&quot;' type='button'/>
+                <div aria-live='polite'>
+                  <p class='contact-form-error-message' expr:id='data:widget.instanceId + &quot;_contact-form-error-message&quot;'/>
+                  <p class='contact-form-success-message' expr:id='data:widget.instanceId + &quot;_contact-form-success-message&quot;'/>
+                </div>
+              </form>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+
+    <aside aria-label='Sidebar' class='sidebar'>
+      <div class='side-card search-card'>
+        <form class='search-form' expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get' role='search'>
+          <label class='visually-hidden' for='site-search'>Search the blog</label>
+          <input id='site-search' name='q' placeholder='Search explainers' type='search'/>
+          <button aria-label='Search' type='submit'><svg aria-hidden='true' class='icon icon-stroke' viewBox='0 0 24 24'><circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'/></svg></button>
+        </form>
+      </div>
+
+      <b:section class='sidebar-section' id='sidebar' name='Sidebar' showaddelement='yes'>
+        <b:widget id='HTML1' locked='false' title='About Peel the Stack' type='HTML' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<div class="about-head"><img src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" alt="Peel the Stack logo" width="56" height="56" loading="lazy"><div><p class="about-name">Peel the Stack</p><p class="about-tag">Tech, AI and money, one layer at a time</p></div></div>
+<p>How the companies and gadgets you use really work and make their money, with sourced numbers, in plain English.</p>
+<a class="btn btn-red" href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1" rel="noopener" target="_blank">&#9654; Subscribe on YouTube</a>
+<div class="about-series"><h3>Video series</h3><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLVw7_nR7mHd0">How It Actually Makes Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLGLhgUHZOCSw">Is It Worth It? Tech Buying Decisions</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLSzIIjNwKnPY">AI, Unmasked</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLQ1NWZ1mcDv8">Dark Files</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLXOxdcF20SIg">Game Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLVkeyeMlgYBM">Internet Breakdowns</a></li>
+</ul></div>
+<p class="about-social"><a href="https://www.instagram.com/peelthestack">Instagram</a><a href="https://www.facebook.com/peelthestack">Facebook</a><a href="https://www.youtube.com/@PeeltheStackHindi">&#2361;&#2367;&#2306;&#2342;&#2368; (Hindi)</a></p>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <div class='side-card about-card'>
+              <h2 class='visually-hidden'><data:title/></h2>
+              <data:content/>
+              <b:include name='quickedit'/>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='PopularPosts1' locked='false' title='Popular explainers' type='PopularPosts' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+            <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+            <b:widget-setting name='showSnippets'>false</b:widget-setting>
+            <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+            <b:if cond='data:posts.size gt 0'>
+              <div class='side-card'>
+                <h2 class='side-title'><b:eval expr='data:title ?: &quot;Popular explainers&quot;'/></h2>
+                <ol class='popular-list'>
+                  <b:loop values='data:posts' var='post'>
+                    <li>
+                      <a class='popular-item' expr:href='data:post.url'>
+                        <b:if cond='data:post.featuredImage'>
+                          <img alt='' expr:src='data:post.featuredImage.isResizable ? resizeImage(data:post.featuredImage, 168, &quot;16:9&quot;) : data:post.featuredImage' height='48' loading='lazy' width='84'/>
+                        </b:if>
+                        <span class='popular-title'><data:post.title/></span>
+                      </a>
+                    </li>
+                  </b:loop>
+                </ol>
+                <b:include name='quickedit'/>
+              </div>
+            </b:if>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='Label1' locked='false' title='Series and topics' type='Label' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+            <b:widget-setting name='display'>CLOUD</b:widget-setting>
+            <b:widget-setting name='selectedLabelsList'/>
+            <b:widget-setting name='showType'>ALL</b:widget-setting>
+            <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+            <div class='side-card'>
+              <h2 class='side-title'><b:eval expr='data:title ?: &quot;Series and topics&quot;'/></h2>
+              <div class='label-cloud'>
+                <b:loop values='data:labels' var='label'>
+                  <a class='pill' expr:data-label='data:label.name' expr:href='data:label.url'><data:label.name/><b:if cond='data:showFreqNumbers'><span class='count'><data:label.count/></span></b:if></a>
+                </b:loop>
+              </div>
+              <b:include name='quickedit'/>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='BlogArchive1' locked='false' title='Archive' type='BlogArchive' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+            <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+            <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+            <b:widget-setting name='monthPattern'>MMMM yyyy</b:widget-setting>
+            <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+            <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+            <b:widget-setting name='chronological'>false</b:widget-setting>
+            <b:widget-setting name='showPosts'>false</b:widget-setting>
+            <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+            <div class='side-card'>
+              <h2 class='side-title'><b:eval expr='data:title ?: &quot;Archive&quot;'/></h2>
+              <ul class='archive-list'>
+                <b:loop values='data:data' var='i'>
+                  <li><a expr:href='data:i.url'><span><data:i.name/></span><span class='count'><data:i.post-count/></span></a></li>
+                </b:loop>
+              </ul>
+              <b:include name='quickedit'/>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </aside>
+  </div>
+
+  <footer class='site-footer'>
+    <div class='wrap footer-top'>
+      <div class='footer-brand'>
+        <a class='brand-link' expr:href='data:blog.homepageUrl'>
+          <img alt='' class='brand-logo' height='42' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='42'/>
+          <span class='brand-text'><span class='brand-name'>Peel the Stack</span></span>
+        </a>
+        <p>Tech, AI and money, one layer at a time. Researched explainers with sourced numbers, written for readers in the US, the UK and everywhere else, each paired with a video.</p>
+        <a class='btn btn-red' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe on YouTube</a>
+      </div>
+      <nav aria-labelledby='footer-series' class='footer-col'>
+        <h2 id='footer-series'>Series</h2>
+        <ul>
+          <li><a expr:href='data:blog.homepageUrl + &quot;search/label/How%20It%20Actually%20Makes%20Money&quot;'>How It Actually Makes Money</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;search/label/AI%20Unmasked&quot;'>AI Unmasked</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Dark%20Files&quot;'>Dark Files</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Game%20Money&quot;'>Game Money</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Internet%20Breakdowns&quot;'>Internet Breakdowns</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-site' class='footer-col'>
+        <h2 id='footer-site'>The site</h2>
+        <ul>
+          <li><a expr:href='data:blog.homepageUrl + &quot;p/about-peel-stack.html&quot;'>About</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li>
+          <li><a expr:href='data:blog.homepageUrl + &quot;p/disclaimer.html&quot;'>Disclaimer</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-follow' class='footer-col'>
+        <h2 id='footer-follow'>Watch and follow</h2>
+        <ul>
+          <li><a href='https://www.youtube.com/@PeeltheStack' rel='noopener' target='_blank'>YouTube</a></li>
+          <li><a href='https://www.youtube.com/@PeeltheStackHindi' rel='noopener' target='_blank'>YouTube in Hindi</a></li>
+          <li><a href='https://www.instagram.com/peelthestack' rel='noopener' target='_blank'>Instagram</a></li>
+          <li><a href='https://www.facebook.com/peelthestack' rel='noopener' target='_blank'>Facebook</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class='wrap footer-bottom'>
+      <p>As an Amazon Associate we earn from qualifying purchases.</p>
+      <div class='small-links'>
+        <span>&#169; 2026 Peel the Stack</span>
+        <b:section class='footer-widgets' id='footer' maxwidgets='2' name='Footer credits' showaddelement='no'>
+          <b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2' visible='true'>
+            <b:includable id='main' var='this'>
+              <span>Powered by <a href='https://www.blogger.com' rel='nofollow noopener' target='_blank'>Blogger</a></span>
+            </b:includable>
+          </b:widget>
+          <b:widget id='ReportAbuse1' locked='true' title='' type='ReportAbuse' version='2' visible='true'>
+            <b:includable id='main'>
+              <a href='https://www.blogger.com/go/report-abuse' rel='noopener nofollow' target='_blank'>Report abuse</a>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </div>
+  </footer>
+
+<script>//<![CDATA[
+/* PTS-JS-START: Peel the Stack theme behaviour. Plain JS, no libraries; every feature degrades to the server-rendered page. */
+(function () {
+  'use strict';
+  var doc = document;
+  var body = doc.body;
+  // Series labels (channel/series.json). Series pills sort first and pick related posts.
+  var SERIES = {
+    'How It Actually Makes Money': true,
+    'AI Unmasked': true,
+    'Dark Files': true,
+    'Game Money': true,
+    'Internet Breakdowns': true,
+    'Is It Worth It?': true
+  };
+  var WORDS_PER_MINUTE = 230;
+  var LOGO = 'https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s144-c-k-c0x00ffffff-no-rj';
+
+  function one(sel, ctx) { return (ctx || doc).querySelector(sel); }
+  function all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  function countWords(text) { var m = String(text || '').match(/\S+/g); return m ? m.length : 0; }
+  function readTime(words) { return Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min read'; }
+  function stripHtml(html) {
+    return String(html || '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  }
+  function whenIdle(fn) { (window.requestIdleCallback || function (f) { return setTimeout(f, 400); })(fn); }
+
+  /* Header: compact once the page scrolls; hamburger menu on small screens. */
+  var header = one('#site-header');
+  if (header) {
+    var ticking = false;
+    var update = function () { ticking = false; header.classList.toggle('is-compact', (window.pageYOffset || 0) > 24); };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+    update();
+    var toggle = one('.nav-toggle', header);
+    if (toggle) {
+      var setOpen = function (open) {
+        header.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      toggle.addEventListener('click', function () { setOpen(!header.classList.contains('nav-open')); });
+      doc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && header.classList.contains('nav-open')) { setOpen(false); toggle.focus(); }
+      });
+      doc.addEventListener('click', function (e) {
+        if (header.classList.contains('nav-open') && !header.contains(e.target)) { setOpen(false); }
+      });
+    }
+  }
+
+  /* Contact page: the form section is server-rendered on every static page and shown here. */
+  if (/\/p\/contact(-us)?\.html$/.test(location.pathname)) { body.classList.add('page-contact'); }
+
+  /* Series pills first; the breadcrumb points at the series when the post has one. */
+  all('.pills').forEach(function (box) {
+    all('.pill', box).reverse().forEach(function (pill) {
+      if (SERIES[pill.textContent.trim()]) { pill.classList.add('is-series'); box.insertBefore(pill, box.firstChild); }
+    });
+  });
+  var crumb = one('.breadcrumb .crumb-label');
+  var seriesPill = one('.entry-header .pill.is-series');
+  if (crumb && seriesPill) { crumb.textContent = seriesPill.textContent; crumb.href = seriesPill.href; }
+
+  /* YouTube thumbnails: a missing size (or a private/removed video) returns a 120x90 grey image.
+     Step down maxresdefault -> hqdefault, then fall back to the logo on navy. */
+  function fixYoutubeThumb(img) {
+    var check = function () {
+      if (img.naturalWidth !== 120 || !/(ytimg\.com|img\.youtube\.com)\/vi\//.test(img.src)) { return; }
+      if (/\/maxresdefault\.jpg/.test(img.src)) { img.src = img.src.replace('/maxresdefault.jpg', '/hqdefault.jpg'); return; }
+      img.removeEventListener('load', check);
+      img.classList.add('is-fallback');
+      img.src = LOGO;
+    };
+    img.addEventListener('load', check);
+    if (img.complete) { check(); }
+  }
+  all('img[src*="ytimg.com/vi/"], img[src*="img.youtube.com/vi/"]').forEach(fixYoutubeThumb);
+
+  /* Article page enhancements. */
+  var postBody = one('.entry .post-body');
+  if (postBody) {
+    var rtSelf = one('[data-rt-self]');
+    if (rtSelf && body.classList.contains('is-post')) { rtSelf.textContent = readTime(countWords(postBody.textContent)); }
+
+    all('table', postBody).forEach(function (table) {
+      if (table.parentNode.classList && table.parentNode.classList.contains('table-scroll')) { return; }
+      var scroller = doc.createElement('div');
+      scroller.className = 'table-scroll';
+      table.parentNode.insertBefore(scroller, table);
+      scroller.appendChild(table);
+    });
+
+    all('div', postBody).forEach(function (box) {
+      var first = box.firstElementChild;
+      if (first && /^key (numbers|facts)/i.test(first.textContent.trim())) { box.classList.add('key-numbers'); }
+    });
+
+    all('h2, h3', postBody).forEach(function (heading) {
+      if (!/^(faq|frequently asked questions)\b/i.test(heading.textContent.trim())) { return; }
+      heading.classList.add('faq-heading');
+      for (var node = heading.nextElementSibling; node && !/^H[1-3]$/.test(node.tagName); node = node.nextElementSibling) {
+        var lead = node.firstElementChild;
+        if (node.tagName === 'P' && lead && /^(B|STRONG)$/.test(lead.tagName) &&
+            node.textContent.trim().indexOf(lead.textContent.trim()) === 0) {
+          node.classList.add('faq-item');
+        }
+      }
+    });
+
+    var cta = one('.watch-cta');
+    var video = one('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]', postBody);
+    var videoId = video && (video.getAttribute('src').match(/embed\/([\w-]{6,})/) || [])[1];
+    if (!videoId) {
+      var ytLink = one('a[href*="youtu.be/"], a[href*="youtube.com/watch"], a[href*="youtube.com/shorts/"]', postBody);
+      var href = ytLink ? ytLink.getAttribute('href') : '';
+      videoId = (href.match(/youtu\.be\/([\w-]{6,})/) || href.match(/[?&]v=([\w-]{6,})/) || href.match(/shorts\/([\w-]{6,})/) || [])[1];
+    }
+    if (cta && videoId) {
+      one('.watch-cta-title', cta).textContent = 'Watch the video';
+      one('.watch-cta-text', cta).textContent = 'This explainer has a video version on YouTube, with the numbers and animations on screen.';
+      var watch = one('.watch-cta-link', cta);
+      watch.href = 'https://www.youtube.com/watch?v=' + videoId;
+      watch.textContent = 'Watch on YouTube';
+      one('.watch-cta-sub', cta).hidden = false;
+    }
+  }
+
+  /* Share buttons: plain links, upgraded with the title; copy link with a visible confirmation. */
+  var share = one('.share');
+  if (share) {
+    var url = share.getAttribute('data-url') || location.href.split('#')[0];
+    var title = share.getAttribute('data-title') || doc.title;
+    var u = encodeURIComponent(url);
+    var t = encodeURIComponent(title);
+    var targets = {
+      x: 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t,
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u,
+      whatsapp: 'https://api.whatsapp.com/send?text=' + t + '%20' + u
+    };
+    all('[data-share]', share).forEach(function (a) {
+      var target = targets[a.getAttribute('data-share')];
+      if (target) { a.href = target; }
+    });
+    var copyBtn = one('[data-copy]', share);
+    if (copyBtn) {
+      var label = one('.share-label', copyBtn);
+      var showCopied = function (ok) {
+        label.textContent = ok ? 'Link copied' : 'Copy failed';
+        copyBtn.classList.toggle('is-done', ok);
+        setTimeout(function () { label.textContent = 'Copy link'; copyBtn.classList.remove('is-done'); }, 2200);
+      };
+      var legacyCopy = function () {
+        var area = doc.createElement('textarea');
+        area.value = url;
+        area.setAttribute('readonly', '');
+        area.style.position = 'absolute';
+        area.style.left = '-9999px';
+        body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = doc.execCommand('copy'); } catch (err) { ok = false; }
+        body.removeChild(area);
+        return ok;
+      };
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(function () { showCopied(true); }, function () { showCopied(legacyCopy()); });
+        } else {
+          showCopied(legacyCopy());
+        }
+      });
+    }
+  }
+
+  /* Blogger JSON feeds (same origin). Used for list reading times and related posts. */
+  function loadFeed(path, done) {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) { return; }
+    fetch(path, { credentials: 'omit' })
+      .then(function (res) { if (!res.ok) { throw new Error('HTTP ' + res.status); } return res.json(); })
+      .then(function (data) { done((data.feed && data.feed.entry) || []); })
+      .catch(function (err) { if (window.console) { console.warn('Peel the Stack theme: feed ' + path + ' unavailable', err); } });
+  }
+  function entryId(e) { var m = ((e.id && e.id.$t) || '').match(/post-(\d+)/); return m ? m[1] : ''; }
+  function entryHtml(e) { return ((e.content || e.summary || {}).$t) || ''; }
+  function entryUrl(e) {
+    var links = e.link || [];
+    for (var i = 0; i < links.length; i++) { if (links[i].rel === 'alternate') { return links[i].href; } }
+    return '';
+  }
+  function entryImage(e) {
+    var src = e.media$thumbnail && e.media$thumbnail.url;
+    if (!src) { var m = entryHtml(e).match(/<img[^>]+src=["']([^"']+)["']/i); src = m && m[1]; }
+    if (!src) { return ''; }
+    if (/img\.youtube\.com|ytimg\.com/.test(src)) { return src.replace(/\/(default|hqdefault|sddefault|maxresdefault)\.jpg/, '/mqdefault.jpg'); }
+    return src.replace(/\/s72-c\//, '/w480-h270-p-k-no-nu/').replace(/=s72-c$/, '=w480-h270-p-k-no-nu');
+  }
+  function sameUrl(a, b) {
+    var clean = function (s) { return String(s || '').split('#')[0].split('?')[0].replace(/^https?:/, ''); };
+    return clean(a) === clean(b);
+  }
+
+  /* List pages: reading time per card, from the full text in the feed. */
+  var cards = all('.post-list [data-post-id]');
+  if (cards.length) {
+    whenIdle(function () {
+      var listHeader = one('.list-header[data-label]');
+      var feedPath = '/feeds/posts/default' + (listHeader ? '/-/' + encodeURIComponent(listHeader.getAttribute('data-label')) : '');
+      loadFeed(feedPath + '?alt=json&max-results=' + Math.min(cards.length + 5, 50), function (entries) {
+        var minutesById = {};
+        entries.forEach(function (e) { minutesById[entryId(e)] = readTime(countWords(stripHtml(entryHtml(e)))); });
+        cards.forEach(function (card) {
+          var slot = one('.rt', card);
+          var value = minutesById[card.getAttribute('data-post-id')];
+          if (slot && value) { slot.textContent = value; }
+        });
+      });
+    });
+  }
+
+  /* Article page: "Keep reading" from the post's series (or first label), topped up with recent posts. */
+  var related = one('.related');
+  if (related && body.classList.contains('is-post')) {
+    whenIdle(function () {
+      var labels = all('.entry-header .pill').map(function (p) { return p.textContent.trim(); });
+      var pick = labels.filter(function (l) { return SERIES[l]; })[0] || labels[0];
+      var canonical = one('link[rel="canonical"]');
+      var self = canonical ? canonical.href : location.href;
+      var chosen = [];
+      var add = function (entries) {
+        entries.forEach(function (e) {
+          var link = entryUrl(e);
+          if (chosen.length < 3 && link && !sameUrl(link, self) && !chosen.some(function (c) { return sameUrl(entryUrl(c), link); })) { chosen.push(e); }
+        });
+      };
+      var render = function () {
+        if (!chosen.length) { return; }
+        var grid = one('.related-grid', related);
+        chosen.forEach(function (e) {
+          var a = doc.createElement('a');
+          a.className = 'mini-card';
+          a.href = entryUrl(e);
+          var thumb = doc.createElement('span');
+          thumb.className = 'card-thumb';
+          var img = doc.createElement('img');
+          img.loading = 'lazy';
+          img.alt = '';
+          img.width = 480;
+          img.height = 270;
+          img.src = entryImage(e) || LOGO;
+          if (!entryImage(e)) { thumb.className += ' thumb-fallback'; }
+          thumb.appendChild(img);
+          var info = doc.createElement('span');
+          info.className = 'mini-card-body';
+          var name = doc.createElement('span');
+          name.className = 'mini-card-title';
+          name.textContent = (e.title && e.title.$t) || '';
+          var date = doc.createElement('span');
+          date.className = 'mini-card-date';
+          var published = new Date((e.published && e.published.$t) || '');
+          date.textContent = isNaN(published) ? '' : published.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          info.appendChild(name);
+          info.appendChild(date);
+          a.appendChild(thumb);
+          a.appendChild(info);
+          grid.appendChild(a);
+        });
+        related.hidden = false;
+      };
+      var recent = function () {
+        loadFeed('/feeds/posts/default?alt=json&max-results=6', function (entries) { add(entries); render(); });
+      };
+      if (pick) {
+        loadFeed('/feeds/posts/default/-/' + encodeURIComponent(pick) + '?alt=json&max-results=6', function (entries) {
+          add(entries);
+          if (chosen.length < 3) { recent(); } else { render(); }
+        });
+      } else {
+        recent();
+      }
+    });
+  }
+})();
+/* PTS-JS-END */
+//]]></script>
+</body>
+</html>

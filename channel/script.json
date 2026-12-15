@@ -3,6 +3,13 @@
   "brand": {
     "name": ["PEEL THE", "STACK"],
     "handle": "@peelthestack",
-    "tagline": "Tech, AI and money, one layer at a time."
+    "tagline": "How things really work, one layer at a time.",
+    "topics": [["INSIDE", "#3A7BD5", "#FFFFFF"], ["INVENTED", "#3FA45B", "#FFFFFF"], ["SURVIVE", "#E2384D", "#FFFFFF"]]
+  },
+  "brand_hi": {
+    "name": ["PEEL THE", "STACK"],
+    "handle": "@peelthestackhindi",
+    "tagline": "चीज़ें असल में कैसे काम करती हैं, आसान हिंदी में।",
+    "topics": [["हिंदी", "#FFD23F", "#0B1524"], ["अंदर से", "#3A7BD5", "#FFFFFF"], ["कैसे बना", "#3FA45B", "#FFFFFF"], ["कैसे बचें", "#E2384D", "#FFFFFF"]]
   }
 }

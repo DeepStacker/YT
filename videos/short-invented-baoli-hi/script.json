@@ -1,0 +1,285 @@
+{
+ "made": "2026-12-14",
+ "style": "studio-3d",
+ "title": "Baoli Garmi Mein Thandi Kyun Rehti Hai?",
+ "format": "short",
+ "music": {
+  "file": "cinematic",
+  "gain": 2.0
+ },
+ "channel": "hi",
+ "series": "invented",
+ "lang": "hi",
+ "title_variants": [
+  "Bina Bijli Ka AC: Chand Baori Ka Science",
+  "Chand Baori Neeche Thandi Kyun? Dharti Ka AC"
+ ],
+ "engine": "emotion",
+ "voice_ref": "~/.faceless-shorts/voices/hi-narrator",
+ "voice_fx": "premium",
+ "seed": 31,
+ "speed": 1.3,
+ "lead": 0.05,
+ "outro": 1.6,
+ "gap": 0.08,
+ "flow": true,
+ "emotion": 0.85,
+ "caption": {
+  "size": 84,
+  "y": 1180
+ },
+ "written": {
+  "एसी": "AC",
+  "कमेंट": "comment",
+  "सब्सक्राइब": "Subscribe"
+ },
+ "qa_alias": {
+  "ac": "एसी",
+  "comment": "कमेंट",
+  "subscribe": "सब्सक्राइब"
+ },
+ "photos": [
+  {
+   "commons": "File:Abaneri-Chand Baori PN-20131018.jpg",
+   "note": "फ़ोटो: Daniel Villafruela, CC BY-SA 3.0, Wikimedia Commons",
+   "file": "commons-file-abaneri-chand-baori-pn-20131018-jpg-0.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "text": "बाहर पैंतालीस डिग्री की लू पर इस बावड़ी के नीचे लू नहीं!",
+   "caps": "बाहर *45° की लू | पर इस *बावड़ी के | *नीचे | *लू नहीं!",
+   "caps_ok": true,
+   "hook": true,
+   "beat": "surprise",
+   "act": "the whole stepwell cut open like a dollhouse at blazing noon: heat shimmers over the hot street at the top while three people in bright clothes walk down the zigzag stone steps toward the cool green water thirteen storeys below",
+   "cam": "push+crane"
+  },
+  {
+   "text": "और आपका कमरा दोपहर तक भट्टी बनता है और बिजली का बिल चढ़ता जाता है!",
+   "caps": "और *आपका कमरा | दोपहर तक *भट्टी | और *बिजली का बिल | *चढ़ता जाता है!",
+   "beat": "tension",
+   "gap": 0.08,
+   "act": "your flat cut open under the noon sun: the roof slab glows hot, heat waves pour down into the room, you sweat on the bed under a spinning fan while the AC strains and the electricity meter's digits race",
+   "cam": "pull+handheld"
+  },
+  {
+   "text": "बिना बिजली के ये बावड़ी आख़िर ठंडी कैसे रहती है?",
+   "caps": "*बिना बिजली | ये *बावड़ी | आख़िर *ठंडी | *कैसे?",
+   "open_loop": true,
+   "rehook": true,
+   "beat": "surprise",
+   "act": "back to the stepwell dollhouse: the camera orbits from the scorching street level down the terraces as the people reach the shaded lower steps",
+   "cam": "orbit+crane"
+  },
+  {
+   "text": "ये है राजस्थान की चाँद बावड़ी तेरह मंज़िल गहरी!",
+   "caps": "ये है *राजस्थान की | *चाँद बावड़ी | *13 मंज़िल | *गहरी!",
+   "caps_ok": true,
+   "beat": "awe",
+   "gap": 0.08,
+   "act": "the real photograph of Chand Baori slides in; behind it the 3D terraces count down level by level to the water",
+   "cam": "crane+tilt"
+  },
+  {
+   "text": "धूप ज़मीन को सिर्फ़ ऊपर-ऊपर से तपाती है।",
+   "caps": "*धूप | ज़मीन को सिर्फ़ | *ऊपर-ऊपर से | *तपाती है",
+   "rehook": true,
+   "beat": "tension",
+   "act": "the earth beside the well shown in section: glowing sun streaks hammer the ground and only a thin top layer turns red-hot",
+   "cam": "push+pan"
+  },
+  {
+   "text": "दस मीटर नीचे तो मौसम पहुँचता ही नहीं!",
+   "caps": "*10 मीटर | नीचे तो *मौसम | पहुँचता *ही नहीं!",
+   "caps_ok": true,
+   "beat": "surprise",
+   "act": "in the section, summer and winter flicker past: the top layer flashes hot red and cold blue while everything below the ten-metre line stays one steady colour",
+   "cam": "crane+track"
+  },
+  {
+   "text": "वहाँ मिट्टी साल भर करीब छब्बीस डिग्री पर टिकी रहती है।",
+   "caps": "वहाँ *मिट्टी | *साल भर | करीब *26° पर | *टिकी रहती है",
+   "caps_ok": true,
+   "beat": "awe",
+   "gap": 0.08,
+   "act": "the camera pulls back to the whole dollhouse: the deep earth around the lower terraces settles to a calm cool colour against the red-hot street",
+   "cam": "pull+tilt"
+  },
+  {
+   "text": "आपके शहर में कोई बावड़ी है? कमेंट में नाम लिखिए।",
+   "caps": "आपके *शहर में | कोई *बावड़ी है? | *comment में | नाम *लिखिए",
+   "caps_ok": true,
+   "cta": "mid",
+   "emotion": 0.6,
+   "gap": 0.08,
+   "act": "the woman in red sits down on a shaded low step above the pool and rests",
+   "cam": "track+push"
+  },
+  {
+   "text": "पर बावड़ी की दूसरी चाल नीचे का पानी है।",
+   "caps": "*पर | बावड़ी की *दूसरी चाल | नीचे का *पानी",
+   "rehook": true,
+   "beat": "surprise",
+   "act": "the camera whips down the terraces and pushes in low over the green water at the bottom",
+   "cam": "pan+push"
+  },
+  {
+   "text": "पानी भाप बनकर उड़ता है तो हवा की गर्मी साथ ले जाता है।",
+   "caps": "पानी *भाप बनकर | *उड़ता है | तो हवा की *गर्मी | *साथ ले जाता है",
+   "beat": "awe",
+   "gap": 0.08,
+   "act": "close over the water: thin vapour wisps rise off the surface, and red heat specks in the air sink into them and turn blue as they are carried away",
+   "cam": "crane+orbit"
+  },
+  {
+   "text": "और ठंडी हवा? वो भारी होती है तो सीढ़ियों से नीचे बैठ जाती है।",
+   "caps": "और *ठंडी हवा? | वो *भारी होती है | तो *सीढ़ियों से | *नीचे बैठ जाती है",
+   "rehook": true,
+   "beat": "tension",
+   "act": "in the dollhouse, blue cool air pours down the steps like a slow waterfall and fills the pit from the bottom while the red hot air stays floating above the street",
+   "cam": "tilt+crane"
+  },
+  {
+   "text": "और मोटे पत्थर उस ठंडक को दिन भर थामे रखते हैं।",
+   "caps": "और *मोटे पत्थर | उस *ठंडक को | *दिन भर | *थामे रखते हैं",
+   "beat": "relief",
+   "gap": 0.08,
+   "act": "the stone lining in section beside the right wall while the sun swings across: the inner face glows warm, the thick stone behind it stays cool",
+   "cam": "track+pull"
+  },
+  {
+   "text": "यानी धरती इसका एसी है और पानी इसका कूलर!",
+   "caps": "यानी *धरती | इसका *AC | और *पानी | इसका *कूलर!",
+   "caps_ok": true,
+   "payoff": true,
+   "beat": "awe",
+   "gap": 0.08,
+   "act": "the camera pulls all the way out to the full dollhouse: blue cool earth wrapped round the terraces, vapour over the water, the people resting in the shade below the burning street",
+   "cam": "pull+crane"
+  },
+  {
+   "text": "आप गर्मी में क्या करते हैं? सब्सक्राइब कीजिए, कल: मटका, बिना फ़्रिज का ठंडा पानी!",
+   "caps": "आप *गर्मी में | क्या *करते हैं? | *Subscribe कीजिए | *कल: मटका | बिना *फ़्रिज का | *ठंडा पानी!",
+   "caps_ok": true,
+   "cta": "end",
+   "end_card": true,
+   "emotion": 0.6,
+   "act": "the camera cranes high over the stepwell into the hazy sky as the end card comes up",
+   "cam": "crane+orbit"
+  }
+ ],
+ "hook": {
+  "pattern": "belief-flip",
+  "subject": "बावड़ी",
+  "frame0": "बावड़ी (Chand Baori, the stepwell) cut open like a dollhouse at noon: heat shimmer over the street at the top, people walking down the zigzag steps toward the green water far below; the caption only",
+  "demand": {
+   "url": "https://www.youtube.com/watch?v=qUCPG5peeKo",
+   "views": 1514417,
+   "subs": 959000,
+   "checked": "2026-12-14"
+  },
+  "asks": "बावड़ी गर्मी में भी नीचे ठंडी क्यों रहती है? (Gyanvik Vlogs, 'Neemrana ki Bawdi || Rajasthan 500 साल से दफ़्न है ये राज || पाताल लोक', 1,514,417 views; ANSHIKA SARDA, 'क्या वाकई में भूत बनाते थे बावड़ियां? क्या है बावड़ियों का रहस्य?', 667,563 views; OM PRAKASH SONI VLOGS 3.0, 'Abhaneri Chand Baori Rajasthan | दुनिया की सबसे गहरी और भूल भुलैया बावड़ी', 160,856 views. Read from YouTube's public metadata with yt-dlp on 2026-12-14, nothing downloaded. Hindi stepwell videos sell 'rahasya' and ghosts; the few that ask why it is cool ('राजस्थान की इस बावड़ी में बिना AC इतनी ठंडक कैसे रहती है?', 533 views; 'बिना बिजली के 1000 साल पुराना AC!', 101 views) are slideshows with no mechanism shown)"
+ },
+ "strategy": {
+  "audience": "Hindi-speaking viewers in North India (Delhi, Rajasthan, UP, MP) who sit through 45-degree summers in rooms that heat up by afternoon and pay rising electricity bills for ACs and coolers; most have seen or heard of a baoli (Agrasen ki Baoli in Delhi, Chand Baori in Rajasthan); How It Was Invented (ये कैसे बना) on @PeeltheStackHindi; promised by name in yesterday's iron pillar Short ('कल: बावड़ी, बिना बिजली का एसी!')",
+  "search": "baoli garmi mein thandi kyun; bawdi thandi kyu rehti hai; chand baori; stepwell cooling; bina bijli ka ac; zameen ke andar thanda kyu hota hai",
+  "hook_number": "Outside 45 degrees (Jaipur's May mean daily maximum is 41.1 C and its record 49.0 C, IMD 1991-2020 via Wikipedia's Jaipur climate table); ground below about 10 m does not feel the seasons and sits near the yearly mean (Florides and Kalogirou, Higher Technical Institute Cyprus: 'the annual fluctuation of the earth temperature extends to a depth of about 10 meters'; 'the temperature of the ground at an infinite depth will be' the mean surface temperature); Jaipur's yearly mean air temperature 25.9 C (IMD), so about 26 degrees; Chand Baori: 3,500 steps (Incredible India, Ministry of Tourism), 13 storeys (Down To Earth, 2026; Wikipedia), about 20 m deep (Incredible India 'about 20 metres'; Down To Earth '64 feet')",
+  "why_views": "Promised by name in yesterday's Hindi Short (rule 10). Stepwell videos pull big Hindi numbers (Neemrana Bawdi 1.5M, a stepwell 'rahasya' explainer 668K) but sell mystery and ghosts; every Hindi upload that asks why the baoli stays cool has under 600 views and shows no mechanism. We open on the paradox (people walk down into a well to escape 45-degree loo), make it the viewer's own stake (their room an oven, the bill climbing), then answer it step by step in one cut-open stepwell, ending on a line they can repeat: the earth is its AC and the water its cooler",
+  "earning": "Hindi Shorts views toward the expanded YPP tier (plan 4b); the same file as a Facebook Reel; no product (upload.no_products)",
+  "next": "Kal: Matka, bina fridge ka thanda paani (the same evaporative cooling in every Indian home; promised in the end line, the coordinator makes it)"
+ },
+ "upload": {
+  "intro": "Baoli garmi mein thandi kyun rehti hai? Rajasthan mein bahar 45 degree ki loo chalti hai, phir bhi log Chand Baori ki seedhiyon se neeche utar kar thandak dhoondhte hain, bina bijli ke. Is Short mein dekhiye baoli ka science: zameen ki gehraai, paani ki bhaap, neeche baithti thandi hawa aur mote pathar.",
+  "summary": "Baoli (stepwell) garmi mein neeche thandi kyun rehti hai? Dhoop zameen ko sirf upar se tapati hai: lagbhag 10 metre neeche mausam ka asar nahi pahunchta aur mitti saal bhar apne saalana ausat ke aas-paas rehti hai (Jaipur ka saalana ausat taapmaan lagbhag 26 degree, IMD). Rajasthan ki Chand Baori 13 manzil gehri hai, 3,500 seedhiyon ke saath. Neeche ka paani bhaap bankar udta hai aur hawa ki garmi saath le jaata hai (desert cooler wala hi science), thandi hawa bhaari hoti hai to seedhiyon se neeche baith jaati hai, aur mote pathar us thandak ko din bhar thaame rakhte hain. Yaani dharti iska AC hai aur paani iska cooler.",
+  "pin": "Aapke ghar mein garmi se bachne ka sabse pakka jugaad kya hai? Ek shabd mein likhiye!",
+  "audio_langs": [
+   "hi"
+  ],
+  "no_products": "The Short explains how a 1,100-year-old stepwell stays cool without power; linking an AC or a cooler would contradict its point, and no product is shown or discussed",
+  "disclaimer": "Baoli ka kata hua 3D model samjhaane ke liye hai, naap ke hisaab se nahi; garmi aur thandak rang aur udte kanon se samjhaayi gayi hai. Tathya: Incredible India (Paryatan Mantralaya), Down To Earth, IMD, Florides aur Kalogirou (zameen ka taapmaan), Ford aur Hewitt 1996 (arq).",
+  "hashtags": "#History #Baoli #HowItWasInvented #ChandBaori #shorts",
+  "seo": {
+   "primary": "baoli garmi mein thandi kyun",
+   "secondary": [
+    "chand baori",
+    "stepwell cooling",
+    "bawdi thandi kyu rehti hai",
+    "bina bijli ka ac",
+    "zameen ke andar thanda kyu hota hai"
+   ],
+   "questions": [
+    "Baoli garmi mein thandi kyun rehti hai?",
+    "Zameen ke andar thanda kyun hota hai?",
+    "Chand Baori kitni gehri hai?"
+   ],
+   "faq": [
+    {
+     "q": "Baoli garmi mein thandi kyun rehti hai?",
+     "a": "Teen cheezein milkar: gehri zameen saal bhar apne saalana ausat ke aas-paas rehti hai (lagbhag 10 metre neeche mausam nahi pahunchta), neeche ka paani bhaap bankar hawa ki garmi le jaata hai, aur thandi bhaari hawa seedhiyon se neeche baith jaati hai; mote pathar us thandak ko din bhar thaame rakhte hain (Ford aur Hewitt 1996; Florides aur Kalogirou)."
+    },
+    {
+     "q": "Zameen ke andar thanda kyun hota hai?",
+     "a": "Dhoop aur mausam ka asar zameen mein dheere-dheere ghat-ta hai; lagbhag 10 metre neeche saal bhar ka utaar-chadhaav na ke barabar hota hai aur taapmaan us jagah ke saalana ausat ke aas-paas tik jaata hai. Jaipur ka saalana ausat lagbhag 26 degree hai (IMD), jabki mai mein dopahar 41 degree se upar jaati hai."
+    },
+    {
+     "q": "Chand Baori kitni gehri hai?",
+     "a": "Abhaneri (Rajasthan) ki Chand Baori 13 manzil gehri hai aur ismein lagbhag 3,500 seedhiyan hain (Incredible India, Down To Earth). Ise 8vi-9vi sadi ka maana jaata hai."
+    }
+   ],
+   "in_video": "Baoli (stepwell) garmi mein neeche thandi kyun rehti hai? Dhoop zameen ko sirf upar se tapati hai: lagbhag 10 metre neeche mausam ka asar nahi pahunchta aur mitti saal bhar apne saalana ausat ke aas-paas rehti hai (Jaipur ka saalana ausat taapmaan lagbhag 26 degree, IMD). Rajasthan ki Chand Baori 13 manzil gehri hai, 3,500 seedhiyon ke saath. Neeche ka paani bhaap bankar udta hai aur hawa ki garmi saath le jaata hai (desert cooler wala hi science), thandi hawa bhaari hoti hai to seedhiyon se neeche baith jaati hai, aur mote pathar us thandak ko din bhar thaame rakhte hain. Yaani dharti iska AC hai aur paani iska cooler.",
+   "reels_hashtags": [
+    "#Baoli",
+    "#History",
+    "#ChandBaori"
+   ],
+   "checked": "2026-12-14",
+   "locked": true
+  },
+  "tags": [
+   "baoli garmi mein thandi kyun",
+   "chand baori",
+   "chand baori rajasthan",
+   "baoli",
+   "bawdi",
+   "stepwell",
+   "stepwell india",
+   "abhaneri chand baori",
+   "bina bijli ka ac",
+   "zameen ke andar thanda kyu",
+   "desert cooler science",
+   "Peel the Stack Hindi",
+   "How It Was Invented",
+   "stepwell cooling",
+   "bawdi thandi kyu rehti hai"
+  ]
+ },
+ "sources": [
+  "Incredible India (Ministry of Tourism, Government of India), 'Chand Baori' https://www.incredibleindia.gov.in/en/rajasthan/jaipur/chand-baori (read 2026-12-14) :: '3,500 narrow steps arranged in a precise geometrical pattern'; 'constructed in the 9th century'; the steps lead 'down to about 20 metres (65 feet)' (the same page also says 'over 98 feet', so the video says no depth in metres); 'temperatures at the bottom could be many degrees lower than those at the surface level' (lines 0, 3, readout 3,500 steps)",
+  "Vikas Choudhary, 'Chand Baori: a stepwell marvel of India', Down To Earth, 29 May 2026 https://www.downtoearth.org.in/amp/story/water/chand-baori-a-stepwell-marvel-of-india :: 'plunging 13 stories or 64 feet deep'; built during the 8th and 9th centuries (line 3: तेरह मंज़िल)",
+  "Wikipedia, 'Chand Baori' https://en.wikipedia.org/wiki/Chand_Baori (read 2026-12-14; cross-check only) :: '3,500 narrow steps over 13 stories'; dated to the 8th-9th century (Chandramani Singh, Protected Monuments of Rajasthan, 2002). Its '5-6 C cooler at the bottom' figure is uncited and repeated only by travel sites, so the video gives no measured baori temperature",
+  "G. Florides and S. Kalogirou, 'Annual ground temperature measurements at various depths', Higher Technical Institute, Nicosia (CLIMA 2005) https://ktisis.cut.ac.cy/bitstream/20.500.14279/2490/3/C78-CLIMA2005.pdf :: 'the annual fluctuation of the earth temperature extends to a depth of about 10 meters'; 'Because of the high thermal inertia of the soil, the temperature fluctuations at the surface of the ground are diminished as the depth of the ground increases'; Kasuda's model: T_mean is the 'Mean surface temperature (average air temperature). The temperature of the ground at an infinite depth will be this temperature'; measured: at 3 m the year swings 15-25 C, at 25 m 'negligible' (lines 4-6)",
+  "India Meteorological Department climatological normals 1991-2020 and extremes for Jaipur (Sanganer), as tabulated in Wikipedia 'Jaipur' (Climate) https://en.wikipedia.org/wiki/Jaipur :: annual daily mean 25.9 C; May mean daily maximum 41.1 C; record highs 49.0 C (May) and 47.2 C (June) (line 0: 45 degrees is a normal hot-day figure there; line 6: about 26 degrees, the yearly mean the deep ground follows; an estimate from the physics, not a reading taken inside Chand Baori, so the line says करीब)",
+  "B. Ford and M. Hewitt, 'Cooling without air conditioning: lessons from India', arq: Architectural Research Quarterly 1(4), 1996, pp. 60-69, doi:10.1017/S1359135500003080 :: measurements 'in a number of step wells, well houses, and bath houses in northern India, between March and April 1995'; 'the combination of thermally massive structures and evaporative cooling effects'; 'All of the structures examined continue to provide comfortably cool interiors in the heat of summer' (lines 8-11)",
+  "T. Sharmin, S. Banerjee, S. B. Kumaraswamy, C. Pezzica, J. Davis, R. Tayyibji, 'Impact of historic stepwells on climate mitigation and adaptation', ICUC12 (12th International Conference on Urban Climate), 2025, ICUC12-1020 (Cardiff University; Jodhpur fieldwork) https://meetingorganizer.copernicus.org/ICUC12/ICUC12-1020.html :: a 300-person thermal comfort survey with simultaneous microclimate measurements at a Jodhpur stepwell; initial results show 'stepwells are effective in heat mitigation' and respondents' perception of heat and comfort improved as they descended (line 0)",
+  "Evaporative cooling and cold-air pooling, physics background: water needs latent heat to evaporate and takes it from the air it cools (the principle of the Indian desert cooler); cold air is denser than warm air, drains downhill and collects in depressions (US National Weather Service glossary, 'pool'/cold-air pooling https://forecast.weather.gov/glossary.php?word=pool) (lines 9-10, 12)",
+  "Dropped as unverifiable: a measured temperature at the bottom of Chand Baori (the common '5-6 C' and '15 C' claims have no measurement behind them), the depth in metres (sources give 20 m and 30 m), shade claims (Chand Baori is wide and open, so the noon sun reaches its lower steps), ghost and 'rahasya' myths, the builder's name (sources disagree: Raja Chanda of the Nikumbh dynasty, a Chandela king, the Gurjara-Pratiharas)",
+  "Visual honesty: the stepwell is a simplified 3D model in section (13 levels, zigzag flights, the pavilion side), not to measure; heat and cool are shown as colours and drifting specks; the real Chand Baori is shown with its Commons photo (Daniel Villafruela, CC BY-SA 3.0, credited on screen and in the description)",
+  "Next Short (line 13): the matka, how a porous clay pot cools water by evaporation; to be sourced in that Short",
+  "Demand: YouTube public metadata read 2026-12-14 (see hook.asks)"
+ ],
+ "thumb": {
+  "t": 1.2,
+  "title": "Bina *Bijli Ka AC?"
+ },
+ "thumb_variants": [
+  {
+   "t": 40.0,
+   "title": "Dharti Ka *AC"
+  },
+  {
+   "t": 23.4,
+   "title": "45° Mein Bhi *Thandi?"
+  }
+ ]
+}

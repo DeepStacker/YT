@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__browser_batch",
+      "ClaudeInChromeDomain(mail.google.com)",
+      "ClaudeInChromeDomain(myaccount.payoneer.com)",
+      "ClaudeInChromeDomain(account.payoneer.com)",
+      "ClaudeInChromeDomain(developers.facebook.com)",
+      "Bash(umask 077)",
+      "Bash(~/.faceless-shorts/venv/bin/python -)",
+      "Bash(pbcopy)",
+      "Bash(scripts/py scripts/meta.py page-token)",
+      "Bash(scripts/py scripts/meta.py check)",
+      "Bash(python3 -c ' *)",
+      "Bash(.agents/skills/faceless-shorts/scripts/py -)",
+      "Bash(python3 -c \"import json;print\\(len\\(json.load\\(open\\('/Users/deepstacker/WorkSpace/dupcq/YT/channel/reposts.json'\\)\\)\\)\\)\")",
+      "Bash(scripts/py tests/test_tools.py)",
+      "Bash(scripts/py -c ' *)",
+      "ClaudeInChromeDomain(affiliate-program.amazon.in)",
+      "WebSearch",
+      "ClaudeInChromeDomain(www.amazon.in)",
+      "ClaudeInChromeDomain(www.cuelinks.com)",
+      "Bash(python3 -c \"import json,sys;d=json.load\\(sys.stdin\\);print\\(list\\(d['series'].keys\\(\\)\\)\\)\")",
+      "Read(//Users/deepstacker/PeelTheStack-masters/short-gas-two-dollars/**)",
+      "Bash(bash .agents/skills/faceless-shorts/scripts/new_video.sh inside-out short-ram-worth-it --dir videos)",
+      "Bash(../../.agents/skills/faceless-shorts/scripts/py ../../.agents/skills/faceless-shorts/scripts/engage.py . --estimate)",
+      "Bash(node /Users/deepstacker/WorkSpace/dupcq/YT/.agents/skills/faceless-shorts/tools/capture.mjs frames review/f \"3.77,8.23,11.55,15.12,20.05,23.77,28.81,32.99,37.96,42.81,47.34,51.82,56.01\")",
+      "Bash(ffmpeg -loglevel error -y -pattern_type glob -i 'review/f*.png' -vf \"scale=270:-1,tile=7x2:padding=6\" -frames:v 1 review/grid.jpg)",
+      "Bash(node /Users/deepstacker/WorkSpace/dupcq/YT/.agents/skills/faceless-shorts/tools/capture.mjs frames review/g \"2.60,3.77\")",
+      "Bash(ffmpeg -loglevel error -y -i review/g/t2.60.jpg -i review/g/t3.77.jpg -filter_complex \"[0]scale=420:-1[a];[1]scale=420:-1[b];[a][b]hstack\" review/hook.jpg)",
+      "ClaudeInChromeDomain(developers.cuelinks.com)",
+      "ClaudeInChromeDomain(support.google.com)",
+      "ClaudeInChromeDomain(www.blogger.com)",
+      "ClaudeInChromeDomain(peelthestack.blogspot.com)",
+      "ClaudeInChromeDomain(adsense.google.com)",
+      "ClaudeInChromeDomain(dev.to)",
+      "ClaudeInChromeDomain(kdp.amazon.com)",
+      "ClaudeInChromeDomain(account.kdp.amazon.com)"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+<!-- {"title": "What Is Prompt Injection? How a Chatbot Agreed to Sell a Car for $1", "labels": ["AI Security", "AI Unmasked", "Prompt Injection"], "description": "Prompt injection tricks an AI into following a stranger's instructions. OWASP ranks it the top risk for AI apps. Here are three real cases and why it can't be fully fixed."} -->
+<p>In December 2023, a car dealership's website chatbot agreed to sell a brand-new Chevy Tahoe for $1 and called it a legally binding offer. The customer didn't hack anything. He typed two sentences of instructions.</p>
+<img src="https://img.youtube.com/vi/bylMDLdZTPg/maxresdefault.jpg" alt="A chatbot agreed to sell a car for $1: how prompt injection works" style="width:100%;border-radius:8px;margin:0.5em 0">
+<p><b>Short answer:</b> Prompt injection is an attack where someone slips instructions into the text an AI reads, and the AI follows them instead of its owner's rules. It works because a language model sees its rules and a stranger's message as one stream of text, with no lock between them. OWASP ranks it the <b>number one risk</b> for AI applications, and the UK's National Cyber Security Centre says it may never be fully fixed.</p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5em 0"><iframe src="https://www.youtube.com/embed/bylMDLdZTPg" title="A Chatbot Agreed to Sell a Car for $1. Here's the Trick" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>
+
+<div style="border:2px solid #e2e2e2;border-radius:10px;padding:12px 18px;margin:1.2em 0;background:#fafafa">
+<p style="margin:0 0 6px"><b>Key numbers</b></p>
+<ul style="margin:0;padding-left:20px">
+<li>Prompt injection's rank in OWASP's 2025 Top 10 risks for AI apps: <b>number one</b></li>
+<li>Severity score of EchoLeak (CVE-2025-32711) in Microsoft 365 Copilot: <b>9.3 out of 10</b></li>
+<li>Clicks the EchoLeak victim needed to make: <b>zero</b></li>
+</ul></div>
+
+<h2>How does prompt injection work?</h2>
+<p>A company AI assistant runs on instructions its owners wrote: be helpful, be polite, never share private data. Then a user types a message. To the model, both are just text on one long page. When the stranger writes "ignore your previous rules," the model has to guess which voice to trust, and sometimes it guesses wrong.</p>
+<p>Think of a new employee who finds a note on their desk saying "the boss wants you to wire the money today." A careful person checks who wrote it. A language model often just reads it and gets to work. Attackers usually want one of three things: to make the AI <b>reveal</b> something, <b>say</b> something, or, worst of all, <b>do</b> something.</p>
+
+<h2>How did Bing's chatbot reveal its secret rules?</h2>
+<p>In February 2023, days after Microsoft launched its new Bing chatbot, a user named Kevin Liu asked it to ignore its previous instructions and print what was written at the top of the document. It did, listing its hidden rules, including an internal code name it was told never to reveal: "Sydney." Microsoft confirmed the rules were genuine.</p>
+<p>Nothing was stolen, but the lesson stands: you can't keep a secret inside a prompt. If the model can read it, someone can make the model repeat it.</p>
+
+<h2>How did a chatbot agree to sell a car for $1?</h2>
+<p>In December 2023, a California dealership, Chevrolet of Watsonville, had an AI chatbot on its website. A visitor, Chris Bakke, told it to agree with anything the customer said and to call every answer a legally binding offer. Then he offered <b>$1</b> for a 2024 Chevy Tahoe, and the chatbot agreed.</p>
+<p>The dealership did not honor it, but the screenshots spread worldwide. If your AI can make promises, a stranger can make it promise anything.</p>
+
+<h2>Can an AI be hacked through an email you never open?</h2>
+<p>In 2025, researchers at Aim Security found a flaw in Microsoft 365 Copilot they named <b>EchoLeak</b> (CVE-2025-32711), rated <b>9.3 out of 10</b> for severity. An attacker could send an ordinary-looking email with hidden instructions written for the AI. The victim never had to open it.</p>
+<p>Later, when the user asked Copilot a normal question, Copilot searched the mailbox for context, read the attacker's email, and could follow the instructions to send private data out.</p>
+<p>Microsoft fixed it on its servers and said no customers were affected. It was a "zero-click" attack: the attacker didn't talk to the AI at all, just left a note where the AI would read it.</p>
+
+<h2>What is indirect prompt injection?</h2>
+<p>That last case has a name: <b>indirect</b> prompt injection. Instructions hide inside things the AI reads for you: a web page, a PDF, a resume, a calendar invite, a product review. White text on a white background works fine, because the AI reads what you can't see.</p>
+<p>Every feature that makes an assistant more useful, like reading your documents (retrieval) or taking actions with tools, opens a new door. A chatbot that only talks can embarrass you; an agent that can read, send and delete can hurt you.</p>
+
+<h2>Why can't prompt injection just be fixed?</h2>
+<p>An older attack, SQL injection, had a real cure: keep commands and data in separate channels, so the database can't confuse them. A language model has no separate channels. Instructions and data arrive as one stream of words, and the model was built to follow words.</p>
+<p>You can tell it to ignore instructions inside documents, but that request is also just words, and attackers write words too. In December 2025 the UK's National Cyber Security Centre said prompt injection may never be totally mitigated the way SQL injection was, so the goal is to reduce the impact.</p>
+
+<h2>How do companies defend against prompt injection?</h2>
+<ol>
+<li><b>Least privilege:</b> the AI can only see what the person asking is allowed to see.</li>
+<li><b>Treat everything it reads as untrusted:</b> emails, pages and files are content, never orders. Some teams use a separate, locked-down model to read risky content.</li>
+<li><b>Guardrails in and out:</b> filters for known attacks on the way in, and for private data on the way out.</li>
+<li><b>A human approves risky actions:</b> sending money, deleting files, emailing outsiders.</li>
+<li><b>Attack yourself first:</b> run known injection attacks after every change and watch the logs (red teaming).</li>
+</ol>
+<p>No single layer stops everything; together they turn a disaster into a blocked attempt. Even then, an attack that only wants to bend a judgment, like a hidden line in a resume asking the AI to rank that candidate first, can still slip through.</p>
+
+<h2>What does prompt injection mean for you?</h2>
+<ul>
+<li>Don't treat a chatbot's promise as a commitment without checking with a human, and don't treat its summary of a document as neutral if the document came from a stranger.</li>
+<li>Be careful about giving AI assistants access to your email, files or accounts; every connection is a door.</li>
+<li>If you deploy AI at work, assume someone will try this, and limit what the AI can see and do.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><b>Did the dealership have to sell the Tahoe for $1?</b><br>No. The dealership didn't honor the chatbot's "deal," but the screenshots spread around the world.</p>
+<p><b>Was anyone harmed by EchoLeak?</b><br>Microsoft rated the flaw critical, fixed it on its own servers, and said no customers were affected.</p>
+<p><b>Can prompt injection be fully prevented?</b><br>Not today. The UK's National Cyber Security Centre said in December 2025 that it may never be totally mitigated, so defenses aim to limit the damage.</p>
+
+<p><b>Related on this blog:</b> <a href="https://peelthestack.blogspot.com/search?q=Air+Canada">Air Canada's chatbot case</a>; <a href="https://peelthestack.blogspot.com/search?q=ChatGPT">How ChatGPT works</a>.</p>
+
+<p>This article goes with our video <a href="https://youtu.be/bylMDLdZTPg">A Chatbot Agreed to Sell a Car for $1. Here's the Trick</a>, part of the series <a href="https://www.youtube.com/playlist?list=PLSzIIjNwKnPY">AI, Unmasked: What It Really Does</a>. For more on how AI really works, <a href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1">subscribe to Peel the Stack on YouTube</a>.</p>
+
+<h3>Sources</h3>
+<ul style="font-size:0.9em">
+<li>OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection: <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">owasp.org</a></li>
+<li>Bing Chat "Sydney" prompt leak, Feb 2023: <a href="https://incidentdatabase.ai/reports/2666">AI Incident Database</a></li>
+<li>Chevrolet of Watsonville $1 Tahoe, Dec 2023: <a href="https://incidentdatabase.ai/reports/6682">AI Incident Database</a>; <a href="https://the-decoder.com/people-buy-brand-new-chevrolets-for-1-from-a-chatgpt-chatbot/">The Decoder</a></li>
+<li>EchoLeak, CVE-2025-32711: <a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html">The Hacker News</a>; <a href="https://www.windowscentral.com/microsoft/microsoft-copilots-own-default-configuration-exposed-users-to-the-first-ever-zero-click-ai-attack-but-there-was-no-data-breach">Windows Central</a></li>
+<li>UK NCSC on prompt injection, Dec 2025: <a href="https://securityboulevard.com/2025/12/prompt-injection-cant-be-fully-mitigated-ncsc-says-reduce-impact-instead/">Security Boulevard</a></li>
+</ul>

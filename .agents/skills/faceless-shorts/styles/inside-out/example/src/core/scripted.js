@@ -6,10 +6,13 @@
 // "mood" for the wide layout's host (shock · happy · worry · think · point).
 // A new kind of picture = one new entry in SCENES (here when reusable, or in the video's own src/shots.js):
 //   SCENES.name = (p, c) => { ...draw with K / X... }   c = { lt, d, t, at(on), k(on, dur), after(on) }
-import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, bigText, fillAll, rr, circle, line } from './lib.js';
+import { ctx, C, W, H, VIEW, SCREEN, clamp, lerp, seg, eo, eio, eob, bigText, fillAll, rr, circle, line } from './lib.js';
 import { L, Wd, tr } from './timing.js';
 import * as K from './kit.js';
 import * as X from './tech.js';
+import { perform } from './presenter.js';
+import { realHost, drawPresenter } from './presenter3d.js';
+import { aiDraw, sceneIds } from './aiclip.js';
 
 export const SCENES = {};
 export const LOOKS = { host: {}, hire: { shirt: '#E39B3B', shirtShade: '#C8832C' }, intern: { shirt: '#3FA45B', shirtShade: '#338A4B' },
@@ -21,13 +24,23 @@ const col = (name, dflt = C.yellow) => COL[name] || dflt, onDark = (bg) => (bg =
 // stripes, text that would sit on the background moves onto white shadowed panels, big numbers count up in white, bars
 // count their values, and shots slide in (main.js). Without "look" every video renders exactly as before.
 export const BOLD_BG = ['#F47B20', '#2F6FE0', '#1F9D63', '#7B4FD6', '#E4473B', '#0E9AA7', '#D9A21B'];
-const LOOKSTATE = { bold: false, bg: BOLD_BG[0], t: 0 };
+const LOOKSTATE = { bold: false, bg: BOLD_BG[0], t: 0, backdrop: null };
+// Decoded photos by file name (data/photos/), loaded at boot by money.js; scenes and backdrops draw from here.
+export const PHOTOS = {};
 export const isBold = () => LOOKSTATE.bold;
 export function tech() {   // classic: flat paper with a faint dot grid · bold: the chapter colour with drifting stripes
   if (LOOKSTATE.bold) {
-    fillAll(LOOKSTATE.bg); ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.09)'; const off = (LOOKSTATE.t * 40) % 160;
-    for (let x = -H - 400 + off; x < W + 400; x += 160) { ctx.beginPath(); ctx.moveTo(x, -300); ctx.lineTo(x + 70, -300); ctx.lineTo(x + 70 + H + 600, H + 300); ctx.lineTo(x + H + 600, H + 300); ctx.closePath(); ctx.fill(); }
-    const g = ctx.createRadialGradient(540, 760, 100, 540, 760, 1100); g.addColorStop(0, 'rgba(255,255,255,0.14)'); g.addColorStop(1, 'rgba(0,0,0,0.22)'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore();
+    fillAll(LOOKSTATE.bg);
+    const bd = LOOKSTATE.backdrop, ai = bd?.startsWith('ai:') ? bd.slice(3) : null, im = bd && !ai && PHOTOS[bd], zoom = 1.06 + 0.03 * Math.sin(LOOKSTATE.t * 0.2);
+    if (im || ai) {   // a real photo of the chapter's subject behind the drawing, softened and tinted in the chapter colour (2026-11-21); or an AI still or plate ("backdrop": { "ai": id }, looping in film time)
+      ctx.save(); ctx.filter = 'blur(5px) saturate(0.9)';
+      if (ai) aiDraw(ctx, ai, LOOKSTATE.t, SCREEN.x, SCREEN.y, SCREEN.w, SCREEN.h, { zoom, mode: 'loop' });
+      else { const s = Math.max(SCREEN.w / im.width, SCREEN.h / im.height) * zoom, w = im.width * s, h = im.height * s; ctx.drawImage(im, SCREEN.x + SCREEN.w / 2 - w / 2, SCREEN.y + SCREEN.h / 2 - h / 2, w, h); }
+      ctx.filter = 'none'; ctx.globalAlpha = 0.72; fillAll(LOOKSTATE.bg); ctx.restore();
+    }
+    ctx.save(); ctx.fillStyle = im ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.09)'; const off = (LOOKSTATE.t * 40) % 160, { x: vx, y: vy, w: vw, h: vh } = VIEW;
+    for (let x = vx - vh + off; x < vx + vw; x += 160) { ctx.beginPath(); ctx.moveTo(x, vy); ctx.lineTo(x + 70, vy); ctx.lineTo(x + 70 + vh, vy + vh); ctx.lineTo(x + vh, vy + vh); ctx.closePath(); ctx.fill(); }
+    const g = ctx.createRadialGradient(540, 760, 100, 540, 760, Math.max(1100, vw * 0.6)); g.addColorStop(0, 'rgba(255,255,255,0.14)'); g.addColorStop(1, 'rgba(0,0,0,0.22)'); ctx.fillStyle = g; ctx.fillRect(vx, vy, vw, vh); ctx.restore();
     return;
   }
   fillAll(C.bg); ctx.fillStyle = 'rgba(26,26,30,0.07)';
@@ -79,7 +92,7 @@ export const soon = (c, on, max = 0.4) => Math.min(c.at(on), max);
 SCENES.chat = (p, c) => {
   const msgs = (p.msgs || []).map((m) => ({ who: m.who || 'b', text: tr(m.text || ''), typing: !!m.typing, k: c.k(m.on), hi: m.hi && c.after(m.on) ? col(m.hi) : null }));
   const o = { title: tr(p.title ?? 'NOVA'), branded: p.branded !== false, msgs };
-  if (p.who) { K.room(); K.man({ x: 230, y: 1260, s: 0.55, ...LOOKS[p.who], arm: K.ARM.point, finger: -0.3 }); X.chat(640, 700, 0.8, o); } else { tech(); X.chat(540, p.y ?? 740, p.s ?? 1, o); }
+  if (p.who) { K.room(); K.man({ x: 230, y: 1260, s: 0.55, detail: true, blink: K.blinkAt(c.t, 1), ...LOOKS[p.who], arm: K.ARM.point, finger: -0.3 }); X.chat(640, 700, 0.8, o); } else { tech(); X.chat(540, p.y ?? 740, p.s ?? 1, o); }
 };
 /** statement card: kick (yellow tag), title (big, wrapped), sub */
 SCENES.card = (p, c) => {
@@ -165,12 +178,12 @@ SCENES.page = (p, c) => {
 /** a person in the room: look (host | hire | intern | sneak | pink), pose (wave | point | hips | down), mouth, eyes, brow */
 SCENES.person = (p, c) => {
   K.room(); const A = K.ARM, pose = { wave: K.armPose(A.down, A.wave, eio(seg(c.lt, 0, 0.4))), point: A.point, hips: A.hip, down: A.down }[p.pose || 'down'];
-  K.man({ x: 540, y: 1180, s: 0.95, ...LOOKS[p.look || 'hire'], arm: pose, armL: p.pose === 'hips' ? A.hip : A.down, finger: p.pose === 'point' ? Math.sin(c.lt * 6) * 0.2 - 0.1 : null,
+  K.man({ x: 540, y: 1180, s: 0.95, detail: true, blink: K.blinkAt(c.t, 2), ...LOOKS[p.look || 'hire'], arm: pose, armL: p.pose === 'hips' ? A.hip : A.down, finger: p.pose === 'point' ? Math.sin(c.lt * 6) * 0.2 - 0.1 : null,
     mouth: p.mouth || 'smile', eyes: p.eyes || 'n', brow: p.brow ?? 0.3, smirk: p.mouth === 'smirk', frown: !!p.frown });
 };
 /** a quotation: text, by, on */
 SCENES.quote = (p, c) => {
-  tech(); panel(80, 420, 920, 820, c.k(undefined, 0.3)); bigText('“', 210, 470, 320, C.yellow, 0, 1); const k = clamp(c.k(p.on, 0.4));
+  tech(); panel(80, 420, 920, 820, c.k(undefined, 0.3)); bigText('“', 210, 470, 320, C.yellow, 0, 1); const k = clamp(c.k(soon(c, p.on, 0.5), 0.4));   // never an empty card waiting for a late word
   ctx.save(); ctx.globalAlpha = k; para(tr(p.text), 540, 760, p.size ?? 80, C.ink, 860); if (p.by) para(tr(p.by), 540, 1130, 38, '#5B6470', 860, 800); ctx.restore();
 };
 /** two cards, top and bottom: a { title, sub }, b { title, sub, on, danger } */
@@ -184,7 +197,14 @@ SCENES.versus = (p, c) => {
 /** one huge word or number: text, sub, color, size, on */
 SCENES.big = (p, c) => {
   tech(); const a = soon(c, p.on, 0.6), bold = LOOKSTATE.bold, txt = countUp(tr(p.text), seg(c.lt, a, a + 0.8));
-  bigText(txt, 540, 620, p.size ?? 320, bold ? (p.color === 'red' ? C.yellow : C.white) : col(p.color), 0, eob(c.k(a)));
+  // fit 800 wide like punch (a phrase at 320 px ran off both sides, nvidia 2026-11-20); too small on one line: two lines.
+  // The full-screen wide frame (SCREEN wider than the stage) lets the words grow to fill it instead of sitting small in the middle.
+  const maxW = SCREEN.w > W ? Math.min(1700, SCREEN.w - 500) : 800, cap = SCREEN.w > W ? 420 : 320;
+  ctx.font = '900 300px Inter'; const fit = (s) => Math.min(p.size ?? cap, 300 * maxW / ctx.measureText(s).width), w = txt.split(' ');
+  let lines = [txt];
+  if (fit(txt) < 170 && w.length > 1) { let best = 1; for (let i = 1; i < w.length; i++) if (Math.max(ctx.measureText(w.slice(0, i).join(' ')).width, ctx.measureText(w.slice(i).join(' ')).width) < Math.max(ctx.measureText(w.slice(0, best).join(' ')).width, ctx.measureText(w.slice(best).join(' ')).width)) best = i; lines = [w.slice(0, best).join(' '), w.slice(best).join(' ')]; }
+  const size = Math.min(...lines.map(fit)), step = size * 1.05;
+  lines.forEach((l, i) => bigText(l, 540, 620 + (i - (lines.length - 1) / 2) * step, size, bold ? (p.color === 'red' ? C.yellow : C.white) : col(p.color), 0, eob(c.k(a))));
   if (p.sub) para(tr(p.sub), 540, 980, 72, bold ? C.white : C.ink, 880);
 };
 /** the product's logo: name, sub */
@@ -210,8 +230,10 @@ SCENES.shield = (p, c) => {
 SCENES.panel = (p, c) => { tech(); X.panel(540, 740, 1.4, p.kind || 'eval', c.k(undefined, 0.3), c.lt, seg(c.lt, 0.3, c.d)); };
 /** the host asks for something: kind "comment" (text = the sample comment, on) | "subscribe" (next = teaser, on) */
 SCENES.cta = (p, c) => {
-  K.room(); K.man({ x: 300, y: 1180, s: 0.9, arm: K.ARM.point, finger: Math.sin(c.lt * 5) * 0.15 - 0.2, mouth: p.kind === 'subscribe' ? 'grin' : 'smile', brow: 0.6 });
-  if (p.kind === 'subscribe') { pill(tr(p.next || 'NEXT VIDEO'), 540, 330, 46, C.ink, eob(c.k(undefined))); K.pill(tr('SUBSCRIBE'), 760, 760, 76, C.red, C.white, eob(c.k(p.on)) * (1 + 0.04 * Math.sin(c.lt * 8))); }
+  K.room();
+  if (realHost()) drawPresenter(ctx, { x: 300, y: 1400, h: 690, cut: 'knees', fade: true, t: c.t, lt: c.lt, mood: p.kind === 'subscribe' ? 'happy' : undefined, side: 'right' });   // the realistic presenter (core/presenter3d.js)
+  else { const P = perform(c.t, 'point'); K.man({ x: 300 + P.dx, y: 1180 + P.dy, s: 0.9, detail: true, blink: K.blinkAt(c.t), ...P.o }); }   // the cartoon host (presenter.js)
+  if (p.kind === 'subscribe') { pill(tr(p.next || 'NEXT VIDEO'), 540, 330, 46, C.ink, eob(c.k(undefined))); K.pill(tr('SUBSCRIBE'), 700, 760, 70, C.red, C.white, eob(c.k(p.on)) * (1 + 0.04 * Math.sin(c.lt * 8))); }
   else { X.chat(740, 620, 0.62, { title: tr('COMMENTS'), branded: false, h: 640, msgs: [{ who: 'u', text: tr(p.text || '…'), k: c.k(p.on) }, { who: 'b', typing: true, text: '', k: c.k(p.on) > 0.9 ? 1 : 0 }] });
     bigText('?', 760, 1120, 200, C.yellow, 0.1 * Math.sin(c.lt * 3), eob(c.k(undefined))); }
 };
@@ -232,7 +254,7 @@ function steam(x, y, lt, a) {   // puffs rising and thinning: evaporated water l
 
 SCENES.site = (p, c) => {
   const plant = p.kind === 'plant', bx = 260, by = 640, bw = 520, bh = 360, k = (o, d = 0.6) => (o ? eo(c.k(o.on, d)) : 0);
-  fillAll(SKY); ctx.fillStyle = p.dry ? SAND : GRASS; ctx.fillRect(-300, 1000, W + 600, 1200);
+  fillAll(SKY); ctx.fillStyle = p.dry ? SAND : GRASS; ctx.fillRect(VIEW.x, 1000, VIEW.w, 1200);
   ctx.save(); ctx.translate(540, 1000); ctx.scale(1.18, 1.18); ctx.translate(-540, -1000);   // fill the frame: the building is the subject
   if (p.river !== false) { ctx.fillStyle = WATER; ctx.beginPath(); ctx.moveTo(-300, 1130); for (let x = -300; x <= W + 300; x += 60) ctx.lineTo(x, 1130 + Math.sin(x / 90 + c.lt * 1.5) * 9); ctx.lineTo(W + 300, 1500); ctx.lineTo(-300, 1500); ctx.fill(); }
   const pw = k(p.power);
@@ -258,7 +280,7 @@ SCENES.site = (p, c) => {
 };
 
 SCENES.racks = (p, c) => {
-  fillAll('#141C2B'); ctx.fillStyle = '#1C2638'; ctx.fillRect(-300, 1060, W + 600, 900);
+  fillAll('#141C2B'); ctx.fillStyle = '#1C2638'; ctx.fillRect(VIEW.x, 1060, VIEW.w, 900);
   const heat = p.heat ? eo(c.k(p.heat.on, 0.6)) : 0;
   for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) { const x = 115 + i * 178, y = 370 + r * 350;
     rr(x, y, 136, 300, 12); ctx.fillStyle = '#2B3850'; ctx.fill();
@@ -297,8 +319,21 @@ function overlays(p, c) {
 /** One finished scene with no timeline: every element shown. Thumbnails draw their picture from a spec this way (script.json "thumb.scene"). */
 export function still(p) {
   const fn = SCENES[p.type]; if (!fn) throw new Error(`thumb scene: unknown scene type "${p.type}" (known: ${Object.keys(SCENES).join(', ')})`);
-  const c = { lt: 99, d: 100, t: 0, at: () => 0, k: () => 1, after: () => true }; fn(p, c); overlays(p, c);
+  const c = { lt: 99, d: 100, t: 0, at: () => 0, k: () => 1, after: () => true }; LOOKSTATE.backdrop = p.backdrop?.file || null; fn(p, c); overlays(p, c);
 }
+
+const backdropOf = (b) => (b?.ai ? `ai:${b.ai}` : b?.file || null);   // a photo file, or "ai:<id>" for an AI still or plate
+
+// ── AI illustration (2026-11-24): a generic clip from the local LTX-Video model (scripts/aiclip.py), full frame, with the
+//   shot's slow drift (main.js) and a shade under the captions. { ai: "<id from ai_assets>" } or inline { prompt, seed };
+//   speed (default: slowed to fill the shot, at least half speed), loop: true for a looping plate. Never a named real
+//   person, company, product or place (engage.py); main.js labels the shot "AI ILLUSTRATION".
+SCENES.aiclip = (p, c) => {
+  fillAll('#000'); aiDraw(ctx, p.ai, c.lt, SCREEN.x, SCREEN.y, SCREEN.w, SCREEN.h, { d: c.d, speed: p.speed, mode: p.loop ? 'loop' : 'once' });
+  const cx = SCREEN.x + SCREEN.w / 2, g = ctx.createRadialGradient(cx, 720, 300, cx, 720, Math.max(1100, SCREEN.w * 0.7)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.45)');
+  ctx.fillStyle = g; ctx.fillRect(VIEW.x, VIEW.y, VIEW.w, VIEW.h);
+  const b = ctx.createLinearGradient(0, 900, 0, 1260); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = b; ctx.fillRect(VIEW.x, 900, VIEW.w, VIEW.h);
+};
 
 export function buildScripted(script) {
   const S = [], CUES = [], cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
@@ -307,7 +342,10 @@ export function buildScripted(script) {
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08), starts = script.lines.map((l, i) => (l.scene ? i : -1)).filter((i) => i >= 0);
   if (starts[0] !== 0) throw new Error('scripted video: line 0 needs a "scene"');
   starts.forEach((i0, n) => {
-    const i1 = starts[n + 1] ?? script.lines.length, p = script.lines[i0].scene, st = cut(i0), fn = SCENES[p.type];
+    const p0 = script.lines[i0].scene, p = p0.type === 'aiclip' && !p0.ai ? { ...p0, ai: `line${i0}` } : p0;   // an inline AI prompt's asset is "line<i>" (scripts/aiclip.py)
+    const i1 = starts[n + 1] ?? script.lines.length, st = cut(i0), fn = SCENES[p.type];
+    // backdrop: the scene's own photo or AI picture, else its chapter's; "backdrop": false turns it off for one scene
+    const bd = p.backdrop === false ? null : backdropOf(p.backdrop) || backdropOf((script.chapters || [])[chapterOf(i0)]?.backdrop);
     if (!fn) throw new Error(`line ${i0}: unknown scene type "${p.type}" (known: ${Object.keys(SCENES).join(', ')})`);
     const at = (on) => {
       if (on == null) return 0; if (typeof on === 'number') return on;
@@ -317,7 +355,8 @@ export function buildScripted(script) {
     const ons = []; (function walk(o) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'on') ons.push(at(v)); else walk(v); } })(p);   // also checks every cue word at boot
     S.push({ id: `S${String(n + 1).padStart(3, '0')}`, at: st, cam: p.cam || [540, 760], zoom: p.zoom ?? 0.06, note: `${p.type}: ${script.lines[i0].text.slice(0, 48)}`, mood: p.mood, hostInScene: p.type === 'cta',
       bg: p.bg || BOLD_BG[((script.chapters || []).length ? chapterOf(i0) : n) % BOLD_BG.length],   // long videos: a colour per chapter; Shorts: per scene
-      draw(lt, d, t) { LOOKSTATE.bg = this.bg; LOOKSTATE.t = t; const c = { lt, d, t, at, k: (on, dur = 0.25) => { const a = at(on); return seg(lt, a, a + dur); }, after: (on) => lt >= at(on) }; fn(p, c); overlays(p, c); } });
+      backdrop: bd, ai: sceneIds(p, i0).length > 0 || !!bd?.startsWith('ai:'),   // ai: main.js labels the shot "AI ILLUSTRATION"
+      draw(lt, d, t) { LOOKSTATE.bg = this.bg; LOOKSTATE.backdrop = this.backdrop; LOOKSTATE.t = t; const c = { lt, d, t, at, k: (on, dur = 0.25) => { const a = at(on); return seg(lt, a, a + dur); }, after: (on) => lt >= at(on) }; fn(p, c); overlays(p, c); } });
     if (n) cue(st, 'whoosh', { gain: 0.7 });
     ons.forEach((a) => cue(st + a, 'pop', { gain: 0.5 })); if (p.x) cue(st + at(p.x.on) + 0.05, 'slam', { gain: 0.6 });
   });

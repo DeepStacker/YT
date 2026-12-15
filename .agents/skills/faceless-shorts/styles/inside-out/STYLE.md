@@ -26,7 +26,7 @@ Example to study and copy: `example/` = **WHAT IF YOU SWALLOW GUM?** (30 s, 11 s
   it sounds natural, and the cuts are found at the pauses inside it. Shots are 1.5-3.5 s; split a line that runs longer. Every cut gets a punch-in + a brief
   white flash + a whoosh (automatic in `main.js`; add the whoosh cue yourself).
 - **Narration:** conversational, like explaining to a friend: flowing sentences with connecting words, never a list of
-  caption-like fragments. Kokoro `am_michael` x1.0 (or `am_puck` for playful, `af_heart` for a warm female voice). Calm, curious,
+  caption-like fragments. Kokoro `am_michael` x1.0 with `"voice_fx": "broadcast"` (Peel the Stack's channel voice; long videos x0.93) (or `am_puck` for playful, `af_heart` for a warm female voice). Calm, curious,
   matter-of-fact. Numbers spelled as said.
 
 ## 3. Captions
@@ -46,11 +46,15 @@ Example to study and copy: `example/` = **WHAT IF YOU SWALLOW GUM?** (30 s, 11 s
 | `src/core/lib.js` | `W H FPS`, palette `C`, `clamp lerp seg eo eio eob rnd`, `rr circle ell line fillAll bigText` |
 | `src/core/tech.js` | flat tech/product pieces (`import * as X`): `chat` window, `logo`, `cloud`, `doc`, `chunk`, `vec`, `db`, `beam`, `tool`, `hub`, `wire`, `badge`, `lock`, `shield`, `redact`, `meter`, `bolt`, `chip`, `panel` (trace/log/eval), `stack` (layers), `mark`, `task` |
 | `src/main.js` (formats) | `"format": "wide"` in script.json renders 16:9 with chapters, a talking host and a progress bar (SKILL.md, Long widescreen videos); shots may set `mood` / `hostInScene` |
-| `src/core/money.js` + `"look": "bold"` | illustrated money scenes (pump, split, swipe, shrink, store, loop, gate, hotdog, chart, grid100, card3d, gap, many, cash, math, tip, scale, receipt, timeline; options at the top of the file) and the bold colour look: chapter colours with moving stripes, white panels, counting numbers, push transitions; bold Shorts draw scenes 10% larger with captions near y 1640. A video imports `./core/money.js` in its `src/shots.js`. References: `videos/gas-stations/`, `videos/costco/`, `videos/short-gas-two-dollars/` |
+| `src/core/money.js` + `"look": "bold"` | illustrated money scenes (pump, split, swipe, shrink, store, loop, gate, hotdog, chart, grid100, card3d, gap, many, cash, math, tip, scale, receipt, timeline; options at the top of the file) and the bold colour look: chapter colours with moving stripes, white panels, counting numbers, push transitions; bold Shorts draw scenes 10% larger with captions near y 1640. A video imports `./core/money.js` in its `src/shots.js`. References: `../../references/gas-stations/`, `../../references/costco/`, `videos/short-gas-two-dollars/` |
+| `src/core/objects.js` | the objects library (section 8): 29 scenes of devices, money flows, goods, internet, systems and places; a video imports `./core/objects.js` after money.js. Contact sheet: `objects-gallery.jpg` |
+| `src/core/mechanism.js` | Mechanism's system world (§10): an isometric world of buildings, rails and a travelling message on a camera rail, the phone screen design and the flow strip; a video imports it as `./core/mechanism.js` in its own `src/shots.js` (example `videos/mech-upi`) |
 | `src/core/timing.js` | `L(i)` line start, `Le(i)` line end, `Wd(word, line)` word start (prefix match, throws if missing), `T.dur` |
 | `src/core/captions.js` | caption chunking + drawing (`CAP` = position/size) |
 | `src/main.js` | boot, camera (punch-in + slow push), cut flash, fades, `window.OP` for capture |
-| `SKILL/tools/capture.mjs` | `check` · `cues` · `sheet` · `frames` · `video [start end] [--draft]` · `preview` |
+| `SKILL/shared/src/core/aiclip.js` | AI illustrations (SKILL.md, "AI illustrations"): the `aiclip` scene (scripted.js; a generic clip from the local LTX-Video model, full frame), `"backdrop": { "ai": id }` and the `phone` scene's `"ai": id` screen; `main.js` waits for each exact frame (`withAI`) and labels the shot "AI ILLUSTRATION" under the watermark |
+| `SKILL/shared/src/core/thumbs.js` | the ten shared thumbnail layouts and their palettes (section 9); `main.js` `OP.thumbFrame` draws them |
+| `SKILL/tools/capture.mjs` | `check` · `cues` · `sheet` · `frames` · `video [start end] [--draft]` · `thumb` · `thumbs [specs.json]` · `preview` |
 | `SKILL/tools/mix.py` | voice + music bed (ducked) + procedural effects → `data/mix.wav` |
 | `data/` | `lines.json`, `words.json` (timing), `narration.wav`, `cues.json`, `mix.wav` |
 
@@ -98,3 +102,90 @@ soft) · `zip` (fast exit) · `alarm` (dur, low danger pulse). All soft and roun
 - A moving object crossing a label or counter (the gum zipping through "DAY 3") → give moving things their own lane.
 - A caption landing a word early → put `caps` chunk boundaries on real spoken words; check `capture.mjs check` output.
 - Things hidden under the caption → keep key action above y 1250.
+
+## 8. Objects library (`example/src/core/objects.js`)
+Made 2026-11-22 because videos built only from cards, bars and lists all looked alike (owner: "same objects, same way of
+explanation"). Each scene draws a real-world object or mechanism and animates the moment the narration names, so a story
+about a fee shows the statement, a story about an outage shows the network failing. Every scene, finished, is on
+`objects-gallery.jpg` (next to this file); options are listed at the top of each section of `objects.js`.
+
+| group | scenes (what each shows) |
+|---|---|
+| devices and parts | `phone` (screen: apps, text, price, video; `explode` into labelled layers) · `laptop` (spec screen, a bar shrinks or grows) · `part` (SSD or RAM stick, swinging price tag, `old` price struck out) · `chip` (lid fades, dive into the die's cores) · `router` (Wi-Fi waves and data to devices; `weak` drops them) · `battery` (charge or drain, `health` greys out lost capacity) · `cooling` (rack with air flow and thermometer, or liquid loop to a tower losing vapour) |
+| money and business | `notify` (lock-screen alerts stacking) · `stock` (price line with annotated events) · `statement` (card statement, the fee highlighted and circled) · `renewals` (calendar of subscriptions renewing into a total) · `checkout` (fees added one by one, total climbs, cursor to pay) · `auction` (ad slot, bidders racing, winner fills the slot) |
+| goods moving | `supply` (stops joined by roads with moving boxes; `jam` piles them up) · `ship` (container ship at sea with a voyage strip and day count) · `route` (delivery truck on a street map, a pin ticked at each word) |
+| internet and apps | `browser` (page loading, then a status code such as 503 with an unplugged cable, or the page) · `appstore` (rating, download, `drop` review-bombs it) · `search` (AI answer box pushes the links down) · `thread` (phone message bubbles, typing dots, Read) |
+| systems and security | `outage` (network failure spreading hop by hop) · `gauge` (dial and display for power, water, heat, speed) · `robot` (`arm` picking boxes off a conveyor, or a `fleet` of warehouse robots) · `countdown` (time-lapse clock, draining time, alarm) · `breach` (password cracked letter by letter, lock bursts, leaked rows) |
+| people and places | `queue` (people filling a roped line, counter) · `world` (map zoomed to the regions used; highlights and flow arcs) · `skyline` (city at night or day, one tower lights up) · `factory` (conveyor and machines changing each item, counter) |
+
+Rules the library keeps (follow them when adding a scene): content between y 230 and 1220; pills through `lab()`, which
+shrinks text and keeps it inside x 110..970 because bold Shorts draw scenes 10% larger and the camera pushes in; every label
+through `tr()` (Hindi `labels` render in Devanagari); full-bleed sea, sky, roads and belts span `VIEW` so the wide layout is
+filled edge to edge; a pure function of time (checked by drawing frames forward and in reverse: identical); a scene's
+first element shows within 0.4 s (`first()` / `soon()`); generic names only, no brand logos. `gadget(kind, ...)` (small
+devices) and `place(kind, ...)` (factory, ship, port, warehouse, store, truck, plane, house, data centre) are exported for
+a video's own scenes. A new reusable object goes into `objects.js` with its options in the section header, then onto the
+gallery sheet.
+
+## 9. Thumbnails (long videos)
+The owner, 2026-11-23: "you are creating that thumbnail every time in the same way, which feels repeated". The four
+layouts in `main.js` (`money`, `vs`, `xcheck`, `poster`) all show the same cartoon host, Inter Black, flat colour blocks
+and a red arrow. Eleven layouts in `SKILL/shared/src/core/thumbs.js` look different from those and from each other, and any
+engine can draw them (Studio 3D too, with its frames saved as pictures). None needs the host.
+
+| layout | what it shows | spec (besides `layout`, `palette`) |
+|---|---|---|
+| `photo` | the named person's or company's real photo, full bleed, claim low-left in condensed type, one word on a colour block, optional ringed portrait | `photo`, `big`, `sub`, `inset: { photo }` |
+| `dossier` | a "leaked document" on a blurred real scene: typewriter text, redactions, one marked line, a worn rubber stamp | `photo` (backdrop), `title`, `line`, `stamp` |
+| `rocket` | a chart line that runs flat, then leaves through the top of the frame | `points` (real values), `big`, `start`, `end` |
+| `hotspot` | a map (scene) or aerial photo gone dark around one glowing place | `scene` or `photo`, `spot: [x, y]`, `r`, `label`, `big` |
+| `headline` | a front page of our own design (masthead "PEEL THE STACK", never a real outlet) with a serif headline and a newsprint photo | `photo`, `big`, `dateline` |
+| `split` | before / after: the left half in grey, the right in colour, torn apart, an arrow between | `photo` (or one per side), `before: { text, label }`, `after: {...}` |
+| `closeup` | one object so close it fills the frame, one hollow giant word | `photo`/`image`/`scene`, `zoom`, `focus`, `big` |
+| `cutaway` | the "inside the famous object" look (2026-12-01): a clean, bright 3D render of the object cut open, full frame, and only its name small at the bottom left on a thin colour bar; no number, no hollow word | `image` (a 3D frame), `photo`, `big` (the name, `\|` for two lines), `sub` |
+| `noir` | a cinematic still in letterbox, teal-orange grade, a hand-drawn marker circle | `image` (3D frame) or `photo`, `circle: [x, y, r]`, `big`, `sub` |
+| `number` | one giant number on one flat colour, a small label: a Swiss poster | `big`, `sub` |
+| `question` | the subject blurred behind a giant question mark, the question in 2-3 words | `photo`/`image`/`scene`, `big` |
+
+- **Pictures**: `"photo"` is a file in `data/photos/` with its credit in `data/photos.json` (fetched by `photos.py` from
+  Commons; `deliver.py` writes the credit into the description); `"image"` is our own picture (e.g. a 3D frame in
+  `data/thumbs/`); `"scene"` is any scene spec, drawn finished (inside-out only). `"focus": [fx, fy]` and `"zoom"` crop it.
+  No AI-generated faces or images, no real outlet's logos or mastheads.
+- **Text**: `"big"` uses `|` for a line break and `*word` for the highlighted word. At most 5 words of feed text per
+  thumbnail (3-4 is better): look at it at 168x94, YouTube's small size. Every claim must be delivered in the video.
+- **Palette**: `"palette"` is one of `red orange yellow green teal blue purple pink black white` (the dominant colour).
+- **Corner**: every layout keeps x > 1600, y > 900 clear for YouTube's duration badge.
+- **Variety gate** (`scripts/thumbs.py check`, run by `build.py`'s thumb step): a long video needs `"thumb"` plus
+  `"thumb_variants"` in 3 different layouts (YouTube's Test & compare), and `"thumb"` may not reuse the layout or the
+  dominant colour of the channel's last 3 long videos in `channel/thumb-history.json` (`youtube.py upload` records each
+  upload; `thumbs.py record <video>` after a Studio upload). Prefer the shared layouts; the four old ones still render.
+- **Render**: `capture.mjs thumbs` writes `"thumb"` to `renders/<name>.thumb.jpg` and each variant to its `"file"`
+  (default `renders/<name>.thumb-<n>.jpg`); `capture.mjs thumbs trial.json` renders a list of specs (each with `"file"`)
+  without touching script.json, for trying ideas.
+
+## 10. Mechanism's system world (`example/src/core/mechanism.js`, 2026-12-03)
+The look of every Short on Mechanism (@MechanismIndia, script.json `"channel": "mirror"`): how one of India's systems
+works, shown as one isometric world. First video: `videos/mech-upi` (UPI); its `src/shots.js` is the worked example.
+- **Look:** dark ground `#101318` with a faint steel iso grid; buildings in flat steel tones (top light, left mid, right
+  dark); one hero colour, brass `#F2A900` (the message or the money); teal `#1FC8B0` for replies, success and data coming
+  back; red only for a failure; dashed grey for a path nothing really travels. Real figures carry a source line.
+- **One world, one camera:** buildings stand on a plane in "plane px"; `camRail(keys, t)` eases between keys
+  `[t, { x, y, z, move, dx, dy, push }]` (absolute film time; it keeps drifting and pushing while held, so no frame
+  freezes); `view(cam, fn)` draws the world, `P(cam, X, Y, Z)` projects a point for 2D labels. Shots share the world and
+  set `punch: false, flash: false, zoom: 0` (main.js shot flags) so cuts never punch or flash.
+- **Pieces:** `bank`, `server`, `hub` (the switch hall with the channel's gear turning on its roof), `vault`, `stall`,
+  `phoneStand` (a phone standing on the ground whose screen is `phoneUI`, readable when the camera comes close), `tower`,
+  `box` + `face` (any block; draw details in a face's unit square), `rail` (dashes flow with `flow`, lit with `active`),
+  `packet` (the message: a hovering capsule with a glyph and trail), `along`/`trailOf`, `field` (the whole country's
+  traffic when the camera is far out; marks scale with `zoom`). Overlays in frame px: `tag` (label with leader line),
+  `pill`, `readout`, `ledger`, `lookup`, `tally`, `clockRing`, `photoCard`, `noMoney`, `chai`, `thumb`, `padlock`.
+- **`phoneUI` screens** (our own design, never a real app's): scan, amount (PAY button, press ripple), pin (dots, padlock),
+  wait, done ("Payment Successful"), got (amount received, speaker ripples), fail.
+- **The flow strip** `flowStrip(steps, pos, t, a)`: the whole chain as chips across the top (y 268), filling as the
+  message travels (`pos` 2.4 = step 3 reached, 40 % on to step 4). It is the channel's signature and recurs in every
+  video, so the viewer always knows where in the system we are.
+- **Watermark:** `"channel": "mirror"` draws the Mechanism gear mark and name (`shared/src/core/brand.js` `BRANDS`).
+- **Text sizes** (phone-readable): labels 58-74 px, ledgers 50-54 px, strip 33 px; keep overlays between y 300 and 1200
+  (strip above, captions at 1400 below).
+- **Loop:** an inside-out Short made from 2026-12-03 whose last line has `"loop": true` ends on its picture without the
+  fade to black; end on frame 0's framing.

@@ -26,14 +26,14 @@ export function buildCaptions(script) {
       // find the chunk's first word in the spoken line (from where the last chunk started); else place it by word count
       const first = nm(c.split(/\s+/)[0]);
       let idx = j === 0 ? 0 : ws.findIndex((w, k) => k > from && first && (nm(w.w) === first || (first.length > 2 && nm(w.w).startsWith(first))));
-      if (idx < 0) idx = Math.max(from + (j ? 1 : 0), Math.min(ws.length - 1, Math.round(acc * ws.length / N)));
+      if (idx < 0) idx = Math.min(ws.length - 1, Math.max(from + (j ? 1 : 0), Math.round(acc * ws.length / N)));   // clamped (crash past the last word, 2026-11-20)
       acc += counts[j]; from = idx;
       caps.push({ line: i, s: ws[idx].s - 0.05, words: c.split(/\s+/).map((w) => ({ txt: w.replace('*', ''), hi: w.startsWith('*') })) });
     });
   });
   caps.forEach((c, k) => {
     const next = caps[k + 1], lineEnd = T.lines[c.line].end;
-    c.e = next ? (next.s - lineEnd > 0.7 && next.line !== c.line ? lineEnd + 0.35 : next.s) : T.dur;
+    c.e = next ? (next.s - lineEnd > 0.7 && next.line !== c.line ? lineEnd + 0.35 : next.line !== c.line ? Math.min(next.s, T.lines[next.line].start - 0.08) : next.s) : T.dur;   // a line's last caption leaves with its picture (the cut is 0.08 s before the next line), so a word never lands on the next shot
   });
   return caps;
 }

@@ -1,0 +1,440 @@
+{
+ "_about": "Real recordings that replace mix.py synth cue types by default (owner 2026-12-06: the synth effects sounded like toys). type -> takes (file under ~/.faceless-shorts/sfx + start s, chosen from measured onsets), len (s, the longest a take plays), loop (ambience beds loop with a crossfade), level (dB; default the synth level). Successive cues of one type rotate through the takes. A missing file plays the synth. Sources: Sonniss GameAudioGDC 2024 (licence PDF in the pack folder).",
+ "latch": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 0.63
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 2.58
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 6.4
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 8.56
+   }
+  ],
+  "len": 0.35
+ },
+ "snick": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 2.58
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 8.56
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 0.63
+   }
+  ],
+  "len": 0.25
+ },
+ "tick": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 0.63
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 6.4
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 8.56
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Vehicle Doors and More Library/Black Hawk - VAR SFX - Stabilizer Manual Slew Switch - MKH418S.wav",
+    "start": 2.58
+   }
+  ],
+  "len": 0.2,
+  "level": -24
+ },
+ "thud": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Mechanical Wave - Cardboard and Paper/OBJPack_Big Cardboard Box Impact_ 02_MWSFX_CDAP.wav",
+    "start": 0.03
+   }
+  ],
+  "len": 0.62
+ },
+ "impact": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Mechanical Wave - Torturing Metal/METLImpt_Metal Impact-03_MWSFX_TM.wav",
+    "start": 0.05
+   }
+  ],
+  "len": 1.4
+ },
+ "clank": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Metal Hit Sweeteners Library/Iron - Thick - HIT - Hammer.wav",
+    "start": 1.78
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Metal Hit Sweeteners Library/Iron - Thick - HIT - Hammer.wav",
+    "start": 3.57
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Metal Hit Sweeteners Library/Iron - Thick - HIT - Hammer.wav",
+    "start": 5.33
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Metal Hit Sweeteners Library/Iron - Thick - HIT - Hammer.wav",
+    "start": 7.0
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Metal Hit Sweeteners Library/Iron - Thick - HIT - Hammer.wav",
+    "start": 10.31
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - The Metal Hit Sweeteners Library/Iron - Thick - HIT - Hammer.wav",
+    "start": 12.0
+   }
+  ],
+  "len": 1.0
+ },
+ "slam": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Rogue Waves - Creaking Door/DOORCreak_Wooden Door, Door Slams, Impacts, 3_RogueWaves_CreakingDoor.wav",
+    "start": 0.09
+   },
+   {
+    "file": "sonniss/gdc2024/Rogue Waves - Creaking Door/DOORCreak_Wooden Door, Door Slams, Impacts, 3_RogueWaves_CreakingDoor.wav",
+    "start": 2.26
+   },
+   {
+    "file": "sonniss/gdc2024/Rogue Waves - Creaking Door/DOORCreak_Wooden Door, Door Slams, Impacts, 3_RogueWaves_CreakingDoor.wav",
+    "start": 6.06
+   },
+   {
+    "file": "sonniss/gdc2024/Rogue Waves - Creaking Door/DOORCreak_Wooden Door, Door Slams, Impacts, 3_RogueWaves_CreakingDoor.wav",
+    "start": 8.5
+   },
+   {
+    "file": "sonniss/gdc2024/Rogue Waves - Creaking Door/DOORCreak_Wooden Door, Door Slams, Impacts, 3_RogueWaves_CreakingDoor.wav",
+    "start": 11.12
+   },
+   {
+    "file": "sonniss/gdc2024/Rogue Waves - Creaking Door/DOORCreak_Wooden Door, Door Slams, Impacts, 3_RogueWaves_CreakingDoor.wav",
+    "start": 12.87
+   }
+  ],
+  "len": 1.2
+ },
+ "creak": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Rogue Waves - Creaking Door/DOORCreak_Wooden Door, Opening and Closing 09_RogueWaves_CreakingDoor.wav",
+    "start": 3.16
+   }
+  ],
+  "len": 2.6
+ },
+ "metalcreak": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Squeaky Gates/DOORGate_Metal Gate Spring Latch Mechanism, Screech_Jake Fielding_Squeaky Gates_01.wav",
+    "start": 1.84
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Squeaky Gates/DOORGate_Metal Gate Spring Latch Mechanism, Screech_Jake Fielding_Squeaky Gates_01.wav",
+    "start": 4.52
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Squeaky Gates/DOORGate_Metal Gate Spring Latch Mechanism, Screech_Jake Fielding_Squeaky Gates_01.wav",
+    "start": 6.53
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Squeaky Gates/DOORGate_Metal Gate Spring Latch Mechanism, Screech_Jake Fielding_Squeaky Gates_01.wav",
+    "start": 9.36
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Squeaky Gates/DOORGate_Metal Gate Spring Latch Mechanism, Screech_Jake Fielding_Squeaky Gates_01.wav",
+    "start": 11.51
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Squeaky Gates/DOORGate_Metal Gate Spring Latch Mechanism, Screech_Jake Fielding_Squeaky Gates_01.wav",
+    "start": 14.71
+   }
+  ],
+  "len": 1.2
+ },
+ "drip": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Water in Motion/WATRDrip_Dripping Water On Metal Pot Lid_JSE_WIM_Mono.wav",
+    "start": 0.04
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Water in Motion/WATRDrip_Dripping Water On Metal Pot Lid_JSE_WIM_Mono.wav",
+    "start": 0.55
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Water in Motion/WATRDrip_Dripping Water On Metal Pot Lid_JSE_WIM_Mono.wav",
+    "start": 1.14
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Water in Motion/WATRDrip_Dripping Water On Metal Pot Lid_JSE_WIM_Mono.wav",
+    "start": 1.71
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Water in Motion/WATRDrip_Dripping Water On Metal Pot Lid_JSE_WIM_Mono.wav",
+    "start": 2.33
+   }
+  ],
+  "len": 0.45
+ },
+ "whoosh": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Rescopic Sound - Distinct Whooshes/WHSH_Pure SciFi-Whoosh Fast 03_RSCPC_DW.wav",
+    "start": 0.0
+   }
+  ],
+  "len": 1.4
+ },
+ "gust": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Rescopic Sound - Distinct Whooshes/WHSH_Airy-Whoosh Wind Gust 11_RSCPC_DW.wav",
+    "start": 0.0
+   }
+  ],
+  "len": 4.4
+ },
+ "slide": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Mechanical Wave - Cardboard and Paper/OBJPack_Big Cardboard Box Slide_ 04_MWSFX_CDAP.wav",
+    "start": 0.03
+   }
+  ],
+  "len": 2.4,
+  "level": -22
+ },
+ "rip": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/InMotionAudio - Torn T-Shirt/CLOTHRip_CottonRips13_InMotionAudio_TornTShirt.wav",
+    "start": 0.0
+   },
+   {
+    "file": "sonniss/gdc2024/InMotionAudio - Torn T-Shirt/CLOTHRip_CottonRips44_InMotionAudio_TornTShirt.wav",
+    "start": 0.0
+   },
+   {
+    "file": "sonniss/gdc2024/InMotionAudio - Torn T-Shirt/CLOTHRip_CottonRips74_InMotionAudio_TornTShirt.wav",
+    "start": 0.0
+   },
+   {
+    "file": "sonniss/gdc2024/InMotionAudio - Torn T-Shirt/CLOTHRip_CottonRips92_InMotionAudio_TornTShirt.wav",
+    "start": 0.0
+   }
+  ],
+  "len": 1.0
+ },
+ "scrape": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Mechanical Wave - Torturing Metal/METLFric_Screeching Metal Rub-11_MWSFX_TM.wav",
+    "start": 0.08
+   }
+  ],
+  "len": 1.2
+ },
+ "wrench": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Drill - Foley & Bursts/TOOLPowr_Drill Burst, Rev, Mechanical Tool, Electric,_Jake Fielding_Drill_09.wav",
+    "start": 0.19
+   }
+  ],
+  "len": 1.3
+ },
+ "steam": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Steampunk Gadgets/AIRBrst_Steam Release Short 03_JSE_SG_Mono.wav",
+    "start": 0.03
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Steampunk Gadgets/AIRBrst_Steam Release Short 03_JSE_SG_Mono.wav",
+    "start": 2.38
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Steampunk Gadgets/AIRBrst_Steam Release Short 03_JSE_SG_Mono.wav",
+    "start": 4.82
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Steampunk Gadgets/AIRBrst_Steam Release Short 03_JSE_SG_Mono.wav",
+    "start": 7.22
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Steampunk Gadgets/AIRBrst_Steam Release Short 03_JSE_SG_Mono.wav",
+    "start": 9.61
+   }
+  ],
+  "len": 1.1
+ },
+ "riser": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Orbital Emitter - Cinematic Transitions for Editors Volume 2/112,StringsSectionRiser.wav",
+    "start": 0.0
+   }
+  ],
+  "len": 3.0
+ },
+ "icecrack": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Mechanical Wave - Sound Effects Collection/ICEMisc_Ice Sizzle_05_MWSFX_SEC.wav",
+    "start": 0.25
+   }
+  ],
+  "len": 4.0
+ },
+ "sizzle": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Mechanical Wave - Sound Effects Collection/ICEMisc_Ice Sizzle_05_MWSFX_SEC.wav",
+    "start": 1.5
+   }
+  ],
+  "len": 4.0
+ },
+ "grind": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Symphony of Steel - Steelwork Ambiences/METLFric_Steel Welding & Grinding, Machine, Industrial_JF_SoS.wav",
+    "start": 0.5
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Symphony of Steel - Steelwork Ambiences/METLFric_Steel Welding & Grinding, Machine, Industrial_JF_SoS.wav",
+    "start": 6.0
+   }
+  ],
+  "len": 6.0,
+  "loop": true
+ },
+ "wind": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Pole Position - Wind In Trees/Wind - Cherry Tree - Strong - Bed - On Ground - ORTF - CMC6.wav",
+    "start": 4.0
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - Wind In Trees/Wind - Cherry Tree - Strong - Bed - On Ground - ORTF - CMC6.wav",
+    "start": 40.0
+   },
+   {
+    "file": "sonniss/gdc2024/Pole Position - Wind In Trees/Wind - Cherry Tree - Strong - Bed - On Ground - ORTF - CMC6.wav",
+    "start": 80.0
+   }
+  ],
+  "len": 60,
+  "loop": true
+ },
+ "river": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Nick McMahan - Cascadia Flowing Water/WATRFlow_Stream Small Alpine Loop_Cascadia FW.wav",
+    "start": 2.0
+   },
+   {
+    "file": "sonniss/gdc2024/Nick McMahan - Cascadia Flowing Water/WATRFlow_Stream Small Alpine Loop_Cascadia FW.wav",
+    "start": 90.0
+   }
+  ],
+  "len": 60,
+  "loop": true
+ },
+ "water": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Industrial Harbor/WATRWave_Water Lapping against port_Jake Fielding_Industrial Harbor.wav",
+    "start": 0.5
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Industrial Harbor/WATRWave_Water Lapping against port_Jake Fielding_Industrial Harbor.wav",
+    "start": 40.0
+   }
+  ],
+  "len": 60,
+  "loop": true
+ },
+ "harbor": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Industrial Harbor/AMBInd_Distant Port Atmos, Dover, Industrial, Vehicles,_Jake Fielding_Industrial Harbor.wav",
+    "start": 2.0
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Industrial Harbor/AMBInd_Distant Port Atmos, Dover, Industrial, Vehicles,_Jake Fielding_Industrial Harbor.wav",
+    "start": 60.0
+   }
+  ],
+  "len": 60,
+  "loop": true
+ },
+ "bubbles": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Water in Motion/WATRUndwtr_Evolving Underwater Bubbles_JSE_WIM.wav",
+    "start": 0.05
+   },
+   {
+    "file": "sonniss/gdc2024/Justsoundeffects - Water in Motion/WATRUndwtr_Evolving Underwater Bubbles_JSE_WIM.wav",
+    "start": 20.0
+   }
+  ],
+  "len": 30,
+  "loop": true
+ },
+ "hum": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Fridge Hums/MACHAppl_Water Cooler, Fridge, Electrical Appliance,_Jake Fielding_Fridge Hums_02.wav",
+    "start": 5.0
+   },
+   {
+    "file": "sonniss/gdc2024/Jake Fielding - Fridge Hums/MACHAppl_Water Cooler, Fridge, Electrical Appliance,_Jake Fielding_Fridge Hums_02.wav",
+    "start": 50.0
+   }
+  ],
+  "len": 60,
+  "loop": true
+ },
+ "car": {
+  "takes": [
+   {
+    "file": "sonniss/gdc2024/InMotionAudio - UK Motorway/AMBTraf_Day09_Traffic_NTG4_InMotionAudio_UKMotorwaySamples.wav",
+    "start": 3.0
+   },
+   {
+    "file": "sonniss/gdc2024/InMotionAudio - UK Motorway/AMBTraf_Day09_Traffic_NTG4_InMotionAudio_UKMotorwaySamples.wav",
+    "start": 30.0
+   },
+   {
+    "file": "sonniss/gdc2024/InMotionAudio - UK Motorway/AMBTraf_Day09_Traffic_NTG4_InMotionAudio_UKMotorwaySamples.wav",
+    "start": 60.0
+   }
+  ],
+  "len": 3.0
+ }
+}

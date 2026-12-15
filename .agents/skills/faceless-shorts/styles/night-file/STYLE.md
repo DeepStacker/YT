@@ -36,7 +36,7 @@ UNSOLVED stamp. End on silence and the drone.
 - Rendering speed: see Deep Dive STYLE.md section 5.
 
 ## 5. Dark File (tech stories on this style; a one-video test from 2026-11-18, see docs/content-plan.md §10)
-True dark stories from inside tech for the channel (`videos/dark-file-01`, the Bing "Sydney" chat). The app or machine is
+True dark stories from inside tech for the channel (`dark-file-01` (published; folder removed after upload), the Bing "Sydney" chat). The app or machine is
 the subject (red screen), people are witnesses. Hook on the most disturbing line, then the date; screens type on with
 `chatScreen` (see that video's `src/shots.js`); end on the case file stamped `FILE 0N` and "Subscribe... File N+1 is
 coming". Faster than the crime example: one shot per line (2-4 s). Screen close-ups: shoot from the side
@@ -44,5 +44,5 @@ coming". Faster than the crime example: one shot per line (2-4 s). Screen close-
 Make each file **rewatchable**: set script.json `"loop"` (no fade in or out) and write the last line so it runs into
 the first ("...late at night." → "A chatbot told a married man..."), ending on the opening frame's state. Tell the story
 through things people recognise (a chat window streaming word by word, a video-call grid, a bank transfer list: `K.chatApp` and `K.paper` in core/kit.js, `videoCall` / `transfers`
-in `videos/dark-file-02`; label a reconstructed chat in its header, `head.sub`); keep the faceless figure blurred or
+in `dark-file-02` (published; folder removed after upload); label a reconstructed chat in its header, `head.sub`); keep the faceless figure blurred or
 from behind, because a sharp mannequin reads as "AI-made".

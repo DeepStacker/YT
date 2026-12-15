@@ -1,0 +1,4 @@
+# Build output: voice, word timings, clip frames, mixes, frame checks and renders (README.md, "Rebuild").
+data/
+review/
+renders/

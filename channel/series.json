@@ -1,0 +1,321 @@
+{
+  "_why": "The channel's shelves (2026-11-20). Every video names one of these in script.json \"series\"; engage.py refuses a video without one and youtube.py upload adds it to that playlist. Viewers subscribe to a series, not to a random fact; one clear shelf per video also tells YouTube who to show it to. Change series here only (single source of truth); docs/content-plan.md §13 says why each exists. \"channel\" and each series' \"playlist_id\" and \"hashtags\" feed every description (deliver.py): a subscribe link, the series playlist link, and default hashtags when a video gives none.",
+  "series": {
+    "dark-files": {
+      "playlist": "Dark Files: True Stories of Tech Gone Wrong",
+      "playlist_id": "PLQ1NWZ1mcDv8",
+      "promise": "A real tech disaster in under a minute: what happened, how, and what it means for you.",
+      "format": "numbered Shorts (\"| Dark File NN\" in the title), night-file 3D or bold dark scripted",
+      "cadence": "1 a day",
+      "hashtags": "#darkfiles #techhistory #cybersecurity",
+      "description": "True stories of technology gone wrong: chatbots that gave terrible advice, deepfake calls that stole millions, hacks that started with a job interview. Each Dark File is a real, sourced case told in under a minute."
+    },
+    "makes-money": {
+      "playlist": "How It Actually Makes Money",
+      "playlist_id": "PLVw7_nR7mHd0",
+      "promise": "The hidden business model behind a place you use every week.",
+      "format": "12-15 min long video told as a story, plus Shorts cut from it (90-150 s each, AGENTS.md growth plan)",
+      "cadence": "1-2 long a week",
+      "hashtags": "#business #money #howitworks",
+      "description": "How do the places you use every week actually make their money? Costco, gas stations, airlines, Nvidia: each video follows the money behind a business you know, from the fee you never notice to the product that's really for sale. Sourced numbers, illustrated, in plain English. New episodes every week.",
+      "shorts_playlist": "How It Actually Makes Money · Shorts",
+      "shorts_description": "60-second money stories: the hidden business behind places you use every week, from gas stations to Costco and airlines. Each Short leads into a full episode in \"How It Actually Makes Money\".",
+      "shorts_playlist_id": "PLCuuF-LqItkM"
+    },
+    "ai-unmasked": {
+      "playlist": "AI, Unmasked: What It Really Does",
+      "promise": "What AI actually does, costs and gets wrong, without the hype.",
+      "format": "Shorts on AI news of the week; a long video when a story is big enough",
+      "cadence": "3-4 Shorts a week",
+      "playlist_id": "PLSzIIjNwKnPY",
+      "hashtags": "#AI #artificialintelligence #tech",
+      "description": "What AI really does, what it costs and where it goes wrong, without the hype. ChatGPT, Google's AI answers, AI data centers, water and power: short, sourced explainers on the AI you use every day and the money behind it.",
+      "shorts_playlist": "AI, Unmasked · Shorts",
+      "shorts_description": "60-second AI stories: what AI really does, what it costs you and who pays. Each Short leads into a full episode in \"AI, Unmasked\".",
+      "shorts_playlist_id": "PLTZidxTKDhGU"
+    },
+    "game-money": {
+      "playlist": "Game Money: The Business Behind Games",
+      "promise": "The money, deals and decisions behind the games you play.",
+      "format": "Shorts tied to game launches and news; long videos for the biggest stories",
+      "cadence": "2-3 Shorts a week",
+      "playlist_id": "PLXOxdcF20SIg",
+      "hashtags": "#gaming #gamingnews #business",
+      "description": "The money and decisions behind the games you play: GTA 6's launch day, why game boxes have no disc, how publishers earn after you buy. Short, sourced breakdowns of the games business."
+    },
+    "internet-breakdowns": {
+      "playlist": "Internet Breakdowns: Why Things Fail",
+      "promise": "Why the apps, banks and sites you rely on go down, and what actually broke.",
+      "format": "a Short within a day of a big outage; a long explainer for the biggest",
+      "cadence": "when it happens",
+      "playlist_id": "PLVkeyeMlgYBM",
+      "hashtags": "#internet #tech #outage",
+      "description": "Why the apps and sites you rely on go down: Microsoft, Cloudflare, Google Maps and more. What actually broke, why it spread, and what it means for you, explained within days of the outage.",
+      "shorts_playlist": "Internet Breakdowns · Shorts",
+      "shorts_description": "60-second stories of outages and the single points of failure behind them. Each Short leads into a full episode in \"Internet Breakdowns\".",
+      "shorts_playlist_id": "PLcDALs8R1hTE"
+    },
+    "worth-it": {
+      "playlist": "Is It Worth It? Tech Buying Decisions",
+      "playlist_id": "PLGLhgUHZOCSw",
+      "promise": "Should you buy it now, wait, or skip it? An honest, sourced answer with today's prices.",
+      "format": "90-150 s Shorts (and occasional long buying guides), each linking the products it discusses (Amazon US + Amazon.in)",
+      "cadence": "2-3 Shorts a week",
+      "hashtags": "#tech #pcbuild #worthit",
+      "started": "2026-11-22",
+      "description": "Should you buy it now, wait, or skip it? Honest, sourced answers on RAM, SSDs, phones, laptops and GPUs, with today's prices, the forecast and what to check before you pay. Links to products we discuss are affiliate links.",
+      "hi": {
+        "playlist": "क्या अभी खरीदें? टेक खरीदने से पहले (Is It Worth It?)",
+        "playlist_id": "PLCJI99ad1HvA",
+        "description": "अभी खरीदें, रुकें या छोड़ दें? रैम, SSD, फ़ोन, लैपटॉप और GPU पर सीधा, सोर्स के साथ जवाब: भारत में आज के दाम, आगे का अनुमान, और खरीदने से पहले क्या देखें। जिन प्रोडक्ट्स की बात होती है उनके लिंक affiliate links हैं।"
+      }
+    },
+    "invented": {
+      "playlist": "How It Was Invented",
+      "promise": "The problem, the failed tries, the accident or breakthrough, and what it changed: one invention you use every day, rebuilt in 3D.",
+      "format": "90-150 s full-screen 3D Shorts (studio-3d, no host), one invention each; long videos once a formula breaks out",
+      "cadence": "3-4 Shorts a week",
+      "hashtags": "#invention #history #howitworks",
+      "started": "2026-11-25",
+      "description": "How the things you use every day were really invented: the problem people had, the failed tries, the accident or breakthrough, and what it changed. Each story rebuilt in 3D, sourced, in about two minutes.",
+      "broad_hashtag": "#History",
+      "playlist_id": "PLXDDmx49aHjU",
+      "hi": {
+        "playlist": "ये कैसे बना (How It Was Invented)",
+        "description": "रोज़ की चीज़ें असल में कैसे ईजाद हुईं: लोगों की मुश्किल, नाकाम कोशिशें, एक हादसा या खोज, और उससे क्या बदला। हर कहानी 3D में, स्रोतों के साथ।"
+      }
+    },
+    "inside": {
+      "playlist": "Inside the Machine",
+      "promise": "One machine you use every day, opened layer by layer while it runs, in 3D: what is really happening inside and why it never fails (or how it does).",
+      "format": "90-150 s full-screen 3D Shorts (studio-3d, no host), one machine each",
+      "cadence": "2-3 Shorts a week",
+      "hashtags": "#howitworks #engineering #inside",
+      "started": "2026-11-25",
+      "description": "Step inside the machines you use every day: elevators, ATMs, airbags, escalators. Each one opened layer by layer in 3D while it runs, sourced, in about two minutes.",
+      "broad_hashtag": "#Engineering",
+      "hi": {
+        "playlist": "मशीन के अंदर (Inside the Machine)",
+        "description": "रोज़ इस्तेमाल होने वाली मशीनें, चलते-चलते परत-दर-परत खोलकर: लिफ्ट, एटीएम, एयरबैग, एस्केलेटर। हर कहानी 3D में, असली स्रोतों के साथ, करीब दो मिनट में।",
+        "playlist_id": "PLGVWl-DHydME"
+      },
+      "playlist_id": "PLNHmO9XBNZcA"
+    },
+    "survive": {
+      "playlist": "Survive It",
+      "promise": "What actually happens in a real emergency and what the official guidance says to do, second by second, rebuilt in 3D. Never risky advice.",
+      "format": "90-150 s full-screen 3D Shorts (studio-3d, no host), one emergency each, checked against official safety guidance",
+      "cadence": "2-3 Shorts a week",
+      "hashtags": "#survival #safety #whattodo",
+      "started": "2026-11-25",
+      "description": "What really happens when things go wrong (a car sinking, a cabin losing pressure, a phone battery on fire) and what the official guidance says to do, second by second, in 3D. Sourced, in about two minutes.",
+      "broad_hashtag": "#Safety",
+      "hi": {
+        "playlist": "कैसे बचें (Survive It)",
+        "description": "मुसीबत में असल में क्या होता है और क्या करना चाहिए: पानी में डूबती कार, आग, गिरती लिफ्ट। आधिकारिक सुरक्षा गाइड से जाँचा हुआ, 3D में दिखाया हुआ।",
+        "playlist_id": "PLHm0E2N6UbwA"
+      },
+      "playlist_id": "PLQ5NsEyGc1pU"
+    },
+    "india-world": {
+      "playlist": "India and the World",
+      "promise": "Current stories where India has a stake, explained from India's point of view: countries in conversation on a map, every fact sourced.",
+      "format": "60-120 s Hindi Shorts: countries as talking characters on a real map (dramatised dialogue, labelled), fact cards and simple inserts",
+      "cadence": "1 Short a day once the format is proven",
+      "hashtags": "#India #geopolitics #explained",
+      "started": "2026-11-29",
+      "description": "India and the world, explained from India's side.",
+      "broad_hashtag": "#India",
+      "channels": [
+        "hi"
+      ],
+      "hi": {
+        "playlist": "भारत और दुनिया (India and the World)",
+        "description": "दुनिया की बड़ी खबरें, भारत की नज़र से: व्यापार, चीन और पड़ोसी, टेक्नोलॉजी, रक्षा और पैसा। देश आपस में बात करते हैं, हर तथ्य स्रोत के साथ।",
+        "playlist_id": "PLXVgwu5F4T-U"
+      }
+    },
+    "systems": {
+      "channel": "mirror",
+      "playlist": "How India Works",
+      "promise": "How a system millions of Indians use every day actually works inside, step by step, from the moment you tap to the moment it is done. Facts from official documents and engineering write-ups; never a guess presented as fact.",
+      "format": "90-150 s Hindi/Hinglish Shorts (animated system diagrams, 3D where the system is physical), one system each",
+      "cadence": "2-3 Shorts a week (from 2026-12-03)",
+      "hashtags": "#HowItWorks #India #Technology",
+      "broad_hashtag": "#Technology",
+      "started": "2026-12-03",
+      "description": "How India's systems actually work: UPI, Tatkal, FASTag, the power grid, elections, Aadhaar and the apps you use daily, opened up step by step.",
+      "mirror": {
+        "playlist": "How India Works | भारत कैसे चलता है",
+        "description": "भारत के सिस्टम असल में कैसे चलते हैं: UPI, तत्काल टिकट, FASTag, बिजली ग्रिड, चुनाव, आधार और रोज़ के ऐप, कदम-दर-कदम अंदर से।",
+        "playlist_id": "PLYBAmLJRYFq4"
+      }
+    },
+    "what-if": {
+      "playlist": "What If?",
+      "promise": "What would really happen if something we rely on stopped: the chain of consequences, step by step, from real data and past events. Speculation is labelled.",
+      "format": "8-12 min long videos told as a chain of sourced consequences (decision 2026-12-07, docs/decisions.md); Shorts cut from each tell a different link of the chain",
+      "cadence": "1 long a week (Hindi first)",
+      "hashtags": "#whatif #science #explained",
+      "started": "2026-12-08",
+      "description": "What would really happen if something we depend on stopped: a monsoon, the power grid, the internet. Every step from real data and past events, every guess labelled.",
+      "broad_hashtag": "#Science",
+      "hi": {
+        "playlist": "Agar Aisa Ho To? (What If)",
+        "description": "अगर कोई ऐसी चीज़ रुक जाए जिस पर हम रोज़ निर्भर हैं, तो असल में क्या होगा: मानसून, बिजली, इंटरनेट। हर कदम असली आँकड़ों और पुरानी घटनाओं से, हर अनुमान साफ़ लिखा हुआ।"
+      }
+    }
+  },
+  "channel": {
+    "handle": "@PeeltheStack",
+    "id": "UCIzIsWk8Q87xpJHTaD5DfZA",
+    "amazon_tag": "peelthestack-20",
+    "amazon_tag_in": "peelthestack-21"
+  },
+  "channels": {
+    "en": {
+      "name": "Peel the Stack",
+      "handle": "@PeeltheStack",
+      "id": "UCIzIsWk8Q87xpJHTaD5DfZA",
+      "audience": "US/UK first",
+      "voice": "Kokoro am_michael + broadcast"
+    },
+    "hi": {
+      "name": "Peel the Stack Hindi",
+      "handle": "@PeeltheStackHindi",
+      "id": "UCKRcTYLekStd6G0171NQVNg",
+      "created": "2026-11-22",
+      "audience": "India (Hindi)",
+      "voice": "the IISc narrator (owner's pick, 2026-11-27, replacing the owner's own clone): Hindi via engine emotion + voice_ref ~/.faceless-shorts/voices/hi-narrator (mood folder: calm/serious/warm/surprise/urgent.wav from the IISc SYSPIN_S1.0 Hindi male speaker, CC BY 4.0, credited by deliver.py from source.json) + voice_fx premium + a fixed seed; per-sentence 'emotion' picks the clip",
+      "note": "Brand Account under the same Google account as the English channel; uploads: youtube.py --channel hi (sign in once with `youtube.py --channel hi auth` and pick this channel; the token is refused if another channel is picked)"
+    },
+    "mirror": {
+      "name": "Mechanism",
+      "handle": "@MechanismIndia",
+      "id": "UCaC7KFfub48ZL7sE2YqknDQ",
+      "created": "2016-10-25",
+      "voice": "to be chosen by listening test before the first video (Hindi: the IISc narrator is the default candidate)",
+      "note": "The owner's own 2016 channel (24 subscribers), handed to Claude and rebranded on 2026-12-03; its old personal videos are private. Uploads need one sign-in: `youtube.py --channel mirror auth`, picking this channel (the token is refused if another channel is picked).",
+      "brand": "Mechanism: how India's systems actually work (trains and Tatkal, UPI, the power grid, elections, Aadhaar, FASTag, everyday apps), opened up part by part, in Hindi/Hinglish. Owner's picks 2026-12-03: topic, then an English brand name; @Mechanism itself was reserved by YouTube.",
+      "renamed": "2026-12-03 (was \"The Mírror (Svm)\", @themirror6923)",
+      "art": "channel/art/mirror/ (art.html + art.sh render banner.jpg and icon.png)",
+      "audience": "India (Hindi/Hinglish): anyone who uses these systems; developers and students first"
+    }
+  },
+  "reposts": {
+    "instagram": {
+      "handle": "@peelthestack",
+      "url": "https://www.instagram.com/peelthestack/",
+      "type": "Creator",
+      "created": "2026-11-22",
+      "note": "API publishing blocked: needs a business portfolio, and the owner's profile has a Meta advertising restriction (2026-11-22). Owner appeals at facebook.com/accountquality; until then post Reels by hand in Chrome."
+    },
+    "facebook": {
+      "page": "Peel the Stack",
+      "handle": "peelthestack",
+      "url": "https://www.facebook.com/peelthestack",
+      "page_id": "1526459210539691",
+      "type": "Creator",
+      "created": "2026-11-22",
+      "note": "Connected 2026-11-22 through the Graph API (meta.py; app Peel the Stack Publisher, id 1140177928603099, development mode); Page token never expires, data access needs a re-login every 90 days (next about 2027-02). Instagram link to the Page was blocked by Meta's new-account restriction on 2026-11-22; retry from Page settings > Linked accounts."
+    },
+    "amazon_associates": {
+      "store_id": "peelthestack",
+      "tag": "peelthestack-20",
+      "marketplace": "amazon.com (US)",
+      "applied": "2026-11-22",
+      "note": "Provisional: Amazon reviews the account after the first qualifying sales; 3 sales within 180 days or the account closes. Payment and tax details: owner, in Associates Central.",
+      "payout": "India is not an Amazon bank country: payouts go to a Payoneer USD receiving account (applied 2026-11-22, under review). Once approved, the owner copies Payoneer's US account and routing numbers into Associates Central > Payment methods > Add bank account (location United States), and completes the tax interview (W-8BEN, PAN as foreign tax ID). Fees come out of incoming money only; no Payoneer card (it costs money)."
+    },
+    "amazon_in_associates": {
+      "store_id": "peelthestack",
+      "tag": "peelthestack-21",
+      "marketplace": "amazon.in (India)",
+      "applied": "2026-11-22",
+      "note": "Pays straight to an Indian bank (owner enters PAN and bank in Associates Central > Payment and Tax). Needs qualifying sales within 180 days or the account closes."
+    },
+    "cuelinks": {
+      "signed_up": "2026-11-22",
+      "login": "Google (svm.singh.01@gmail.com)",
+      "status": "approved 2026-11-22; publisher 286484; channels: both YouTube channels verified, Instagram and Facebook pending",
+      "why": "India affiliate network: Flipkart, Myntra and 1000+ stores; has an API (cuelinks.com/cuelinks-api) for making links automatically once approved",
+      "open": [
+        "Tata Cliq",
+        "Vijay Sales",
+        "Udacity"
+      ],
+      "applied": [
+        "Amazon India",
+        "Myntra",
+        "Udemy",
+        "Ajio"
+      ],
+      "paused": [
+        "Flipkart",
+        "Croma",
+        "Reliance Digital"
+      ],
+      "bonus": "First-month bonus on revenue earned by 22 Dec 2026 (INR 50 for 0-100 up to INR 2,000 for 5,001-8,000)",
+      "tool": "scripts/cuelinks.py (link / status / earnings); key in ~/.faceless-shorts/cuelinks.key"
+    },
+    "blog": {
+      "platform": "Blogger",
+      "url": "https://peelthestack.blogspot.com",
+      "blog_id": "5779617381103267375",
+      "created": "2026-11-22",
+      "plan": "an article from each video's research (sources, charts, embedded video, Amazon US/IN + Cuelinks links); AdSense once traffic allows; own domain later",
+      "note": "the owner's older blog 'The Future of Investing' (Stockify) on the same Google account is separate: never touch it",
+      "adsense": {
+        "publisher_id": "pub-7746606719744521",
+        "site_added": "2026-11-22",
+        "status": "linked with Blogger, ownership verified, Auto ads ON; review NOT requested yet; 2026-11-23: 15 articles live, ad code and ads.txt present on the blog, so the review can be requested now (the Chrome extension cannot open adsense.google.com or blogger.com: the owner clicks Request review) | 2026-11-27: AdSense shows the ACCOUNT as 'wasn't approved' (reason only in the owner's email); blog has 18 articles plus About, Contact, Privacy Policy and Disclaimer pages. Resubmit = tick 'I confirm I've read and am meeting AdSense Program Policies' + Resubmit on the AdSense home page; the owner approved it, but Claude's browser clicks were blocked, so the owner clicks it.",
+        "next": "request review (AdSense → Sites → peelthestack.blogspot.com → Request review) once ~15 articles are live",
+        "payments": "AdSense (India) profile in the owner's name; payout threshold $100; identity/PIN and bank details only when AdSense asks (owner)",
+        "note": "the same AdSense account links to YouTube when a channel joins the Partner Program; old sites the-market-of-future.blogspot.com and medwisejourney.com are the owner's, left untouched"
+      },
+      "theme": "custom Peel the Stack theme installed 2026-11-22 (channel/blog/theme/peelthestack-theme.xml; README there)"
+    },
+    "kdp": {
+      "status": "account A3OVMPF16UYN8 ready 2026-11-22: identity verified, tax interview done (US withholding 15%, India treaty), India bank added (verifying; non-India marketplaces pay by wire with fees/thresholds: adding the Payoneer USD account for amazon.com would avoid them, owner types it)",
+      "imprint": "Doodle Stack (series: Doodle Stack Draw-Along)",
+      "book1": "books/first-how-to-draw: 'My First How to Draw Book' (ages 3-5), submitted 2026-11-22, KDP id 4KEGJSNW7JT, ISBN 9798144898942, series 'Doodle Stack Draw-Along' (un-ordered), $9.99 / £7.99 / €9.99 (60% everywhere, $3.12 US royalty; printing $2.87), expanded distribution off; status: In review (up to 72 h) LIVE 2026-11-27 (checked on the bookshelf): paperback ASIN B0HSSLTZHG, $9.99, https://www.amazon.com/dp/B0HSSLTZHG",
+      "ai_disclosure": "answer Yes for text and images (AI wrote the drawing code and text; no image generator)",
+      "limit": "2 new titles per format per week (KDP, since 2026-09-21)",
+      "next": [
+        "Week of 30 Nov: Word Search for Kids 6-8 (built, verified) + My First How to Draw Book 2: Animals (built, approved)",
+        "Week of 7 Dec: Large Print Word Search for Adults, themed, $11.99 (building 28 Nov; New Year 'brain health' window: publish by 10 Dec) + 'How to Draw 300 Cute Things' for ages 6-12 (built and reviewed 28 Nov: books/how-to-draw-300-cute-things) (everyday-seller format: Emma Greene's 300-drawing book is #18 in all Books, two years after launch; books/research.md 8); Dot-to-Dot moves to January",
+        "Week of 14 Dec: 'Inspiring true stories of young inventors' for ages 8-12 (6x9, black ink, ~110 p, $9.99-11.99, every story sourced; measured demand: independent 'Inspiring Stories for Amazing Boys/Girls' titles at #1.8-1.9k in Books, books/research.md 7.8) + Valentine's-themed kids word search (publish 20 Dec-5 Jan); Sudoku for Kids moves to January",
+        "Everyday sellers (books/research.md 8, 28 Nov): next after these, a 'how the world works' visual book for kids 6-12 (100,000 Whys, a May 2026 newcomer, is #40 in Books; work out colour vs black-ink royalty first); then test bold-and-easy colouring and a question book; re-measure all ranks mid-January",
+        "Storybooks decided 2026-11-28 (books/research.md 7.7-7.8): no colour picture books (royalty $1.79), no Hindi on KDP (no Hindi paperbacks; Hindi kids' Kindle has ~no buyers), no generic moral-story/Panchatantra sets (big publishers), no nursery rhymes or known cartoon characters",
+        "Conversion fixes for every live book (free): A+ Content with real interior pages (KDP Marketing → A+ Content Manager), ask KDP to enable Look Inside if it isn't on after 2 weeks, add the hardcover of book 1 ($14.99), consistent author name 'Doodle Stack' and an Amazon Author Central page (owner's yes: new account/terms)",
+        "rules: never under $9.99; no logbooks; each puzzle book its own theme and extras; AI disclosure Yes; re-measure niches in January"
+      ],
+      "later": "books/how-to-draw-robots (built; low demand, publish after the higher-ranked titles)",
+      "limit_week": "2026-11-30: 2 of 2 new paperbacks used this week (books 3 and 4); next two (large print word search, how to draw 300) the week of 7 Dec",
+      "hardcover": "2026-11-23: optional second format, free to add (print on demand). Printing for 110 black-ink pages is $6.97 on amazon.com ($5.65 + $0.012 a page, KDP help), so the 60% royalty is $2.02 at $14.99 and $3.22 at $16.99 (paperback: $3.12 at $9.99). Needs its own interior and case-laminate cover (wrap 0.51 in, hinge 0.4 in; check the trim sizes KDP offers for hardcover in the setup page: 8.5x11 may not be one). Build after the paperback passes review.",
+      "book2": "books/how-to-draw-dinosaurs-dragons: 'How to Draw Dinosaurs, Dragons and Monsters for Kids Ages 4-8', 108 pages, 48 drawings in 5 steps. SUBMITTED 2026-11-24: KDP id 09ZWPBZFHEH, free ISBN 9798145471076, series 'Doodle Stack Draw-Along' book 2, 8.5x11 B&W white matte, categories Children's > Art > Drawing / Animals > Dinosaurs > Nonfiction / Activity Books > General, reading age 4-8, AI disclosure yes (text + images, Claude), $10.99 / £8.99 / €10.99 (60% everywhere, $3.75 US royalty; printing $2.84), expanded distribution off; print previewer showed no issues; status: In review (up to 72 h) LIVE 2026-11-27 (checked on the bookshelf): paperback ASIN B0HSZQJX6G, $10.99, https://www.amazon.com/dp/B0HSZQJX6G",
+      "sales_2026_11_28": "0 orders so far (books 1-2 live since 24-26 Nov; no reviews, no Look Inside, no A+ Content yet; no paid ads by the zero-budget rule)",
+      "aplus": "2026-11-28: A+ Content (Image Header With Text: 3 real interior pages + honest body text) submitted for book 1 (B0HSSLTZHG) and book 2 (B0HSZQJX6G); Amazon reviews within ~7 business days, live ~24 h after approval. Images and generator: books/<book>/aplus/, books/toolkit/aplus.py. Upload trick: the A+ image box opens 'Creative Assets', whose hidden file input takes file_upload.",
+      "book3": "books/word-search-kids-6-8: 'Word Search for Kids Ages 6-8: 80 Themed Puzzles...', SUBMITTED 2026-11-30 by Claude in Chrome: KDP id TGRW7M2VJBA, free ISBN 9798147340011, 8.5x11 B&W white matte, no bleed, categories Children's > Activities, Crafts & Games > Games > Word Games / Puzzles / Travel, ages 6-8, AI disclosure yes (texts: entire work minimal editing; images: many, minimal editing; tool Claude), $9.99 / £7.99 / €9.99 (60%: $3.15 US royalty, printing $2.84), expanded distribution off; in review (up to 72 h)",
+      "book4": "books/my-first-how-to-draw-2-animals: 'My First How to Draw Book 2: Animals: 50 Super-Easy Animals...', SUBMITTED 2026-11-30 by Claude in Chrome: KDP id YKD3E7EQHDP, free ISBN 9798147341643, series 'doodle stack draw-along' book 3 (main content), 8.5x11 B&W white matte, no bleed, 108 pp, categories Children's > Arts, Music & Photography > Art > Drawing / Techniques + Children's > Animals > Nonfiction, ages 3-5, AI disclosure yes (texts entire work minimal editing; images many, minimal editing; tool Claude), $9.99 / £7.99 / €9.99 (60%: $3.15 US royalty, printing $2.84), expanded distribution off; in review (up to 72 h)"
+    }
+  },
+  "active": {
+    "_why": "One brand per channel (owner, 2026-11-29; AGENTS.md). engage.py fails a new video whose series is not active for its channel. Retired series keep their playlists, with no new videos. Hindi channel switched to the same brand on 2026-12-01 (docs/plan/2026-12.md decision 2); india-world retired. Mechanism (channel mirror, 2026-12-03) carries one series, systems.",
+    "en": [
+      "inside",
+      "invented",
+      "survive",
+      "what-if"
+    ],
+    "hi": [
+      "inside",
+      "invented",
+      "survive",
+      "what-if"
+    ],
+    "mirror": [
+      "systems"
+    ]
+  }
+}

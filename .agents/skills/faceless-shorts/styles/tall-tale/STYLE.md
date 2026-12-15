@@ -30,6 +30,8 @@ Example: `example/` = **THE GIRL WHO WAS MAILED TO GRANDMA** (1914; 52 s, 21 sho
 | `core/world.js` | sets: `mainStreet(E, { shops, dusk })` (returns `buildings` with each shop's position), `interior(E, { wall, motif, floor, ceiling, view, signText, counterOn })`, `meadow(E, { sunset, fenceOn })`; pieces: `sky, clouds, sunlight, hills, tree, pole, wire, lamp, barrel, crate, car, fence, bunting, signBoard, facade, extras`; painted textures `T.planks/wallpaper/brick/siding/dirt/grass/felt`; `snapshot(E, scene, cam)` renders a set into a texture (window views) |
 | `core/props.js` | `house()` (`.door` opens), `signpost`, `platformScale()` (`.set(lbs)`), `train()` (`.update(t)`), `rails`, `cubbies`, `mailSack`, `parcel`, `desk`, `poster(lines)`, `chickCrate()` |
 | `core/captions.js` | one-word captions, `captionText(text, x, y)` |
+| `core/overlay2d.js` | 2D money-story overlays drawn after `blit()` (2026-11-24): `watermark()` (call it on every shot: wrap each shot's draw), `bubble(x, y, w, h, k, inner)` thought bubble, `chip`, `nameCard`, `storyTag` (label invented characters), `toonAt` (a cut-out drawn in 2D, e.g. inside a bubble), `coin`, `note`, `moneyRain`, `calendar`, `dotGrid`, `phone` (notification stack), `subscribe`, `rain`, `wash`. Any script (Hindi too). Keep them in y 170..1200 (captions at 1340) |
+| `core/india.js` | Indian street kit (2026-11-24, Hindi money stories): `gali(E, { sunset, seed })` colony lane (houses with balconies, grilles, roof tanks, Hindi shop boards, wires, scooters), `thela()` kabadi handcart with hanging balance (`.tilt(a)`, wheels), `balance({ h, arm, pan })` giant beam balance (`.set(a)`, `.left/.right`), `godown(E)` scrap godown (`.scale.show('50.0 kg')`, desk, bales), `truck()` Indian lorry (`.cargo`), `newsBundle`, `sack`, `bale`, `cooler()` (`.front` lifts, `.motor`), `motor`, `copperCoil`, `wireTangle`, `scooter` |
 
 **Toon look**: `{ body, pattern: plain│check│stripes│overalls│vest│apron│stamps, patCol, hat: none│cap│bowler│boater│beanie│visor│tophat│bun│flower│bow│mailcap, hatCol, band, neck: none│bowtie│tie│scarf│collar, neckCol, dots, extra: [mustache, glasses, freckles, blush, pencil, monocle], kid, stamps }`.
 **Toon state**: `{ mood: neutral│smug│happy│laugh│shock│worried│angry│sad│sly│proud│tired│dizzy, look: [dx, dy], blink, talk,
@@ -44,7 +46,17 @@ Build every set once at the top, give each set its own cut-outs, then per shot: 
 renders with depth of field), `blit()`, then any 2D overlay (a RETURN TO SENDER stamp). Cues go on the word
 (`cue(Wd('banned', 17), 'stamp')`).
 
+**Money-story format (2026-11-24, "How it actually makes money" character Shorts):** a recurring host who asks the
+money question and talks to the viewer (English: Penny; Hindi: Munna), an episode's hustler, a thought bubble per money
+step, a `storyTag` on the invented cast, sourced numbers as chips on their words. References:
+`videos/short-carwash-unlimited/` (US car wash, its own `src/core/carwash.js`) and `videos/short-kabadi-tamba-hi/` (Hindi).
+People's heads take a skin tone through `look.head` (the white head is the default).
+
 ## 4. QA pitfalls
+- Portrait frames are narrow: at fov 46 the visible width is about half the camera distance. Two people 2.5 m apart need
+  the camera ~5-6 m away; stand a cast of three within ±0.7 m. Check that no vehicle or prop sits between camera and subject.
+- `localToWorld` on a moving or rotated group needs `updateWorldMatrix(true, false)` first, or the first frame drawn
+  (and every parallel render) uses a stale matrix.
 - A cut-out seen from the side becomes a sliver: keep the camera within ~60° of facing people (`.face(cam)` handles the rest).
 - People inside furniture: check feet heights (boardwalk 0.18, counter top 1.18 + scale 0.08).
 - Shadows only fall inside the sun's shadow box: move `sun.key.target` near the action when you build a new set.

@@ -1,0 +1,76 @@
+{
+  "style": "studio-3d",
+  "format": "short",
+  "series": "ai-unmasked",
+  "title": "How Google Maps Knows About Traffic Before You Do #shorts",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.24,
+  "music": "tension",
+  "engage": {
+    "photos_ok": "Pilot of the new map-to-street 3D look; the only company named (Google) is shown through a simulated, unbranded map app, not a photo"
+  },
+  "strategy": {
+    "audience": "US/UK drivers who use Google Maps daily and have wondered how it knows about a jam ahead",
+    "search": "how does google maps know traffic; how google maps predicts traffic; google maps ETA accuracy",
+    "hook_number": "DeepMind and Google: graph neural networks made Google Maps' arrival times up to 50% more accurate in cities such as Sydney, Tokyo and Washington D.C.",
+    "why_views": "Google Maps is used daily by most viewers; the answer (other drivers' phones plus an AI) is surprising and personal; first video in the new map-to-street 3D look",
+    "earning": "US/UK tech audience; feeds the AI Unmasked playlist",
+    "next": "A Short on what else phones share with apps (AI Unmasked)"
+  },
+  "lines": [
+    {
+      "text": "Google Maps just added nine minutes to your drive.",
+      "caps": "Google Maps | just added | *nine minutes",
+      "hook": true,
+      "beat": "surprise"
+    },
+    {
+      "text": "And you haven't even hit the traffic yet.",
+      "caps": "and you haven't | hit the *traffic | *yet"
+    },
+    {
+      "text": "So how does it know?",
+      "caps": "So how does | it *know?",
+      "open_loop": true,
+      "beat": "tension"
+    },
+    {
+      "text": "Phones. Every phone driving with location on is sharing its speed, anonymously.",
+      "caps": "*Phones | every phone | with *location on | shares its *speed | *anonymously"
+    },
+    {
+      "text": "When lots of them slow down on the same street, that street turns red.",
+      "caps": "when lots of them | *slow down | that street | turns *red",
+      "beat": "surprise"
+    },
+    {
+      "text": "Do you keep your location on when you drive? Tell me in the comments.",
+      "caps": "Is your *location | on when | you *drive? | tell me | in the *comments",
+      "cta": "mid"
+    },
+    {
+      "text": "Then an AI checks how that road usually behaves at this hour, and predicts the jam before you reach it.",
+      "caps": "an *AI checks | how that road | *usually behaves | and *predicts | the jam | *before you | reach it",
+      "payoff": true,
+      "beat": "awe"
+    },
+    {
+      "text": "Google says that made its arrival times up to fifty percent more accurate in some cities.",
+      "caps": "arrival times | up to *50% | more *accurate | in some *cities",
+      "beat": "surprise"
+    },
+    {
+      "text": "Subscribe to see what else your phone tells the AI. Would you trust its arrival time?",
+      "caps": "*Subscribe | what else your phone | tells the *AI | would you *trust it?",
+      "cta": "end"
+    }
+  ],
+  "sources": [
+    "Google, 'Google Maps 101: How AI helps predict traffic and determine routes' (2020): aggregate anonymized location data from people navigating, historical traffic patterns, live conditions; ETAs accurate for over 97% of trips: https://blog.google/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/",
+    "Google DeepMind, 'Traffic prediction with advanced Graph Neural Networks' (3 Sep 2020): road segments as a graph; real-time ETA accuracy improved by up to 50% in cities including Berlin, Jakarta, Sao Paulo, Sydney, Tokyo and Washington D.C.: https://deepmind.google/discover/blog/traffic-prediction-with-advanced-graph-neural-networks/",
+    "Derrow-Pinion et al., 'ETA Prediction with Graph Neural Networks in Google Maps' (CIKM 2021): https://arxiv.org/abs/2108.11482"
+  ]
+}

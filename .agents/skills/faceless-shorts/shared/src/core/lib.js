@@ -34,7 +34,12 @@ export function line(pts, color, w) {
   for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
   ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
 }
-export function fillAll(color) { ctx.fillStyle = color; ctx.fillRect(-300, -300, W + 600, H + 600); }
+// The part of the portrait stage (stage px) that can be on screen, with margin for camera moves. A Short shows the stage
+// itself; the full-screen wide layout (inside-out main.js, 2026-11-21) shows a wider, shorter window and widens VIEW, so
+// backgrounds and photos fill the whole 16:9 frame instead of a card.
+export const VIEW = { x: -300, y: -300, w: W + 600, h: H + 600 };
+export const SCREEN = { x: 0, y: 0, w: W, h: H };   // exactly what the frame shows (stage px); full-bleed pictures cover this
+export function fillAll(color) { ctx.fillStyle = color; ctx.fillRect(VIEW.x, VIEW.y, VIEW.w, VIEW.h); }
 /** outlined bold text (the caption look), centred at x, y */
 export function bigText(text, x, y, size, fill = C.white, rot = 0, sc = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);

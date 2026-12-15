@@ -1,0 +1,69 @@
+<!-- {"title": "Why Microsoft, the FAA, Chase and the NSA All Went Down in One Week", "labels": ["Outages", "Internet Breakdowns", "Cybersecurity"], "description": "In six days in November 2026, Microsoft, US air traffic control, JPMorgan Chase, Apple and the NSA all had outages. Was it an attack? Here's what each one said broke."} -->
+<p>A router being installed at a radio site in El Dorado, Arkansas, flooded America's air traffic control network for about 45 minutes and helped trigger a nationwide ground stop. It was one of five big outages in six days.</p>
+<img src="https://img.youtube.com/vi/_e9X7QZwv3c/maxresdefault.jpg" alt="Microsoft, flights, banks and the NSA all went down in one week" style="width:100%;border-radius:8px;margin:0.5em 0">
+<p><b>Short answer:</b> Between November 12 and 17, 2026, Microsoft, US air traffic control, JPMorgan Chase, Apple and the NSA all had outages, and officials say they found <b>no sign of a coordinated cyberattack</b> and no evidence linking them. Each organization blamed a change it made to itself: an upgrade, a router, a software bug, an update and a security patch. The NSA's patch was reportedly for PHP flaws found with the help of AI.</p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5em 0"><iframe src="https://www.youtube.com/embed/_e9X7QZwv3c" title="Why Everything Went Down This Week" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>
+
+<div style="border:2px solid #e2e2e2;border-radius:10px;padding:12px 18px;margin:1.2em 0;background:#fafafa">
+<p style="margin:0 0 6px"><b>Key numbers</b></p>
+<ul style="margin:0;padding-left:20px">
+<li>Organizations with major outages in six days: <b>5</b> (Microsoft, FAA, JPMorgan Chase, Apple, NSA)</li>
+<li>How long the Arkansas router flooded the FAA network: about <b>45 minutes</b></li>
+<li>Exposed servers counted after the PHP2Shell flaws: about <b>22.6 million</b></li>
+<li>Signs of a coordinated cyberattack found by officials: <b>none so far</b></li>
+</ul></div>
+
+<h2>What broke at Microsoft on November 12?</h2>
+<p>Outlook and Teams went down for hours for millions of people. Microsoft's preliminary report, as relayed by The Register, traces it to a software change from July with a dormant bug, triggered when traffic failed over while about <b>14%</b> of gateway servers were out for maintenance.</p>
+<p>Servers failed health checks, were taken out of service, and overloaded the rest; at the worst point more than <b>80%</b> of gateway servers were unresponsive. Service was declared healthy about 24 hours after the problem was detected. The safety system spread the failure.</p>
+
+<h2>Why were US flights grounded on November 13?</h2>
+<p>The next day, US air traffic control lost communications and the Federal Aviation Administration ordered a nationwide ground stop. Investigators traced it to a radio site in El Dorado, Arkansas, where contractor L3Harris was moving the site from copper wire to fiber and installing a new router. According to FAA Administrator Bryan Bedford, that router flooded the network for about <b>45 minutes</b>. Thousands of flights were disrupted, and the routers are being tested in the contractor's lab.</p>
+<p>It wasn't the first time: in September 2025, a failure on the same contractor's network stopped flights at Dallas for about <b>five hours</b>.</p>
+
+<h2>What happened at Chase, Apple and the NSA?</h2>
+<p>On Monday, November 16, customers of JPMorgan Chase saw transactions slow down; the bank blamed a software bug. Apple had its own outage and blamed an internal update.</p>
+<p>On Tuesday, the NSA's highly classified communications network went down. The agency called it "temporary degradation during scheduled maintenance," and the Director of National Intelligence said the agency was applying a patch for major software vulnerabilities discovered the month before. Reports link that patching to a flaw in PHP.</p>
+
+<h2>What is PHP2Shell, the flaw found with AI?</h2>
+<p>On October 21, 2026, the maintainers of PHP, the language behind a large share of the world's websites, released emergency fixes for two flaws nicknamed <b>PHP2Shell</b>. They could let an attacker run their own code on a server without logging in. According to CNN and Fortune, the flaws were found with help from AI: one researcher used an OpenAI model, and a team at Wiz, owned by Google's parent Alphabet, used AI tools too. Palo Alto Networks counted about <b>22.6 million</b> exposed instances.</p>
+<p>So a flaw found with AI may have prompted the patch that briefly took down a spy agency's network. That link is reported, not officially confirmed.</p>
+
+<h2>Was the outage week a cyberattack?</h2>
+<p>So far the evidence says no. Look at the explanations together: an upgrade, a router, a bug, an update and a patch. Every one was a change the organization made to its own systems.</p>
+<p>That's the uncomfortable pattern behind most big outages. Modern systems are updated constantly, mostly by automation, and everything depends on everything else: a router in Arkansas, a server in a data center, a login shared by millions. When one piece fails, safety systems kick in, and sometimes they make it worse.</p>
+<p>There's also a new pressure. AI is helping people find security flaws faster. Every flaw found means a patch, every patch is a change, and every change is a chance to break something.</p>
+<p>We may be heading into a period of more patches, made faster and under more pressure. The investigations are still open, and the details may change as final reports come out.</p>
+
+<h2>What can you do about outages like these?</h2>
+<ul>
+<li>Keep a backup way to pay: a card and a little cash, not just one app.</li>
+<li>Keep important contacts and documents somewhere offline.</li>
+<li>If you run a website on PHP, make sure the October 2026 security fixes are installed.</li>
+<li>If you run systems, roll out changes to a few machines first, and test your backups before you need them.</li>
+</ul>
+
+<h3>Further reading and tools</h3>
+<ul>
+<li><a href="https://www.amazon.com/dp/149192912X?tag=peelthestack-20">Site Reliability Engineering: How Google Runs Production Systems</a> | <a href="https://www.amazon.in/dp/9368082529?tag=peelthestack-21">Amazon India</a></li>
+</ul>
+<p style="font-size:0.9em">As an Amazon Associate we earn from qualifying purchases. Listings checked on 23 November 2026.</p>
+
+<h2>FAQ</h2>
+<p><b>What caused the FAA ground stop in November 2026?</b><br>Investigators traced it to a radio site in El Dorado, Arkansas, where contractor L3Harris was installing a new router while moving the site from copper to fiber. The FAA administrator said the router flooded the network for about 45 minutes.</p>
+<p><b>Why did the NSA's network go down?</b><br>The NSA called it temporary degradation during scheduled maintenance. The Director of National Intelligence said the agency was applying a patch for major software flaws found the month before, which reports link to PHP.</p>
+<p><b>Were the November 2026 outages connected?</b><br>Officials say they found no evidence linking them and no sign of a coordinated cyberattack. The investigations were still open when we wrote this.</p>
+
+<p><b>Related on this blog:</b> <a href="https://peelthestack.blogspot.com/search?q=outage">Why one outage can take down half the internet</a>.</p>
+
+<p>This article goes with our video <a href="https://youtu.be/_e9X7QZwv3c">Why Everything Went Down This Week: Microsoft, Flights, Banks and the NSA</a>, part of the series <a href="https://www.youtube.com/playlist?list=PLVkeyeMlgYBM">Internet Breakdowns: Why Things Fail</a>. For the bigger picture, watch <a href="https://youtu.be/SRuIAOAHO3E">Why One Outage Can Take Down Half the Internet</a>, and <a href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1">subscribe to Peel the Stack on YouTube</a>.</p>
+
+<h3>Sources</h3>
+<ul style="font-size:0.9em">
+<li>Overview of the week's outages: <a href="https://www.cnbc.com/2026/11/17/apple-microsoft-faa-jpmorgan-outages.html">CNBC</a>; causes as stated by each company, and officials on no coordinated attack: <a href="https://www.cbc.ca/news/world/outages-faa-banks-microsoft-nsa-are-they-related-9.7425366">CBC</a>; no evidence linking the outages: <a href="https://www.foxnews.com/live-news/tech-outages-us-airlines-faa-microsoft-banks-november-18">Fox News live</a></li>
+<li>Microsoft preliminary post-incident report: <a href="https://www.theregister.com/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026">The Register</a></li>
+<li>FAA ground stop and the El Dorado router: <a href="https://www.aerotime.aero/articles/faa-arkansas-router-upgrade-us-ground-stop/amp">AeroTime</a>; <a href="https://katv.com/news/local/el-dorado-arkansas-at-center-of-nationwide-faa-communications-breakdown-controllers-ground-stop-delays-cancellatoin-radar-installation-investigation-flights">KATV</a>; <a href="https://www.staradvertiser.com/2026/11/15/breaking-news/transportation-points-to-router-in-arkansas-as-start-of-nationwide-ground-stop/">Star-Advertiser</a></li>
+<li>NSA network outage: <a href="https://www.nbcnews.com/politics/national-security/classified-nsa-network-went-no-indication-was-attack-sources-say-rcna609859">NBC News</a>; <a href="https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down">CNN</a></li>
+<li>PHP2Shell: <a href="https://us.cnn.com/2026/10/21/tech/php2shell-vulnerability-ai">CNN</a>; <a href="https://www.techtarget.com/cybersecurity/news/366652444/PHP2Shell-22M-exposed-servers-at-risk-as-emergency-patches-released">TechTarget</a>; <a href="https://fortune.com/2026/10/21/ai-tools-discovered-the-php-vulnerability-that-could-take-down-70-of-the-internet-now-the-race-is-on-to-patch-it-before-ai-powered-hackers-attack/">Fortune</a></li>
+</ul>

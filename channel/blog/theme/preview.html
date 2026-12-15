@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peel the Stack theme preview</title>
+<!-- Static mock-up of the Blogger theme in peelthestack-theme.xml. CSS and JS below are copied
+     verbatim from that file's b:skin and script block; regenerate with make_preview.py after changing the theme.
+     Views: preview.html?view=home | post | page | about -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Peel the Stack theme. Light only, mobile first.
+   Tokens first; every colour used below comes from here.
+   ========================================================================== */
+:root{
+  --navy:#151A26;
+  --navy-2:#1F2636;
+  --navy-line:rgba(255,255,255,.09);
+  --yellow:#FFD43B;
+  --green:#3FA45B;
+  --blue:#3A7BD5;
+  --red:#E62117;
+  --red-dark:#C41B12;
+  --bg:#F7F6F2;
+  --card:#FFFFFF;
+  --ink:#1A1A1E;
+  --ink-2:#383B45;
+  --muted:#5C606B;
+  --on-navy:#C9CEDA;
+  --line:#E6E3DA;
+  --line-2:#D5D1C5;
+  --link:#1F5FBF;
+  --link-hover:#123F86;
+  --green-ink:#22703A;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(21,26,38,.05),0 6px 18px rgba(21,26,38,.06);
+  --shadow-hover:0 2px 6px rgba(21,26,38,.08),0 16px 36px rgba(21,26,38,.13);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --wrap:1200px;
+  --gutter:16px;
+}
+@media (min-width:768px){:root{--gutter:24px}}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,svg,video,iframe{max-width:100%}
+img{height:auto;border:0}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--link-hover)}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{color:var(--ink);font-weight:800;line-height:1.2;letter-spacing:-.015em}
+button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.section,.widget{margin:0;padding:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-64px;z-index:200;background:var(--yellow);color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px;color:var(--navy)}
+.icon{width:18px;height:18px;flex:none;fill:currentColor}
+.icon-stroke{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{margin:0 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green-ink)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn-ghost-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost-dark:hover{border-color:#fff;color:#fff}
+
+/* ---------- Header ---------- */
+.site-header{position:-webkit-sticky;position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;transition:box-shadow .2s ease}
+.site-header.is-compact{box-shadow:0 8px 24px rgba(10,12,20,.28)}
+.site-header .bar{position:relative;display:flex;align-items:center;gap:10px;height:64px;transition:height .2s ease}
+.site-header.is-compact .bar{height:54px}
+.brand{flex:1 1 auto;min-width:0}
+.brand-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;color:#fff;text-decoration:none}
+.brand-link:hover{color:#fff}
+.brand-logo{display:block;width:38px;height:38px;border-radius:10px;flex:none;transition:width .2s ease,height .2s ease}
+.is-compact .brand-logo{width:32px;height:32px}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{margin:0;font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.brand-tagline{display:none;margin:2px 0 0;font-size:12.5px;font-weight:500;line-height:1.3;color:var(--on-navy);white-space:nowrap}
+.btn-subscribe{flex:none;min-height:40px;padding:0 12px;font-size:14px;gap:6px}
+.btn-subscribe .icon{width:16px;height:16px}
+.btn-subscribe .label-long{display:none}
+.nav-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer}
+.nav-toggle:hover{background:rgba(255,255,255,.08)}
+.nav-toggle .icon{width:24px;height:24px}
+.nav-toggle .icon-close{display:none}
+.nav-open .nav-toggle .icon-open{display:none}
+.nav-open .nav-toggle .icon-close{display:block}
+.site-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:4px var(--gutter) 16px;background:var(--navy);border-top:1px solid var(--navy-line);box-shadow:0 16px 28px rgba(10,12,20,.3)}
+.nav-open .site-nav{display:block}
+.nav-list{list-style:none;margin:0;padding:0}
+.nav-list a{display:block;padding:13px 2px;border-bottom:1px solid var(--navy-line);color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.nav-list li:last-child a{border-bottom:0}
+.nav-list a:hover{color:var(--yellow)}
+.nav-list a[aria-current]{color:var(--yellow)}
+@media (max-width:359px){.brand-name{font-size:15px}.brand-logo{width:32px;height:32px}}
+@media (max-width:374px){.btn-subscribe{width:40px;padding:0}.btn-subscribe .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (min-width:960px){
+  .site-header .bar{height:72px;gap:16px}
+  .site-header.is-compact .bar{height:58px}
+  .brand-logo{width:42px;height:42px}
+  .brand-name{font-size:19px}
+  .nav-toggle{display:none}
+  .site-nav{display:block;position:static;padding:0;background:none;border:0;box-shadow:none}
+  .nav-list{display:flex;align-items:center;gap:2px}
+  .nav-list a{padding:8px 12px;border:0;border-radius:8px;color:#D9DDE6;font-size:15px;font-weight:600}
+  .nav-list a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav-list a[aria-current]{color:#fff;background:rgba(255,212,59,.12);box-shadow:inset 0 -2px 0 var(--yellow);border-radius:8px 8px 2px 2px}
+  .btn-subscribe{min-height:42px;padding:0 18px}
+}
+@media (min-width:1180px){
+  .brand-tagline{display:block}
+  .is-compact .brand-tagline{display:none}
+  .btn-subscribe .label-long{display:inline}
+}
+
+/* ---------- Page layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:24px;padding-bottom:56px}
+.main{min-width:0}
+@media (min-width:1024px){.layout{grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding-top:36px;padding-bottom:72px}}
+
+/* ---------- Home intro and series chips ---------- */
+.home-intro{margin:0 0 24px}
+.home-title{margin:0 0 10px;font-size:30px;line-height:1.12;letter-spacing:-.028em}
+.home-title .hl{background:linear-gradient(transparent 62%,rgba(255,212,59,.75) 62%);padding:0 2px}
+.home-lede{margin:0 0 18px;max-width:60ch;font-size:17px;line-height:1.55;color:var(--ink-2)}
+@media (min-width:768px){.home-title{font-size:40px}.home-lede{font-size:18px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+@media (max-width:639px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips li{flex:none}}
+.chip .dot{width:10px;height:10px;border-radius:3px;flex:none;background:var(--muted)}
+.chip-money .dot{background:var(--green)}
+.chip-ai .dot{background:var(--blue)}
+.chip-dark .dot{background:var(--navy)}
+.chip-game .dot{background:var(--yellow);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chip-net .dot{background:var(--red)}
+
+/* ---------- List headers (label, search, archive) ---------- */
+.list-header{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.list-title{margin:0;font-size:30px;letter-spacing:-.025em}
+.list-sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+@media (min-width:768px){.list-title{font-size:36px}}
+.section-heading{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin:12px 0 -4px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--line-2)}
+
+/* ---------- Pills (labels / series) ---------- */
+.pills{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:#EFEDE6;color:var(--ink-2);font-size:12px;font-weight:700;line-height:1;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.pill:hover{background:#E3E0D6;color:var(--ink)}
+.pill[data-label='How It Actually Makes Money']{background:#E1F2E6;color:#1C6432}
+.pill[data-label='AI Unmasked']{background:#E3EDFB;color:#1B4C98}
+.pill[data-label='Dark Files']{background:var(--navy);color:var(--yellow)}
+.pill[data-label='Game Money']{background:#FFF1C2;color:#6E5100}
+.pill[data-label='Internet Breakdowns']{background:#FCE5E3;color:#A0150E}
+.pill[data-label='Is It Worth It?']{background:#EAE5F7;color:#4A3A86}
+.card .pills .pill:nth-child(n+3){display:none}
+
+/* ---------- Post cards ---------- */
+.post-list{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:640px){.post-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.card-thumb{position:relative;display:block;aspect-ratio:16 / 9;background:var(--navy);overflow:hidden}
+.card-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card:hover .card-thumb img{transform:scale(1.035)}
+.thumb-fallback{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1F2636 0%,#151A26 60%)}
+.thumb-fallback img{width:72px !important;height:72px !important;border-radius:16px;opacity:.9}
+img.is-fallback{object-fit:contain !important;padding:8%;background:linear-gradient(135deg,#1F2636 0%,#151A26 60%)}
+.post-body img.is-fallback{max-width:320px;padding:24px}
+.card-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:16px 18px 18px}
+.card-title{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.012em}
+.card-title a{color:var(--ink);text-decoration:none}
+.card-title a::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;border-radius:var(--radius)}
+.card:hover .card-title a{color:var(--link-hover)}
+.card-title a:focus-visible{outline:none}
+.card-title a:focus-visible::after{outline:3px solid var(--blue);outline-offset:-3px}
+.card-snippet{margin:0;color:var(--muted);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--muted);font-size:13.5px;font-weight:500}
+.card .meta{margin-top:auto;padding-top:2px}
+.meta .sep{color:#9A968B}
+.meta .rt:empty{display:none}
+.meta .rt::before{content:'\00B7';margin-right:8px;color:#9A968B}
+
+/* Featured (latest) post on the home page */
+.card-featured{grid-column:1 / -1}
+.card-featured .card-title{font-size:23px;line-height:1.22;letter-spacing:-.02em}
+.card-featured .card-snippet{-webkit-line-clamp:3;font-size:16px}
+.badge-latest{position:absolute;top:12px;left:12px;z-index:2;padding:6px 10px;border-radius:999px;background:var(--yellow);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+@media (min-width:768px){
+  .card-featured{flex-direction:row}
+  .card-featured .card-thumb{flex:0 0 56%;aspect-ratio:auto;min-height:280px}
+  .card-featured .card-body{justify-content:center;padding:26px 28px}
+  .card-featured .card-title{font-size:27px}
+}
+
+/* Pager on list pages */
+.list-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:32px 0 0}
+.list-pager .older{margin-left:auto}
+.empty-state{padding:32px 24px;background:#fff;border:1px dashed var(--line-2);border-radius:var(--radius);text-align:center;color:var(--muted)}
+.empty-state h2{margin:0 0 6px;font-size:22px}
+
+/* ---------- Article (post and static page) ---------- */
+.entry{margin:0 calc(-1 * var(--gutter));padding:22px var(--gutter) 30px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media (min-width:768px){.entry{margin:0;padding:40px 56px 48px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}}
+@media (max-width:559px){.entry .byline{flex-basis:100%;margin-bottom:2px}.entry .byline + .sep{display:none}}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px;font-size:14px;font-weight:500;color:var(--muted)}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--link-hover);text-decoration:underline}
+.breadcrumb .sep{color:#9A968B}
+.entry-header{margin:0 0 26px}
+.entry-header .pills{margin:0 0 14px}
+.entry-title{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.028em}
+@media (min-width:768px){.entry-title{font-size:40px}}
+.is-page .entry-header{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.entry .meta{margin-top:16px;font-size:14.5px}
+.byline{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700}
+.byline img{width:28px;height:28px;border-radius:8px}
+
+/* Article typography */
+.post-body{max-width:72ch;font-size:18px;line-height:1.7;color:var(--ink);overflow-wrap:break-word}
+@media (min-width:768px){.post-body{font-size:19px}}
+.post-body > :first-child{margin-top:0}
+.post-body p{margin:0 0 1.15em}
+.is-post .post-body > p:first-child{font-size:1.1em;line-height:1.6;color:var(--ink-2)}
+.post-body h2{margin:1.9em 0 .55em;font-size:1.42em;line-height:1.25}
+.post-body h3{margin:1.6em 0 .45em;font-size:1.15em;line-height:1.3}
+.post-body h4{margin:1.4em 0 .4em;font-size:1em}
+.post-body ul,.post-body ol{margin:0 0 1.2em;padding-left:1.35em}
+.post-body li{margin:.4em 0;padding-left:.15em}
+.post-body li::marker{color:var(--green);font-weight:700}
+.post-body b,.post-body strong{font-weight:700}
+.post-body a{font-weight:500}
+.post-body img{display:block;max-width:100%;height:auto;margin:1.3em auto !important;border-radius:12px !important}
+.post-body figure{margin:1.4em 0}
+.post-body figcaption,.post-body .tr-caption{font-size:.8em;color:var(--muted);text-align:center;margin-top:6px}
+.post-body blockquote{margin:1.6em 0;padding:6px 0 6px 20px;border-left:4px solid var(--yellow);font-size:1.06em;color:var(--ink-2)}
+.post-body blockquote p:last-child{margin-bottom:0}
+.post-body hr{height:1px;margin:2.2em 0;border:0;background:var(--line)}
+.post-body code{padding:.12em .35em;border-radius:6px;background:#F1EFE8;font-size:.88em}
+.post-body pre{overflow:auto;padding:16px;border-radius:12px;background:var(--navy);color:#E9ECF2;font-size:.85em;line-height:1.55}
+.post-body pre code{padding:0;background:none}
+.post-body iframe{max-width:100%;border:0}
+.post-body div[style*='padding-bottom:56.25%']{border-radius:14px;box-shadow:0 10px 28px rgba(21,26,38,.16);background:var(--navy)}
+.post-body h3 + ul{font-size:.86em !important;color:var(--muted)}
+.post-body h3 + ul a{font-weight:400}
+
+/* Tables */
+.table-scroll{margin:1.5em 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.post-body table{width:100%;border-collapse:collapse;font-size:.86em;line-height:1.5;background:#fff}
+.table-scroll table{margin:0}
+.post-body th,.post-body td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.post-body th{background:#F3F1EA;font-weight:700;white-space:nowrap}
+.post-body tr:last-child td{border-bottom:0}
+.post-body tbody tr:nth-child(even) td{background:#FBFAF7}
+
+/* The "Key numbers" box the articles use (inline-styled div; !important beats its inline style) */
+.post-body .key-numbers,.post-body div[style*='border:2px solid']{margin:1.8em 0 !important;padding:18px 22px !important;border:1px solid #EED98A !important;border-left:5px solid var(--yellow) !important;border-radius:14px !important;background:#FFFBEA !important}
+.post-body .key-numbers > p:first-child,.post-body div[style*='border:2px solid'] > p:first-child{margin:0 0 8px !important;font-size:.74em;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#6E5100}
+.post-body .key-numbers ul,.post-body div[style*='border:2px solid'] ul{margin:0 !important}
+.post-body .key-numbers li::marker,.post-body div[style*='border:2px solid'] li::marker{color:#C9A100}
+
+/* FAQ (h2 "FAQ" followed by <p><b>Question</b><br/>Answer</p>) */
+.post-body .faq-item{margin:0 0 12px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:.95em}
+.post-body .faq-item > b:first-child,.post-body .faq-item > strong:first-child{display:block;margin-bottom:6px;font-size:1.03em;line-height:1.4;color:var(--ink)}
+.post-body .faq-item > b:first-child + br,.post-body .faq-item > strong:first-child + br{display:none}
+
+/* ---------- Under the article ---------- */
+.watch-cta{display:flex;flex-direction:column;gap:16px;margin:36px 0 0;padding:22px;border-radius:18px;background:var(--navy);color:#fff;background-image:radial-gradient(circle at 100% 0,rgba(58,123,213,.35),transparent 55%)}
+.watch-cta-icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:var(--red);flex:none}
+.watch-cta-icon .icon{width:24px;height:24px}
+.watch-cta-copy{flex:1;min-width:0}
+.watch-cta-title{margin:0 0 4px;color:#fff;font-size:20px}
+.watch-cta-text{margin:0;color:var(--on-navy);font-size:15px;line-height:1.5}
+.watch-cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media (min-width:640px){.watch-cta{flex-direction:row;align-items:flex-start;gap:20px;padding:26px 28px}}
+
+.share{margin:32px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.share-title{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.share-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.share-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.share-btn:hover{border-color:var(--ink);color:var(--ink)}
+.share-btn .icon{width:16px;height:16px}
+.share-btn.is-done{border-color:var(--green);background:#E1F2E6;color:#1C6432}
+
+.about-box{display:flex;gap:16px;align-items:flex-start;margin:28px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.about-box img{width:56px;height:56px;border-radius:14px;flex:none}
+.about-box h2{margin:0 0 4px;font-size:17px}
+.about-box p{margin:0 0 8px;color:var(--ink-2);font-size:15px;line-height:1.55}
+.about-box .links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:600}
+
+.related{margin:40px 0 0}
+.related-title,.comments-title{margin:0 0 16px;font-size:22px}
+.related-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:560px){.related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mini-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;transition:box-shadow .2s ease,transform .2s ease}
+.mini-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);color:var(--ink)}
+.mini-card .card-thumb{aspect-ratio:16 / 9}
+.mini-card-body{padding:12px 14px 14px}
+.mini-card-title{display:-webkit-box;margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.35;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini-card-date{font-size:12.5px;color:var(--muted)}
+@media (max-width:559px){.mini-card{flex-direction:row;align-items:stretch}.mini-card .card-thumb{flex:0 0 128px;aspect-ratio:auto;min-height:78px}.mini-card .card-thumb img{position:absolute;top:0;left:0}.mini-card-body{display:flex;flex-direction:column;justify-content:center;padding:10px 12px}}
+
+.post-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:36px 0 0}
+@media (min-width:640px){.post-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.post-nav a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s ease}
+.post-nav a:hover{border-color:var(--ink);color:var(--ink)}
+.post-nav .dir{display:block;margin-bottom:4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.post-nav .ttl{display:block;font-size:15.5px;font-weight:700;line-height:1.35}
+.post-nav .older{text-align:right}
+@media (min-width:640px){.post-nav .older{grid-column:2}}
+
+/* ---------- Comments (Blogger's threaded comment markup) ---------- */
+.comments{margin:40px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.comments h3.title{margin:0 0 16px;font-size:22px}
+.comments .comment-thread ol{margin:0;padding:0;list-style:none}
+.comments .comment-thread li{margin:0}
+.comments .comment{margin:0 0 18px}
+.comments .avatar-image-container{float:left;width:36px;height:36px;margin-right:12px;border-radius:50%;overflow:hidden;background:#EFEDE6}
+.comments .avatar-image-container img{width:36px;height:36px;object-fit:cover}
+.comments .comment-block{margin-left:48px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.comments .comment-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:4px}
+.comments .comment-header .user,.comments .comment-header .user a{color:var(--ink);font-weight:700;font-style:normal;text-decoration:none}
+.comments .datetime,.comments .datetime a{font-size:12.5px;color:var(--muted);text-decoration:none}
+.comments .comment-content{margin:0;font-size:15.5px;line-height:1.6}
+.comments .comment-actions{display:flex;gap:14px;margin-top:6px;font-size:13px;font-weight:600}
+.comments .comment-replies{margin:12px 0 0 24px}
+@media (min-width:640px){.comments .comment-replies{margin-left:48px}}
+.comments .thread-toggle,.comments .thread-count{font-size:13px}
+.comments .continue a{display:inline-block;margin:6px 0 0 48px;font-size:14px;font-weight:600}
+.comments .comment-footer{margin:16px 0 0}
+.comments #comment-post-message,.comments .comment-form h4{margin:0 0 8px;font-size:17px}
+.comments #comment-editor{width:100%;min-height:90px;border:0}
+.comments .loadmore{display:none}
+
+/* ---------- Contact page form (ContactForm1) ---------- */
+.contact-section{display:none;margin:24px 0 0}
+.page-contact .contact-section{display:block}
+.contact-card{margin:0 calc(-1 * var(--gutter));padding:22px var(--gutter) 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+@media (min-width:768px){.contact-card{margin:0;padding:32px 56px 36px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}}
+.contact-card h2{margin:0 0 4px;font-size:22px}
+.contact-card .hint{margin:0 0 18px;color:var(--muted);font-size:15px}
+.contact-form .field{margin:0 0 14px}
+.contact-form label{display:block;margin:0 0 6px;font-size:14px;font-weight:700}
+.contact-form input[type='text'],.contact-form textarea{display:block;width:100%;max-width:560px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg);font-size:16px;line-height:1.4;transition:border-color .15s ease,background-color .15s ease}
+.contact-form textarea{min-height:150px;resize:vertical}
+.contact-form input[type='text']:focus,.contact-form textarea:focus{border-color:var(--blue);background:#fff;outline:3px solid rgba(58,123,213,.25);outline-offset:0}
+.contact-form .contact-form-button-submit{min-height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.contact-form .contact-form-button-submit:hover{background:#0B0E16}
+.contact-form-error-message,.contact-form-success-message{margin:10px 0 0;font-size:14px;font-weight:600}
+.contact-form-error-message{color:#A0150E}
+.contact-form-success-message{color:#1C6432}
+
+/* ---------- Sidebar ---------- */
+.sidebar{min-width:0}
+.sidebar .widget + .widget,.sidebar .search-card + .section{margin-top:20px}
+.side-card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.side-title{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.side-title::before{content:'';width:4px;height:14px;border-radius:2px;background:var(--yellow)}
+.search-card{margin-bottom:20px}
+.search-form{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;border:1px solid var(--line-2);border-radius:999px;background:#fff}
+.search-form:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,123,213,.2)}
+.search-form input{flex:1;min-width:0;height:40px;border:0;background:transparent;font-size:15px}
+.search-form input:focus{outline:none}
+.search-form button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer}
+.search-form button:hover{background:#0B0E16}
+
+/* About gadget (HTML1) */
+.about-card{text-align:left}
+.about-card .about-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.about-card .about-head img{width:56px !important;height:56px !important;border-radius:14px !important}
+.about-card .about-name{margin:0;font-size:18px;font-weight:800;line-height:1.2}
+.about-card .about-tag{margin:2px 0 0;font-size:13.5px;font-weight:600;color:var(--green-ink)}
+.about-card p{margin:0 0 14px;color:var(--ink-2);font-size:15px;line-height:1.55}
+.about-card .btn{width:100%}
+.about-card .about-series{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.about-card .about-series h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.about-card ul{margin:0;padding:0;list-style:none}
+.about-card li a{display:block;padding:6px 0;color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.about-card li a:hover{color:var(--link-hover)}
+.about-card .about-social{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:13.5px;font-weight:600}
+
+/* Popular posts */
+.popular-list{margin:0;padding:0;list-style:none;counter-reset:pop}
+.popular-list li{counter-increment:pop}
+.popular-list li + li{border-top:1px solid var(--line)}
+.popular-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;color:var(--ink);text-decoration:none}
+.popular-list li:first-child .popular-item{padding-top:0}
+.popular-list li:last-child .popular-item{padding-bottom:0}
+.popular-item:hover{color:var(--link-hover)}
+.popular-item::before{content:counter(pop);flex:none;width:24px;font-size:20px;font-weight:800;line-height:1.1;color:#9A968B}
+.popular-item img{width:84px;height:48px;flex:none;border-radius:8px;object-fit:cover;background:var(--navy)}
+.popular-title{font-size:14.5px;font-weight:700;line-height:1.35}
+
+/* Labels as series */
+.label-cloud{display:flex;flex-wrap:wrap;gap:8px}
+.label-cloud .pill{min-height:30px;padding:0 12px;font-size:13px}
+.label-cloud .count{margin-left:6px;opacity:.6;font-weight:600}
+
+/* Archive */
+.archive-list{margin:0;padding:0;list-style:none}
+.archive-list a{display:flex;justify-content:space-between;padding:7px 0;color:var(--ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.archive-list a:hover{color:var(--link-hover)}
+.archive-list .count{min-width:28px;padding:2px 8px;border-radius:999px;background:#EFEDE6;color:var(--muted);font-size:12px;text-align:center}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--navy);color:var(--on-navy);font-size:15px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:44px;padding-bottom:32px}
+@media (min-width:640px){.footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.footer-top{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}}
+.footer-brand .brand-link{margin-bottom:12px}
+.footer-brand p{margin:0;max-width:40ch;line-height:1.6}
+.footer-brand .btn{margin-top:16px}
+.footer-col h2{margin:0 0 12px;color:#fff;font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.footer-col ul{margin:0;padding:0;list-style:none}
+.footer-col li{margin:0 0 8px}
+.site-footer a{color:#E6E9F0;text-decoration:none}
+.site-footer a:hover{color:var(--yellow);text-decoration:underline}
+.footer-bottom{display:flex;flex-direction:column;gap:8px;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--navy-line);font-size:13.5px;color:#A9B0BF}
+.footer-bottom p{margin:0}
+.footer-bottom .small-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.footer-bottom .small-links .widget{display:inline}
+@media (min-width:768px){.footer-bottom{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}}
+
+/* ---------- 404 ---------- */
+.not-found{padding:40px 22px;text-align:center}
+.not-found .code{margin:0;font-size:64px;font-weight:800;line-height:1;color:var(--yellow);-webkit-text-stroke:2px var(--navy)}
+.not-found h1{margin:12px 0 8px;font-size:28px}
+.not-found p{margin:0 auto 20px;max-width:46ch;color:var(--muted)}
+
+/* ---------- Motion and print ---------- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media print{.site-header,.sidebar,.site-footer,.share,.watch-cta,.related,.post-nav,.comments,.contact-section{display:none !important}.entry{border:0;box-shadow:none;padding:0}body{background:#fff}}
+
+/* Preview-only view switcher */
+.preview-switch{position:fixed;right:12px;bottom:12px;z-index:300;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(21,26,38,.92);box-shadow:0 6px 20px rgba(0,0,0,.3);font:600 12px/1 Inter,system-ui,sans-serif}
+.preview-switch a{padding:8px 10px;border-radius:999px;color:#fff;text-decoration:none}
+.preview-switch a[aria-current]{background:#FFD43B;color:#151A26}
+.clean .preview-switch{display:none}
+</style>
+</head>
+<body>
+<template id="view-home" data-body-class="is-home is-list" data-title="Peel the Stack: Tech and Money, Explained"><header class='site-header' id='site-header'>
+    <div class='wrap bar'>
+      <div class="brand section" id="header"><div class="widget Header" id="Header1">
+<a class="brand-link" href="preview.html?view=home" rel="home"><img alt="" class="brand-logo" height="42" src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" width="42">
+<span class="brand-text"><span class="brand-name">Peel the Stack</span><span class="brand-tagline">Tech, AI and money, one layer at a time</span></span></a></div></div>
+
+      <nav aria-label='Main' class='site-nav' id='site-nav'>
+        <div class="nav-section section" id="nav"><div class="widget PageList" id="PageList1"><ul class="nav-list"><li><a href="preview.html?view=home" aria-current="page">Home</a></li><li><a href="preview.html?view=about">About</a></li><li><a href="preview.html?view=page">Contact</a></li><li><a href="preview.html?view=about">Privacy Policy</a></li><li><a href="preview.html?view=about">Disclaimer</a></li></ul></div></div>
+      </nav>
+
+      <a class='btn btn-red btn-subscribe' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>
+        <svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M8 5.5v13l10.5-6.5z'></p></svg>
+        <span class='label'>Subscribe<span class='label-long'> on YouTube</span></span>
+      </a>
+      <button aria-controls='site-nav' aria-expanded='false' aria-label='Open menu' class='nav-toggle' type='button'>
+        <svg aria-hidden='true' class='icon icon-stroke icon-open' viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'></p></svg>
+        <svg aria-hidden='true' class='icon icon-stroke icon-close' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'></p></svg>
+      </button>
+    </div>
+  </header><div class="wrap layout"><main class="main" id="main" tabindex="-1"><section aria-labelledby='home-title' class='home-intro'>
+          <p class='eyebrow'>The Peel the Stack blog</p>
+          <h1 class='home-title' id='home-title'>Tech, AI and money, <span class='hl'>one layer at a time</span></h1>
+          <p class='home-lede'>How the companies, gadgets and money you deal with every day really work, with sourced numbers in plain English. Every article goes with one of our videos.</p>
+          <ul aria-label='Browse by series' class='chips'>
+            <li><a class='chip chip-money' href='preview.html?view=home'><span aria-hidden='true' class='dot'></span>How It Actually Makes Money</a></li>
+            <li><a class='chip chip-ai' href='preview.html?view=home'><span aria-hidden='true' class='dot'></span>AI Unmasked</a></li>
+            <li><a class='chip chip-dark' href='preview.html?view=home'><span aria-hidden='true' class='dot'></span>Dark Files</a></li>
+            <li><a class='chip chip-game' href='preview.html?view=home'><span aria-hidden='true' class='dot'></span>Game Money</a></li>
+            <li><a class='chip chip-net' href='preview.html?view=home'><span aria-hidden='true' class='dot'></span>Internet Breakdowns</a></li>
+          </ul>
+        </section>
+<div class="posts-section section" id="main-posts"><div class="widget Blog" id="Blog1"><div class="post-list">
+<article class="card card-featured" data-post-id="costco">
+<div class="card-thumb"><span class="badge-latest">Latest</span><img decoding="async" alt="How Costco Actually Makes Money (It&#x27;s Not the Groceries)" src="https://img.youtube.com/vi/kMUG9pfnuKk/maxresdefault.jpg" fetchpriority="high" width="1200" height="675"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="Business" href="preview.html?view=home" rel="tag">Business</a><a class="pill" data-label="Costco" href="preview.html?view=home" rel="tag">Costco</a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home" rel="tag">How It Actually Makes Money</a></div><h2 class="card-title"><a href="preview.html?view=post">How Costco Actually Makes Money (It&#x27;s Not the Groceries)</a></h2>
+<p class="card-snippet">The cheapest thing in a Costco warehouse, a $1.50 hot dog that hasn&#x27;t changed price since 1985, explains the whole business better than anything on its shelves. Here&#x27;s why.</p>
+<div class="meta"><time>Nov 21, 2026</time><span class="rt">4 min read</span></div></div></article>
+<h2 class="section-heading">More explainers</h2>
+<article class="card" data-post-id="ai-bubble">
+<div class="card-thumb"><img decoding="async" alt="Is AI a Bubble? How AI Companies Make (and Lose) Money" src="https://img.youtube.com/vi/-fDkJTlkd8E/maxresdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="AI" href="preview.html?view=home" rel="tag">AI</a><a class="pill" data-label="AI Unmasked" href="preview.html?view=home" rel="tag">AI Unmasked</a><a class="pill" data-label="Business" href="preview.html?view=home" rel="tag">Business</a></div><h3 class="card-title"><a href="preview.html?view=post">Is AI a Bubble? How AI Companies Make (and Lose) Money</a></h3>
+<p class="card-snippet">In the second quarter of 2026, ChatGPT&#x27;s maker reportedly took in about $6.7 billion and lost about $12.3 billion running its business. Investors kept lining up to give...</p>
+<div class="meta"><time>Nov 20, 2026</time><span class="rt">5 min read</span></div></div></article><article class="card" data-post-id="nvidia">
+<div class="card-thumb"><img decoding="async" alt="How Does Nvidia Make Money? And Why Some Investors Are Worried" src="https://img.youtube.com/vi/1lvcTpFsj8U/maxresdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="AI" href="preview.html?view=home" rel="tag">AI</a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home" rel="tag">How It Actually Makes Money</a><a class="pill" data-label="Nvidia" href="preview.html?view=home" rel="tag">Nvidia</a></div><h3 class="card-title"><a href="preview.html?view=post">How Does Nvidia Make Money? And Why Some Investors Are Worried</a></h3>
+<p class="card-snippet">In the three months to late October 2026, Nvidia kept $65.3 billion as profit. In one recent quarter, about half of its sales came from just three customers, and it...</p>
+<div class="meta"><time>Nov 19, 2026</time><span class="rt">6 min read</span></div></div></article><article class="card" data-post-id="dark-file-02">
+<div class="card-thumb"><img decoding="async" alt="The $25 Million Deepfake Video Call Scam: What Happened at Arup" src="https://img.youtube.com/vi/AQY9atHY6IE/hqdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="Dark Files" href="preview.html?view=home" rel="tag">Dark Files</a><a class="pill" data-label="Deepfakes" href="preview.html?view=home" rel="tag">Deepfakes</a><a class="pill" data-label="Scams" href="preview.html?view=home" rel="tag">Scams</a></div><h3 class="card-title"><a href="preview.html?view=post">The $25 Million Deepfake Video Call Scam: What Happened at Arup</a></h3>
+<p class="card-snippet">Every face on the video call looked right and every voice sounded right. The finance chief and the colleagues were all fake, and the one real person on the call sent...</p>
+<div class="meta"><time>Nov 18, 2026</time><span class="rt">4 min read</span></div></div></article><article class="card" data-post-id="airlines-credit-cards">
+<div class="card-thumb"><img decoding="async" alt="How Airlines Make Money From Credit Cards (Sometimes More Than Flying)" src="https://img.youtube.com/vi/wt1iRTjoM-U/maxresdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="Airlines" href="preview.html?view=home" rel="tag">Airlines</a><a class="pill" data-label="Credit Cards" href="preview.html?view=home" rel="tag">Credit Cards</a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home" rel="tag">How It Actually Makes Money</a></div><h3 class="card-title"><a href="preview.html?view=post">How Airlines Make Money From Credit Cards (Sometimes More Than Flying)</a></h3>
+<p class="card-snippet">American Express paid Delta Air Lines about $8.2 billion in 2025. Delta&#x27;s operating profit for the whole year, everything left after running an airline, was about $5.8...</p>
+<div class="meta"><time>Nov 17, 2026</time><span class="rt">6 min read</span></div></div></article><article class="card" data-post-id="short-gta6-price">
+<div class="card-thumb"><img decoding="async" alt="How Much Is GTA 6? Why $80 Is Cheaper Than GTA 5 Was" src="https://img.youtube.com/vi/JPlLVXjnP98/hqdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="GTA 6" href="preview.html?view=home" rel="tag">GTA 6</a><a class="pill" data-label="Game Money" href="preview.html?view=home" rel="tag">Game Money</a><a class="pill" data-label="Gaming" href="preview.html?view=home" rel="tag">Gaming</a></div><h3 class="card-title"><a href="preview.html?view=post">How Much Is GTA 6? Why $80 Is Cheaper Than GTA 5 Was</a></h3>
+<p class="card-snippet">On its first day, GTA 6 brought in an estimated $1.8 billion, more than the film The Odyssey had made in its whole box-office run. And the copy you buy in a store...</p>
+<div class="meta"><time>Nov 16, 2026</time><span class="rt">4 min read</span></div></div></article><article class="card" data-post-id="internet-outage">
+<div class="card-thumb"><img decoding="async" alt="Why Can One Outage Take Down Half the Internet?" src="https://img.youtube.com/vi/SRuIAOAHO3E/maxresdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="Cloud" href="preview.html?view=home" rel="tag">Cloud</a><a class="pill" data-label="Internet Breakdowns" href="preview.html?view=home" rel="tag">Internet Breakdowns</a><a class="pill" data-label="Outages" href="preview.html?view=home" rel="tag">Outages</a></div><h3 class="card-title"><a href="preview.html?view=post">Why Can One Outage Take Down Half the Internet?</a></h3>
+<p class="card-snippet">In October 2025, one empty entry in Amazon&#x27;s internal phone book for a single database service left apps, banks and games around the world struggling for about 15 hours....</p>
+<div class="meta"><time>Nov 15, 2026</time><span class="rt">5 min read</span></div></div></article><article class="card" data-post-id="chatgpt-next-word">
+<div class="card-thumb"><img decoding="async" alt="How Does ChatGPT Work? It Doesn&#x27;t Look Anything Up. It Guesses." src="https://img.youtube.com/vi/Nf1P2onTbBI/maxresdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="AI Unmasked" href="preview.html?view=home" rel="tag">AI Unmasked</a><a class="pill" data-label="ChatGPT" href="preview.html?view=home" rel="tag">ChatGPT</a><a class="pill" data-label="How AI Works" href="preview.html?view=home" rel="tag">How AI Works</a></div><h3 class="card-title"><a href="preview.html?view=post">How Does ChatGPT Work? It Doesn&#x27;t Look Anything Up. It Guesses.</a></h3>
+<p class="card-snippet">GPT-3 had 175 billion adjustable numbers inside it. Turn one per second and you&#x27;d still be turning them more than 5,000 years later, and nowhere among them is a list of...</p>
+<div class="meta"><time>Nov 14, 2026</time><span class="rt">5 min read</span></div></div></article><article class="card" data-post-id="ai-water-power">
+<div class="card-thumb"><img decoding="async" alt="How Much Water Does AI Use? One Prompt vs. One Data Center" src="https://img.youtube.com/vi/zOnnGjTMiBM/maxresdefault.jpg" loading="lazy" width="640" height="360"></div>
+<div class="card-body"><div class="pills"><a class="pill" data-label="AI" href="preview.html?view=home" rel="tag">AI</a><a class="pill" data-label="AI Unmasked" href="preview.html?view=home" rel="tag">AI Unmasked</a><a class="pill" data-label="Energy" href="preview.html?view=home" rel="tag">Energy</a></div><h3 class="card-title"><a href="preview.html?view=post">How Much Water Does AI Use? One Prompt vs. One Data Center</a></h3>
+<p class="card-snippet">Google measured a typical Gemini text prompt at about five drops of water. In The Dalles, Oregon, Google&#x27;s data centers used about 355 million gallons in 2021, 29% of...</p>
+<div class="meta"><time>Nov 13, 2026</time><span class="rt">5 min read</span></div></div></article>
+</div><nav aria-label="More articles" class="list-pager"><a class="btn btn-ghost older" href="#">Older articles &#8594;</a></nav></div></div></main><aside aria-label="Sidebar" class="sidebar"><div class='side-card search-card'>
+        <form class='search-form' action='#' method='get' role='search'>
+          <label class='visually-hidden' for='site-search'>Search the blog</label>
+          <input id='site-search' name='q' placeholder='Search explainers' type='search'/>
+          <button aria-label='Search' type='submit'><svg aria-hidden='true' class='icon icon-stroke' viewBox='0 0 24 24'><circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'></p></svg></button>
+        </form>
+      </div>
+<div class="sidebar-section section" id="sidebar">
+<div class="widget HTML" id="HTML1"><div class="side-card about-card"><h2 class="visually-hidden">About Peel the Stack</h2><div class="about-head"><img src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" alt="Peel the Stack logo" width="56" height="56" loading="lazy"><div><p class="about-name">Peel the Stack</p><p class="about-tag">Tech, AI and money, one layer at a time</p></div></div>
+<p>How the companies and gadgets you use really work and make their money, with sourced numbers, in plain English.</p>
+<a class="btn btn-red" href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1" rel="noopener" target="_blank">&#9654; Subscribe on YouTube</a>
+<div class="about-series"><h3>Video series</h3><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLVw7_nR7mHd0">How It Actually Makes Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLGLhgUHZOCSw">Is It Worth It? Tech Buying Decisions</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLSzIIjNwKnPY">AI, Unmasked</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLQ1NWZ1mcDv8">Dark Files</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLXOxdcF20SIg">Game Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLVkeyeMlgYBM">Internet Breakdowns</a></li>
+</ul></div>
+<p class="about-social"><a href="https://www.instagram.com/peelthestack">Instagram</a><a href="https://www.facebook.com/peelthestack">Facebook</a><a href="https://www.youtube.com/@PeeltheStackHindi">&#2361;&#2367;&#2306;&#2342;&#2368; (Hindi)</a></p></div></div>
+<div class="widget PopularPosts" id="PopularPosts1"><div class="side-card"><h2 class="side-title">Popular explainers</h2><ol class="popular-list"><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/kMUG9pfnuKk/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Costco Actually Makes Money (It&#x27;s Not the Groceries)</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/AQY9atHY6IE/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">The $25 Million Deepfake Video Call Scam: What Happened at Arup</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/-fDkJTlkd8E/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">Is AI a Bubble? How AI Companies Make (and Lose) Money</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/JPlLVXjnP98/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Much Is GTA 6? Why $80 Is Cheaper Than GTA 5 Was</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/1lvcTpFsj8U/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Does Nvidia Make Money? And Why Some Investors Are Worried</span></a></li></ol></div></div>
+<div class="widget Label" id="Label1"><div class="side-card"><h2 class="side-title">Series and topics</h2><div class="label-cloud"><a class="pill" data-label="AI Unmasked" href="preview.html?view=home">AI Unmasked<span class="count">5</span></a><a class="pill" data-label="AI" href="preview.html?view=home">AI<span class="count">4</span></a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home">How It Actually Makes Money<span class="count">4</span></a><a class="pill" data-label="Business" href="preview.html?view=home">Business<span class="count">3</span></a><a class="pill" data-label="Dark Files" href="preview.html?view=home">Dark Files<span class="count">3</span></a><a class="pill" data-label="Cybersecurity" href="preview.html?view=home">Cybersecurity<span class="count">2</span></a><a class="pill" data-label="Internet Breakdowns" href="preview.html?view=home">Internet Breakdowns<span class="count">2</span></a><a class="pill" data-label="Outages" href="preview.html?view=home">Outages<span class="count">2</span></a><a class="pill" data-label="AI Security" href="preview.html?view=home">AI Security<span class="count">1</span></a><a class="pill" data-label="Airlines" href="preview.html?view=home">Airlines<span class="count">1</span></a><a class="pill" data-label="ChatGPT" href="preview.html?view=home">ChatGPT<span class="count">1</span></a><a class="pill" data-label="Cloud" href="preview.html?view=home">Cloud<span class="count">1</span></a><a class="pill" data-label="Consumer Rights" href="preview.html?view=home">Consumer Rights<span class="count">1</span></a><a class="pill" data-label="Costco" href="preview.html?view=home">Costco<span class="count">1</span></a><a class="pill" data-label="Credit Cards" href="preview.html?view=home">Credit Cards<span class="count">1</span></a><a class="pill" data-label="Crypto" href="preview.html?view=home">Crypto<span class="count">1</span></a><a class="pill" data-label="Deepfakes" href="preview.html?view=home">Deepfakes<span class="count">1</span></a><a class="pill" data-label="Energy" href="preview.html?view=home">Energy<span class="count">1</span></a><a class="pill" data-label="GTA 6" href="preview.html?view=home">GTA 6<span class="count">1</span></a><a class="pill" data-label="Game Money" href="preview.html?view=home">Game Money<span class="count">1</span></a><a class="pill" data-label="Gaming" href="preview.html?view=home">Gaming<span class="count">1</span></a><a class="pill" data-label="Gas Prices" href="preview.html?view=home">Gas Prices<span class="count">1</span></a><a class="pill" data-label="Google" href="preview.html?view=home">Google<span class="count">1</span></a><a class="pill" data-label="How AI Works" href="preview.html?view=home">How AI Works<span class="count">1</span></a><a class="pill" data-label="Nvidia" href="preview.html?view=home">Nvidia<span class="count">1</span></a><a class="pill" data-label="Prompt Injection" href="preview.html?view=home">Prompt Injection<span class="count">1</span></a><a class="pill" data-label="Scams" href="preview.html?view=home">Scams<span class="count">1</span></a><a class="pill" data-label="Search" href="preview.html?view=home">Search<span class="count">1</span></a></div></div></div>
+<div class="widget BlogArchive" id="BlogArchive1"><div class="side-card"><h2 class="side-title">Archive</h2><ul class="archive-list"><li><a href="#"><span>November 2026</span><span class="count">15</span></a></li></ul></div></div>
+</div></aside></div><footer class='site-footer'>
+    <div class='wrap footer-top'>
+      <div class='footer-brand'>
+        <a class='brand-link' href='preview.html?view=home'>
+          <img alt='' class='brand-logo' height='42' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='42'/>
+          <span class='brand-text'><span class='brand-name'>Peel the Stack</span></span>
+        </a>
+        <p>Tech, AI and money, one layer at a time. Researched explainers with sourced numbers, written for readers in the US, the UK and everywhere else, each paired with a video.</p>
+        <a class='btn btn-red' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe on YouTube</a>
+      </div>
+      <nav aria-labelledby='footer-series' class='footer-col'>
+        <h2 id='footer-series'>Series</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>How It Actually Makes Money</a></li>
+          <li><a href='preview.html?view=home'>AI Unmasked</a></li>
+          <li><a href='preview.html?view=home'>Dark Files</a></li>
+          <li><a href='preview.html?view=home'>Game Money</a></li>
+          <li><a href='preview.html?view=home'>Internet Breakdowns</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-site' class='footer-col'>
+        <h2 id='footer-site'>The site</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>About</a></li>
+          <li><a href='preview.html?view=page'>Contact</a></li>
+          <li><a href='preview.html?view=home'>Privacy Policy</a></li>
+          <li><a href='preview.html?view=home'>Disclaimer</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-follow' class='footer-col'>
+        <h2 id='footer-follow'>Watch and follow</h2>
+        <ul>
+          <li><a href='https://www.youtube.com/@PeeltheStack' rel='noopener' target='_blank'>YouTube</a></li>
+          <li><a href='https://www.youtube.com/@PeeltheStackHindi' rel='noopener' target='_blank'>YouTube in Hindi</a></li>
+          <li><a href='https://www.instagram.com/peelthestack' rel='noopener' target='_blank'>Instagram</a></li>
+          <li><a href='https://www.facebook.com/peelthestack' rel='noopener' target='_blank'>Facebook</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class='wrap footer-bottom'>
+      <p>As an Amazon Associate we earn from qualifying purchases.</p>
+      <div class='small-links'>
+        <span>&#169; 2026 Peel the Stack</span>
+        <span>Powered by <a href="https://www.blogger.com" rel="nofollow noopener" target="_blank">Blogger</a></span><a href="https://www.blogger.com/go/report-abuse" rel="noopener nofollow" target="_blank">Report abuse</a>
+      </div>
+    </div>
+  </footer></template><template id="view-post" data-body-class="is-post" data-title="How Costco Actually Makes Money (It&#x27;s Not the Groceries) | Peel the Stack"><header class='site-header' id='site-header'>
+    <div class='wrap bar'>
+      <div class="brand section" id="header"><div class="widget Header" id="Header1">
+<a class="brand-link" href="preview.html?view=home" rel="home"><img alt="" class="brand-logo" height="42" src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" width="42">
+<span class="brand-text"><span class="brand-name">Peel the Stack</span><span class="brand-tagline">Tech, AI and money, one layer at a time</span></span></a></div></div>
+
+      <nav aria-label='Main' class='site-nav' id='site-nav'>
+        <div class="nav-section section" id="nav"><div class="widget PageList" id="PageList1"><ul class="nav-list"><li><a href="preview.html?view=home">Home</a></li><li><a href="preview.html?view=about">About</a></li><li><a href="preview.html?view=page">Contact</a></li><li><a href="preview.html?view=about">Privacy Policy</a></li><li><a href="preview.html?view=about">Disclaimer</a></li></ul></div></div>
+      </nav>
+
+      <a class='btn btn-red btn-subscribe' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>
+        <svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M8 5.5v13l10.5-6.5z'></p></svg>
+        <span class='label'>Subscribe<span class='label-long'> on YouTube</span></span>
+      </a>
+      <button aria-controls='site-nav' aria-expanded='false' aria-label='Open menu' class='nav-toggle' type='button'>
+        <svg aria-hidden='true' class='icon icon-stroke icon-open' viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'></p></svg>
+        <svg aria-hidden='true' class='icon icon-stroke icon-close' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'></p></svg>
+      </button>
+    </div>
+  </header><div class="wrap layout"><main class="main" id="main" tabindex="-1"><div class="posts-section section" id="main-posts"><div class="widget Blog" id="Blog1">
+<article class="entry" id="post-1"><nav aria-label="Breadcrumb" class="breadcrumb"><a href="preview.html?view=home">Home</a><span aria-hidden="true" class="sep">&#8250;</span><a class="crumb-label" href="preview.html?view=home">Business</a></nav>
+<header class="entry-header"><div class="pills"><a class="pill" data-label="Business" href="preview.html?view=home" rel="tag">Business</a><a class="pill" data-label="Costco" href="preview.html?view=home" rel="tag">Costco</a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home" rel="tag">How It Actually Makes Money</a></div><h1 class="entry-title">How Costco Actually Makes Money (It&#x27;s Not the Groceries)</h1>
+<div class="meta"><span class="byline"><img alt="" height="28" src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s56-c-k-c0x00ffffff-no-rj" width="28">Peel the Stack</span><span aria-hidden="true" class="sep">&#183;</span><time>November 21, 2026</time><span class="rt" data-rt-self="true"></span></div></header>
+<div class="post-body entry-content"><p>The cheapest thing in a Costco warehouse, a $1.50 hot dog that hasn't changed price since 1985, explains the whole business better than anything on its shelves. Here's why.</p>
+<img src="https://img.youtube.com/vi/kMUG9pfnuKk/maxresdefault.jpg" alt="Costco makes $5.9 billion a year from membership cards" style="width:100%;border-radius:8px;margin:0.5em 0">
+<p><b>Short answer:</b> Costco makes about half of its operating profit from membership fees, not from the goods on its shelves. In fiscal 2026 it earned about <b>$11.7 billion</b> in operating income, and <b>$5.9 billion</b> of that came from the fees members pay just to get in. On everything it actually sells, Costco keeps roughly <b>two cents per dollar</b>.</p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5em 0"><iframe src="https://www.youtube.com/embed/kMUG9pfnuKk" title="How Costco Actually Makes Money" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>
+
+<div style="border:2px solid #e2e2e2;border-radius:10px;padding:12px 18px;margin:1.2em 0;background:#fafafa">
+<p style="margin:0 0 6px"><b>Key numbers (fiscal 2026)</b></p>
+<ul style="margin:0;padding-left:20px">
+<li>Sales: <b>$297.2 billion</b> across 939 warehouses</li>
+<li>Membership fees: <b>$5.9 billion</b>, about half of operating income</li>
+<li>Paid members: <b>84.1 million</b>; renewal rate <b>92.3%</b> in the US and Canada</li>
+<li>Items per warehouse: <b>fewer than 4,000</b></li>
+</ul></div>
+
+<h2>The numbers, from Costco's own report</h2>
+<p>In the 52 weeks to August 30, 2026, Costco sold <b>$297.2 billion</b> of goods across <b>939 warehouses</b>. Its gross margin, what it keeps after paying for those goods, was only about <b>11%</b>. After running the warehouses, paying 355,000 employees and everything else, operating income came to $11.7 billion.</p>
+<p>Membership fees brought in <b>$5.9 billion</b>, up about 11% from the year before. Because a membership costs Costco almost nothing to deliver, analysts usually treat that fee as close to pure profit. Take it out, and the profit on the goods themselves is about $5.8 billion on $297 billion of sales: <b>about 1.9 cents per dollar</b>. That's why the prices feel so low. (That last figure is our arithmetic on Costco's numbers, a common simplification, not a figure Costco reports.)</p>
+
+<h2>Trick one: sell fewer things, in enormous amounts</h2>
+<p>A Costco warehouse carries <b>fewer than 4,000 items</b>. A Walmart supercenter is often reported to carry well over 100,000. With so few items, Costco buys each one in huge volume, and suppliers cut their price to win the order. Many reports say Costco caps its markup at around 14% on branded goods and 15% on its own Kirkland Signature brand; Costco itself doesn't publish that rule, but its report calls Kirkland "a growing portion" of sales.</p>
+
+<h2>Trick two: sell the goods before paying for them</h2>
+<p>At the end of fiscal 2026, Costco held about <b>$19.3 billion</b> of inventory but owed its suppliers about <b>$22.6 billion</b>. Its annual report says it "often" sells inventory before it has to pay for it. In effect, suppliers help pay for the shelves, and Costco gets to use that cash in between.</p>
+
+<h2>The real product is the card</h2>
+<p>A basic Gold Star membership in the US costs <b>$65 a year</b> and an Executive membership <b>$130</b> (both raised in September 2024, the first increase since 2017). Costco has <b>84.1 million paid members</b>, and 42.3 million of them hold the Executive card. Executive members account for about <b>three quarters</b> of Costco's sales.</p>
+<p>The fee only works if people keep paying it, and they do: <b>92.3%</b> of members in the US and Canada renew each year (89.8% worldwide). That makes the fee income predictable, and it's why investors watch the renewal rate more closely than almost any other number.</p>
+<p>The fee also changes how you shop. Once you've paid to get in, you want your money's worth, a well-known behavioural effect called the sunk cost effect. Costco doesn't need to squeeze you on each item; it needs you to come back and renew.</p>
+
+<h2>Why the $1.50 hot dog explains everything</h2>
+<p>The hot dog and soda combo has cost <b>$1.50 since 1985</b>, and CEO Ron Vachris said in March 2026 the price won't change "as long as I'm around." A former CEO once recalled telling co-founder Jim Sinegal the company was losing money on it. It doesn't matter: the hot dog is a promise that the membership is worth it. The same logic explains the famously cheap rotisserie chicken, which reports estimate loses tens of millions a year while pulling shoppers to the back of the store.</p>
+
+<h2>What it means for you</h2>
+<ul>
+<li>If you shop at Costco only a few times a year, check whether you buy enough to cover the $65 fee; the low prices are the point of the membership, not a bonus.</li>
+<li>The Executive card's 2% reward (capped at $1,250 a year) pays for its extra $65 once you spend about $3,250 a year there.</li>
+<li>Low markups mean Costco's prices are usually low on what it stocks, but the small range means you'll still shop elsewhere for most brands.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><b>How much of Costco's profit comes from memberships?</b><br>About half. In fiscal 2026, membership fees were $5.9 billion of Costco's $11.7 billion operating income.</p>
+<p><b>Does Costco make money on the $1.50 hot dog?</b><br>A former CEO recalled telling co-founder Jim Sinegal the company was losing money on it. Costco keeps the price anyway, as a promise that membership is worth it.</p>
+<p><b>Why are Costco's prices so low?</b><br>It carries fewer than 4,000 items, buys each in huge volume, keeps a gross margin of about 11%, and earns its real profit from the membership fee instead of markups.</p>
+
+<p>This article goes with our video <a href="https://youtu.be/kMUG9pfnuKk">How Costco Actually Makes Money</a>, part of the series <a href="https://www.youtube.com/playlist?list=PLVw7_nR7mHd0">How It Actually Makes Money</a>. For more businesses explained, <a href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1">subscribe to Peel the Stack on YouTube</a>.</p>
+
+<h3>Sources</h3>
+<ul style="font-size:0.9em">
+<li>Costco fiscal 2026 results (8-K, 24 Sept 2026): <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm">sec.gov</a></li>
+<li>Costco fiscal 2026 Form 10-K (7 Oct 2026): members, renewal rates, inventory, payables, item count: <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm">sec.gov</a></li>
+<li>Membership fee rise, Sept 2024: <a href="https://www.nbcchicago.com/news/business/money-report/costco-hikes-membership-fee-for-the-first-time-since-2017/3485783/">NBC Chicago</a></li>
+<li>Hot dog price and CEO quote: <a href="https://fortune.com/2026/03/21/costco-hot-dog-price-1-50-ceo-confirms/">Fortune</a></li>
+<li>Walmart item counts (reported): <a href="https://fortune.com/2016/04/13/walmart-amazon-channel-advisor/">Fortune</a>; markup caps (reported): <a href="https://retailwire.com/discussion/why-havent-retailers-replicated-kirklands-success/">RetailWire</a></li>
+<li>Executive reward cap: <a href="https://www.costco.com/executive-rewards.html">Costco</a>; rotisserie chicken estimate: <a href="https://money.com/costco-rotisserie-chickens-cheap/">Money</a></li>
+</ul>
+</div>
+<aside aria-labelledby='watch-cta-title' class='watch-cta'>
+                  <span aria-hidden='true' class='watch-cta-icon'><svg class='icon' viewBox='0 0 24 24'><path d='M8 5.5v13l10.5-6.5z'></p></svg></span>
+                  <div class='watch-cta-copy'>
+                    <h2 class='watch-cta-title' id='watch-cta-title'>Get the video explainers</h2>
+                    <p class='watch-cta-text'>New explainers on tech, AI and money every week on YouTube.</p>
+                    <div class='watch-cta-actions'>
+                      <a class='btn btn-red watch-cta-link' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe on YouTube</a>
+                      <a class='btn btn-ghost-dark watch-cta-sub' hidden='hidden' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe</a>
+                    </div>
+                  </div>
+                </aside><section aria-label='Share this article' class='share' data-title="How Costco Actually Makes Money (It&#x27;s Not the Groceries)" data-url="https://peelthestack.blogspot.com/2026/11/how-costco-actually-makes-money-its-not.html">
+                  <p class='share-title'>Share this explainer</p>
+                  <ul class='share-list'>
+                    <li><a class='share-btn' data-share='x' href='#' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z'></p></svg>X</a></li>
+                    <li><a class='share-btn' data-share='facebook' href='#' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z'></p></svg>Facebook</a></li>
+                    <li><a class='share-btn' data-share='linkedin' href='#' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z'></p></svg>LinkedIn</a></li>
+                    <li><a class='share-btn' data-share='whatsapp' href='#' rel='noopener nofollow' target='_blank'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.2A9.5 9.5 0 1 0 12 2.5zm5.3 13.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z'></p></svg>WhatsApp</a></li>
+                    <li><button class='share-btn' data-copy='true' type='button'><svg aria-hidden='true' class='icon icon-stroke' viewBox='0 0 24 24'><path d='M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1'></p></svg><span class='share-label'>Copy link</span></button></li>
+                  </ul>
+                </section><aside aria-labelledby='about-box-title' class='about-box'>
+                  <img alt='' height='56' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='56'/>
+                  <div>
+                    <h2 id='about-box-title'>About Peel the Stack</h2>
+                    <p>We explain tech, AI and money one layer at a time: how the companies and gadgets you use really work and make their money, with sourced numbers in plain English. Each article goes with a video on our YouTube channel.</p>
+                    <div class='links'>
+                      <a href='preview.html?view=home'>About us</a>
+                      <a href='https://www.youtube.com/@PeeltheStack' rel='noopener' target='_blank'>YouTube channel</a>
+                      <a href='preview.html?view=page'>Contact</a>
+                    </div>
+                  </div>
+                </aside>
+<section aria-labelledby="related-title" class="related"><h2 class="related-title" id="related-title">Keep reading</h2><div class="related-grid"><a class="mini-card" href="preview.html?view=post"><span class="card-thumb"><img alt="" loading="lazy" src="https://img.youtube.com/vi/wt1iRTjoM-U/mqdefault.jpg" width="480" height="270"></span>
+<span class="mini-card-body"><span class="mini-card-title">How Airlines Make Money From Credit Cards (Sometimes More Than Flying)</span><span class="mini-card-date">Nov 17, 2026</span></span></a><a class="mini-card" href="preview.html?view=post"><span class="card-thumb"><img alt="" loading="lazy" src="https://img.youtube.com/vi/1lvcTpFsj8U/mqdefault.jpg" width="480" height="270"></span>
+<span class="mini-card-body"><span class="mini-card-title">How Does Nvidia Make Money? And Why Some Investors Are Worried</span><span class="mini-card-date">Nov 19, 2026</span></span></a><a class="mini-card" href="preview.html?view=post"><span class="card-thumb"><img alt="" loading="lazy" src="https://img.youtube.com/vi/SRuIAOAHO3E/mqdefault.jpg" width="480" height="270"></span>
+<span class="mini-card-body"><span class="mini-card-title">Why Can One Outage Take Down Half the Internet?</span><span class="mini-card-date">Nov 15, 2026</span></span></a></div></section>
+<nav aria-label="Newer and older articles" class="post-nav"><a class="older" href="preview.html?view=post"><span class="dir">Older &#8594;</span><span class="ttl">Is AI a Bubble? How AI Companies Make (and Lose) Money</span></a></nav>
+<section class="comments threaded" id="comments"><h3 class="title">Comments</h3><div class="comments-content"><div id="comment-holder"><div class="comment-thread"><ol>
+<li class="comment"><div class="avatar-image-container"><img alt="" src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s72-c-k-c0x00ffffff-no-rj"></div><div class="comment-block"><div class="comment-header"><cite class="user">Dana R.</cite><span class="datetime"><a href="#">November 21, 2026 at 6:12 PM</a></span></div>
+<p class="comment-content">The bit about selling inventory before paying for it was new to me. That explains a lot about why they can keep prices so low.</p><span class="comment-actions"><a href="#">Reply</a></span></div>
+<div class="comment-replies"><div class="comment-thread"><ol><li class="comment"><div class="avatar-image-container"><img alt="" src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s72-c-k-c0x00ffffff-no-rj"></div><div class="comment-block"><div class="comment-header"><cite class="user">Peel the Stack</cite><span class="datetime"><a href="#">November 21, 2026 at 7:40 PM</a></span></div>
+<p class="comment-content">Thanks, Dana. It's in the 10-K: inventory of about $19.3 billion against $22.6 billion owed to suppliers.</p><span class="comment-actions"><a href="#">Reply</a></span></div></li></ol></div></div></li>
+</ol></div></div></div><p class="comment-footer"><div class="comment-form"><h4 id="comment-post-message">Post a Comment</h4>
+<div style="height:120px;border:1px solid var(--line-2);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;background:var(--bg)">Blogger's comment box loads here</div></div></p></section></article></div></div></main><aside aria-label="Sidebar" class="sidebar"><div class='side-card search-card'>
+        <form class='search-form' action='#' method='get' role='search'>
+          <label class='visually-hidden' for='site-search'>Search the blog</label>
+          <input id='site-search' name='q' placeholder='Search explainers' type='search'/>
+          <button aria-label='Search' type='submit'><svg aria-hidden='true' class='icon icon-stroke' viewBox='0 0 24 24'><circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'></p></svg></button>
+        </form>
+      </div>
+<div class="sidebar-section section" id="sidebar">
+<div class="widget HTML" id="HTML1"><div class="side-card about-card"><h2 class="visually-hidden">About Peel the Stack</h2><div class="about-head"><img src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" alt="Peel the Stack logo" width="56" height="56" loading="lazy"><div><p class="about-name">Peel the Stack</p><p class="about-tag">Tech, AI and money, one layer at a time</p></div></div>
+<p>How the companies and gadgets you use really work and make their money, with sourced numbers, in plain English.</p>
+<a class="btn btn-red" href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1" rel="noopener" target="_blank">&#9654; Subscribe on YouTube</a>
+<div class="about-series"><h3>Video series</h3><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLVw7_nR7mHd0">How It Actually Makes Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLGLhgUHZOCSw">Is It Worth It? Tech Buying Decisions</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLSzIIjNwKnPY">AI, Unmasked</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLQ1NWZ1mcDv8">Dark Files</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLXOxdcF20SIg">Game Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLVkeyeMlgYBM">Internet Breakdowns</a></li>
+</ul></div>
+<p class="about-social"><a href="https://www.instagram.com/peelthestack">Instagram</a><a href="https://www.facebook.com/peelthestack">Facebook</a><a href="https://www.youtube.com/@PeeltheStackHindi">&#2361;&#2367;&#2306;&#2342;&#2368; (Hindi)</a></p></div></div>
+<div class="widget PopularPosts" id="PopularPosts1"><div class="side-card"><h2 class="side-title">Popular explainers</h2><ol class="popular-list"><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/kMUG9pfnuKk/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Costco Actually Makes Money (It&#x27;s Not the Groceries)</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/AQY9atHY6IE/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">The $25 Million Deepfake Video Call Scam: What Happened at Arup</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/-fDkJTlkd8E/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">Is AI a Bubble? How AI Companies Make (and Lose) Money</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/JPlLVXjnP98/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Much Is GTA 6? Why $80 Is Cheaper Than GTA 5 Was</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/1lvcTpFsj8U/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Does Nvidia Make Money? And Why Some Investors Are Worried</span></a></li></ol></div></div>
+<div class="widget Label" id="Label1"><div class="side-card"><h2 class="side-title">Series and topics</h2><div class="label-cloud"><a class="pill" data-label="AI Unmasked" href="preview.html?view=home">AI Unmasked<span class="count">5</span></a><a class="pill" data-label="AI" href="preview.html?view=home">AI<span class="count">4</span></a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home">How It Actually Makes Money<span class="count">4</span></a><a class="pill" data-label="Business" href="preview.html?view=home">Business<span class="count">3</span></a><a class="pill" data-label="Dark Files" href="preview.html?view=home">Dark Files<span class="count">3</span></a><a class="pill" data-label="Cybersecurity" href="preview.html?view=home">Cybersecurity<span class="count">2</span></a><a class="pill" data-label="Internet Breakdowns" href="preview.html?view=home">Internet Breakdowns<span class="count">2</span></a><a class="pill" data-label="Outages" href="preview.html?view=home">Outages<span class="count">2</span></a><a class="pill" data-label="AI Security" href="preview.html?view=home">AI Security<span class="count">1</span></a><a class="pill" data-label="Airlines" href="preview.html?view=home">Airlines<span class="count">1</span></a><a class="pill" data-label="ChatGPT" href="preview.html?view=home">ChatGPT<span class="count">1</span></a><a class="pill" data-label="Cloud" href="preview.html?view=home">Cloud<span class="count">1</span></a><a class="pill" data-label="Consumer Rights" href="preview.html?view=home">Consumer Rights<span class="count">1</span></a><a class="pill" data-label="Costco" href="preview.html?view=home">Costco<span class="count">1</span></a><a class="pill" data-label="Credit Cards" href="preview.html?view=home">Credit Cards<span class="count">1</span></a><a class="pill" data-label="Crypto" href="preview.html?view=home">Crypto<span class="count">1</span></a><a class="pill" data-label="Deepfakes" href="preview.html?view=home">Deepfakes<span class="count">1</span></a><a class="pill" data-label="Energy" href="preview.html?view=home">Energy<span class="count">1</span></a><a class="pill" data-label="GTA 6" href="preview.html?view=home">GTA 6<span class="count">1</span></a><a class="pill" data-label="Game Money" href="preview.html?view=home">Game Money<span class="count">1</span></a><a class="pill" data-label="Gaming" href="preview.html?view=home">Gaming<span class="count">1</span></a><a class="pill" data-label="Gas Prices" href="preview.html?view=home">Gas Prices<span class="count">1</span></a><a class="pill" data-label="Google" href="preview.html?view=home">Google<span class="count">1</span></a><a class="pill" data-label="How AI Works" href="preview.html?view=home">How AI Works<span class="count">1</span></a><a class="pill" data-label="Nvidia" href="preview.html?view=home">Nvidia<span class="count">1</span></a><a class="pill" data-label="Prompt Injection" href="preview.html?view=home">Prompt Injection<span class="count">1</span></a><a class="pill" data-label="Scams" href="preview.html?view=home">Scams<span class="count">1</span></a><a class="pill" data-label="Search" href="preview.html?view=home">Search<span class="count">1</span></a></div></div></div>
+<div class="widget BlogArchive" id="BlogArchive1"><div class="side-card"><h2 class="side-title">Archive</h2><ul class="archive-list"><li><a href="#"><span>November 2026</span><span class="count">15</span></a></li></ul></div></div>
+</div></aside></div><footer class='site-footer'>
+    <div class='wrap footer-top'>
+      <div class='footer-brand'>
+        <a class='brand-link' href='preview.html?view=home'>
+          <img alt='' class='brand-logo' height='42' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='42'/>
+          <span class='brand-text'><span class='brand-name'>Peel the Stack</span></span>
+        </a>
+        <p>Tech, AI and money, one layer at a time. Researched explainers with sourced numbers, written for readers in the US, the UK and everywhere else, each paired with a video.</p>
+        <a class='btn btn-red' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe on YouTube</a>
+      </div>
+      <nav aria-labelledby='footer-series' class='footer-col'>
+        <h2 id='footer-series'>Series</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>How It Actually Makes Money</a></li>
+          <li><a href='preview.html?view=home'>AI Unmasked</a></li>
+          <li><a href='preview.html?view=home'>Dark Files</a></li>
+          <li><a href='preview.html?view=home'>Game Money</a></li>
+          <li><a href='preview.html?view=home'>Internet Breakdowns</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-site' class='footer-col'>
+        <h2 id='footer-site'>The site</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>About</a></li>
+          <li><a href='preview.html?view=page'>Contact</a></li>
+          <li><a href='preview.html?view=home'>Privacy Policy</a></li>
+          <li><a href='preview.html?view=home'>Disclaimer</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-follow' class='footer-col'>
+        <h2 id='footer-follow'>Watch and follow</h2>
+        <ul>
+          <li><a href='https://www.youtube.com/@PeeltheStack' rel='noopener' target='_blank'>YouTube</a></li>
+          <li><a href='https://www.youtube.com/@PeeltheStackHindi' rel='noopener' target='_blank'>YouTube in Hindi</a></li>
+          <li><a href='https://www.instagram.com/peelthestack' rel='noopener' target='_blank'>Instagram</a></li>
+          <li><a href='https://www.facebook.com/peelthestack' rel='noopener' target='_blank'>Facebook</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class='wrap footer-bottom'>
+      <p>As an Amazon Associate we earn from qualifying purchases.</p>
+      <div class='small-links'>
+        <span>&#169; 2026 Peel the Stack</span>
+        <span>Powered by <a href="https://www.blogger.com" rel="nofollow noopener" target="_blank">Blogger</a></span><a href="https://www.blogger.com/go/report-abuse" rel="noopener nofollow" target="_blank">Report abuse</a>
+      </div>
+    </div>
+  </footer></template><template id="view-page" data-body-class="is-page page-contact" data-title="Contact | Peel the Stack"><header class='site-header' id='site-header'>
+    <div class='wrap bar'>
+      <div class="brand section" id="header"><div class="widget Header" id="Header1">
+<a class="brand-link" href="preview.html?view=home" rel="home"><img alt="" class="brand-logo" height="42" src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" width="42">
+<span class="brand-text"><span class="brand-name">Peel the Stack</span><span class="brand-tagline">Tech, AI and money, one layer at a time</span></span></a></div></div>
+
+      <nav aria-label='Main' class='site-nav' id='site-nav'>
+        <div class="nav-section section" id="nav"><div class="widget PageList" id="PageList1"><ul class="nav-list"><li><a href="preview.html?view=home">Home</a></li><li><a href="preview.html?view=about">About</a></li><li><a href="preview.html?view=page" aria-current="page">Contact</a></li><li><a href="preview.html?view=about">Privacy Policy</a></li><li><a href="preview.html?view=about">Disclaimer</a></li></ul></div></div>
+      </nav>
+
+      <a class='btn btn-red btn-subscribe' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>
+        <svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M8 5.5v13l10.5-6.5z'></p></svg>
+        <span class='label'>Subscribe<span class='label-long'> on YouTube</span></span>
+      </a>
+      <button aria-controls='site-nav' aria-expanded='false' aria-label='Open menu' class='nav-toggle' type='button'>
+        <svg aria-hidden='true' class='icon icon-stroke icon-open' viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'></p></svg>
+        <svg aria-hidden='true' class='icon icon-stroke icon-close' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'></p></svg>
+      </button>
+    </div>
+  </header><div class="wrap layout"><main class="main" id="main" tabindex="-1"><div class="posts-section section" id="main-posts"><div class="widget Blog" id="Blog1">
+<article class="entry" id="post-2"><header class="entry-header"><h1 class="entry-title">Contact</h1></header>
+<div class="post-body entry-content"><p>We read every message. The quickest ways to reach us:</p>
+<ul><li>Leave a comment on the article or on the video it belongs to on <a href="https://www.youtube.com/@PeeltheStack">YouTube</a>.</li>
+<li>Use the <b>contact form</b> below.</li></ul>
+<p>Corrections are welcome: if a number in an article is wrong or out of date, tell us which article and the source, and we'll fix it.</p></div>
+</article></div></div>
+<div class="contact-section section" id="contact"><div class="widget ContactForm" id="ContactForm1"><div class='contact-card'>
+              <h2>Send us a message</h2>
+              <p class='hint'>Questions, corrections or business enquiries: we read every message and reply by email.</p>
+              <form class='contact-form' name='contact-form'>
+                <div class='field'>
+                  <label for='ContactForm1_contact-form-name'>Name</label>
+                  <input autocomplete='name' class='contact-form-name' id='ContactForm1_contact-form-name' name='name' size='30' type='text' value=''/>
+                </div>
+                <div class='field'>
+                  <label for='ContactForm1_contact-form-email'>Email <span aria-hidden='true'>*</span></label>
+                  <input autocomplete='email' class='contact-form-email' id='ContactForm1_contact-form-email' name='email' size='30' type='text' value=''/>
+                </div>
+                <div class='field'>
+                  <label for='ContactForm1_contact-form-email-message'>Message <span aria-hidden='true'>*</span></label>
+                  <textarea class='contact-form-email-message' cols='25' id='ContactForm1_contact-form-email-message' name='email-message' rows='6'></textarea>
+                </div>
+                <input class='contact-form-button contact-form-button-submit' id='ContactForm1_contact-form-submit' value='Send' type='button'/>
+                <div aria-live='polite'>
+                  <p class='contact-form-error-message' id='ContactForm1_contact-form-error-message'></p>
+                  <p class='contact-form-success-message' id='ContactForm1_contact-form-success-message'></p>
+                </div>
+              </form>
+            </div></div></div></main><aside aria-label="Sidebar" class="sidebar"><div class='side-card search-card'>
+        <form class='search-form' action='#' method='get' role='search'>
+          <label class='visually-hidden' for='site-search'>Search the blog</label>
+          <input id='site-search' name='q' placeholder='Search explainers' type='search'/>
+          <button aria-label='Search' type='submit'><svg aria-hidden='true' class='icon icon-stroke' viewBox='0 0 24 24'><circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'></p></svg></button>
+        </form>
+      </div>
+<div class="sidebar-section section" id="sidebar">
+<div class="widget HTML" id="HTML1"><div class="side-card about-card"><h2 class="visually-hidden">About Peel the Stack</h2><div class="about-head"><img src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" alt="Peel the Stack logo" width="56" height="56" loading="lazy"><div><p class="about-name">Peel the Stack</p><p class="about-tag">Tech, AI and money, one layer at a time</p></div></div>
+<p>How the companies and gadgets you use really work and make their money, with sourced numbers, in plain English.</p>
+<a class="btn btn-red" href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1" rel="noopener" target="_blank">&#9654; Subscribe on YouTube</a>
+<div class="about-series"><h3>Video series</h3><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLVw7_nR7mHd0">How It Actually Makes Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLGLhgUHZOCSw">Is It Worth It? Tech Buying Decisions</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLSzIIjNwKnPY">AI, Unmasked</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLQ1NWZ1mcDv8">Dark Files</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLXOxdcF20SIg">Game Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLVkeyeMlgYBM">Internet Breakdowns</a></li>
+</ul></div>
+<p class="about-social"><a href="https://www.instagram.com/peelthestack">Instagram</a><a href="https://www.facebook.com/peelthestack">Facebook</a><a href="https://www.youtube.com/@PeeltheStackHindi">&#2361;&#2367;&#2306;&#2342;&#2368; (Hindi)</a></p></div></div>
+<div class="widget PopularPosts" id="PopularPosts1"><div class="side-card"><h2 class="side-title">Popular explainers</h2><ol class="popular-list"><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/kMUG9pfnuKk/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Costco Actually Makes Money (It&#x27;s Not the Groceries)</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/AQY9atHY6IE/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">The $25 Million Deepfake Video Call Scam: What Happened at Arup</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/-fDkJTlkd8E/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">Is AI a Bubble? How AI Companies Make (and Lose) Money</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/JPlLVXjnP98/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Much Is GTA 6? Why $80 Is Cheaper Than GTA 5 Was</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/1lvcTpFsj8U/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Does Nvidia Make Money? And Why Some Investors Are Worried</span></a></li></ol></div></div>
+<div class="widget Label" id="Label1"><div class="side-card"><h2 class="side-title">Series and topics</h2><div class="label-cloud"><a class="pill" data-label="AI Unmasked" href="preview.html?view=home">AI Unmasked<span class="count">5</span></a><a class="pill" data-label="AI" href="preview.html?view=home">AI<span class="count">4</span></a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home">How It Actually Makes Money<span class="count">4</span></a><a class="pill" data-label="Business" href="preview.html?view=home">Business<span class="count">3</span></a><a class="pill" data-label="Dark Files" href="preview.html?view=home">Dark Files<span class="count">3</span></a><a class="pill" data-label="Cybersecurity" href="preview.html?view=home">Cybersecurity<span class="count">2</span></a><a class="pill" data-label="Internet Breakdowns" href="preview.html?view=home">Internet Breakdowns<span class="count">2</span></a><a class="pill" data-label="Outages" href="preview.html?view=home">Outages<span class="count">2</span></a><a class="pill" data-label="AI Security" href="preview.html?view=home">AI Security<span class="count">1</span></a><a class="pill" data-label="Airlines" href="preview.html?view=home">Airlines<span class="count">1</span></a><a class="pill" data-label="ChatGPT" href="preview.html?view=home">ChatGPT<span class="count">1</span></a><a class="pill" data-label="Cloud" href="preview.html?view=home">Cloud<span class="count">1</span></a><a class="pill" data-label="Consumer Rights" href="preview.html?view=home">Consumer Rights<span class="count">1</span></a><a class="pill" data-label="Costco" href="preview.html?view=home">Costco<span class="count">1</span></a><a class="pill" data-label="Credit Cards" href="preview.html?view=home">Credit Cards<span class="count">1</span></a><a class="pill" data-label="Crypto" href="preview.html?view=home">Crypto<span class="count">1</span></a><a class="pill" data-label="Deepfakes" href="preview.html?view=home">Deepfakes<span class="count">1</span></a><a class="pill" data-label="Energy" href="preview.html?view=home">Energy<span class="count">1</span></a><a class="pill" data-label="GTA 6" href="preview.html?view=home">GTA 6<span class="count">1</span></a><a class="pill" data-label="Game Money" href="preview.html?view=home">Game Money<span class="count">1</span></a><a class="pill" data-label="Gaming" href="preview.html?view=home">Gaming<span class="count">1</span></a><a class="pill" data-label="Gas Prices" href="preview.html?view=home">Gas Prices<span class="count">1</span></a><a class="pill" data-label="Google" href="preview.html?view=home">Google<span class="count">1</span></a><a class="pill" data-label="How AI Works" href="preview.html?view=home">How AI Works<span class="count">1</span></a><a class="pill" data-label="Nvidia" href="preview.html?view=home">Nvidia<span class="count">1</span></a><a class="pill" data-label="Prompt Injection" href="preview.html?view=home">Prompt Injection<span class="count">1</span></a><a class="pill" data-label="Scams" href="preview.html?view=home">Scams<span class="count">1</span></a><a class="pill" data-label="Search" href="preview.html?view=home">Search<span class="count">1</span></a></div></div></div>
+<div class="widget BlogArchive" id="BlogArchive1"><div class="side-card"><h2 class="side-title">Archive</h2><ul class="archive-list"><li><a href="#"><span>November 2026</span><span class="count">15</span></a></li></ul></div></div>
+</div></aside></div><footer class='site-footer'>
+    <div class='wrap footer-top'>
+      <div class='footer-brand'>
+        <a class='brand-link' href='preview.html?view=home'>
+          <img alt='' class='brand-logo' height='42' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='42'/>
+          <span class='brand-text'><span class='brand-name'>Peel the Stack</span></span>
+        </a>
+        <p>Tech, AI and money, one layer at a time. Researched explainers with sourced numbers, written for readers in the US, the UK and everywhere else, each paired with a video.</p>
+        <a class='btn btn-red' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe on YouTube</a>
+      </div>
+      <nav aria-labelledby='footer-series' class='footer-col'>
+        <h2 id='footer-series'>Series</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>How It Actually Makes Money</a></li>
+          <li><a href='preview.html?view=home'>AI Unmasked</a></li>
+          <li><a href='preview.html?view=home'>Dark Files</a></li>
+          <li><a href='preview.html?view=home'>Game Money</a></li>
+          <li><a href='preview.html?view=home'>Internet Breakdowns</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-site' class='footer-col'>
+        <h2 id='footer-site'>The site</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>About</a></li>
+          <li><a href='preview.html?view=page'>Contact</a></li>
+          <li><a href='preview.html?view=home'>Privacy Policy</a></li>
+          <li><a href='preview.html?view=home'>Disclaimer</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-follow' class='footer-col'>
+        <h2 id='footer-follow'>Watch and follow</h2>
+        <ul>
+          <li><a href='https://www.youtube.com/@PeeltheStack' rel='noopener' target='_blank'>YouTube</a></li>
+          <li><a href='https://www.youtube.com/@PeeltheStackHindi' rel='noopener' target='_blank'>YouTube in Hindi</a></li>
+          <li><a href='https://www.instagram.com/peelthestack' rel='noopener' target='_blank'>Instagram</a></li>
+          <li><a href='https://www.facebook.com/peelthestack' rel='noopener' target='_blank'>Facebook</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class='wrap footer-bottom'>
+      <p>As an Amazon Associate we earn from qualifying purchases.</p>
+      <div class='small-links'>
+        <span>&#169; 2026 Peel the Stack</span>
+        <span>Powered by <a href="https://www.blogger.com" rel="nofollow noopener" target="_blank">Blogger</a></span><a href="https://www.blogger.com/go/report-abuse" rel="noopener nofollow" target="_blank">Report abuse</a>
+      </div>
+    </div>
+  </footer></template><template id="view-about" data-body-class="is-page" data-title="About | Peel the Stack"><header class='site-header' id='site-header'>
+    <div class='wrap bar'>
+      <div class="brand section" id="header"><div class="widget Header" id="Header1">
+<a class="brand-link" href="preview.html?view=home" rel="home"><img alt="" class="brand-logo" height="42" src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" width="42">
+<span class="brand-text"><span class="brand-name">Peel the Stack</span><span class="brand-tagline">Tech, AI and money, one layer at a time</span></span></a></div></div>
+
+      <nav aria-label='Main' class='site-nav' id='site-nav'>
+        <div class="nav-section section" id="nav"><div class="widget PageList" id="PageList1"><ul class="nav-list"><li><a href="preview.html?view=home">Home</a></li><li><a href="preview.html?view=about" aria-current="page">About</a></li><li><a href="preview.html?view=page">Contact</a></li><li><a href="preview.html?view=about">Privacy Policy</a></li><li><a href="preview.html?view=about">Disclaimer</a></li></ul></div></div>
+      </nav>
+
+      <a class='btn btn-red btn-subscribe' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>
+        <svg aria-hidden='true' class='icon' viewBox='0 0 24 24'><path d='M8 5.5v13l10.5-6.5z'></p></svg>
+        <span class='label'>Subscribe<span class='label-long'> on YouTube</span></span>
+      </a>
+      <button aria-controls='site-nav' aria-expanded='false' aria-label='Open menu' class='nav-toggle' type='button'>
+        <svg aria-hidden='true' class='icon icon-stroke icon-open' viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'></p></svg>
+        <svg aria-hidden='true' class='icon icon-stroke icon-close' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'></p></svg>
+      </button>
+    </div>
+  </header><div class="wrap layout"><main class="main" id="main" tabindex="-1"><div class="posts-section section" id="main-posts"><div class="widget Blog" id="Blog1">
+<article class="entry" id="post-3"><header class="entry-header"><h1 class="entry-title">About Peel the Stack</h1></header>
+<div class="post-body entry-content"><p>Peel the Stack explains tech, AI and money one layer at a time: how the companies, gadgets and money systems you use every day really work, and how they make their money.</p>
+<h2>What we publish</h2><p>Every article goes with a video on our YouTube channel. We research each one from primary sources (annual reports, regulators, court filings) and list those sources at the end.</p>
+<h2>Our series</h2><ul><li><b>How It Actually Makes Money</b>: the business model behind the brands you know.</li><li><b>AI Unmasked</b>: what AI really does, without the hype.</li><li><b>Dark Files</b>: real cases of scams, hacks and failures, and what they teach.</li></ul>
+<blockquote><p>Corrections are welcome. If a number is wrong or out of date, tell us and we will fix it.</p></blockquote></div>
+</article></div></div></main><aside aria-label="Sidebar" class="sidebar"><div class='side-card search-card'>
+        <form class='search-form' action='#' method='get' role='search'>
+          <label class='visually-hidden' for='site-search'>Search the blog</label>
+          <input id='site-search' name='q' placeholder='Search explainers' type='search'/>
+          <button aria-label='Search' type='submit'><svg aria-hidden='true' class='icon icon-stroke' viewBox='0 0 24 24'><circle cx='11' cy='11' r='6.5'/><path d='M20 20l-4.2-4.2'></p></svg></button>
+        </form>
+      </div>
+<div class="sidebar-section section" id="sidebar">
+<div class="widget HTML" id="HTML1"><div class="side-card about-card"><h2 class="visually-hidden">About Peel the Stack</h2><div class="about-head"><img src="https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj" alt="Peel the Stack logo" width="56" height="56" loading="lazy"><div><p class="about-name">Peel the Stack</p><p class="about-tag">Tech, AI and money, one layer at a time</p></div></div>
+<p>How the companies and gadgets you use really work and make their money, with sourced numbers, in plain English.</p>
+<a class="btn btn-red" href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1" rel="noopener" target="_blank">&#9654; Subscribe on YouTube</a>
+<div class="about-series"><h3>Video series</h3><ul>
+<li><a href="https://www.youtube.com/playlist?list=PLVw7_nR7mHd0">How It Actually Makes Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLGLhgUHZOCSw">Is It Worth It? Tech Buying Decisions</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLSzIIjNwKnPY">AI, Unmasked</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLQ1NWZ1mcDv8">Dark Files</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLXOxdcF20SIg">Game Money</a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLVkeyeMlgYBM">Internet Breakdowns</a></li>
+</ul></div>
+<p class="about-social"><a href="https://www.instagram.com/peelthestack">Instagram</a><a href="https://www.facebook.com/peelthestack">Facebook</a><a href="https://www.youtube.com/@PeeltheStackHindi">&#2361;&#2367;&#2306;&#2342;&#2368; (Hindi)</a></p></div></div>
+<div class="widget PopularPosts" id="PopularPosts1"><div class="side-card"><h2 class="side-title">Popular explainers</h2><ol class="popular-list"><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/kMUG9pfnuKk/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Costco Actually Makes Money (It&#x27;s Not the Groceries)</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/AQY9atHY6IE/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">The $25 Million Deepfake Video Call Scam: What Happened at Arup</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/-fDkJTlkd8E/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">Is AI a Bubble? How AI Companies Make (and Lose) Money</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/JPlLVXjnP98/hqdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Much Is GTA 6? Why $80 Is Cheaper Than GTA 5 Was</span></a></li><li><a class="popular-item" href="preview.html?view=post"><img alt="" src="https://img.youtube.com/vi/1lvcTpFsj8U/maxresdefault.jpg" width="84" height="48" loading="lazy"><span class="popular-title">How Does Nvidia Make Money? And Why Some Investors Are Worried</span></a></li></ol></div></div>
+<div class="widget Label" id="Label1"><div class="side-card"><h2 class="side-title">Series and topics</h2><div class="label-cloud"><a class="pill" data-label="AI Unmasked" href="preview.html?view=home">AI Unmasked<span class="count">5</span></a><a class="pill" data-label="AI" href="preview.html?view=home">AI<span class="count">4</span></a><a class="pill" data-label="How It Actually Makes Money" href="preview.html?view=home">How It Actually Makes Money<span class="count">4</span></a><a class="pill" data-label="Business" href="preview.html?view=home">Business<span class="count">3</span></a><a class="pill" data-label="Dark Files" href="preview.html?view=home">Dark Files<span class="count">3</span></a><a class="pill" data-label="Cybersecurity" href="preview.html?view=home">Cybersecurity<span class="count">2</span></a><a class="pill" data-label="Internet Breakdowns" href="preview.html?view=home">Internet Breakdowns<span class="count">2</span></a><a class="pill" data-label="Outages" href="preview.html?view=home">Outages<span class="count">2</span></a><a class="pill" data-label="AI Security" href="preview.html?view=home">AI Security<span class="count">1</span></a><a class="pill" data-label="Airlines" href="preview.html?view=home">Airlines<span class="count">1</span></a><a class="pill" data-label="ChatGPT" href="preview.html?view=home">ChatGPT<span class="count">1</span></a><a class="pill" data-label="Cloud" href="preview.html?view=home">Cloud<span class="count">1</span></a><a class="pill" data-label="Consumer Rights" href="preview.html?view=home">Consumer Rights<span class="count">1</span></a><a class="pill" data-label="Costco" href="preview.html?view=home">Costco<span class="count">1</span></a><a class="pill" data-label="Credit Cards" href="preview.html?view=home">Credit Cards<span class="count">1</span></a><a class="pill" data-label="Crypto" href="preview.html?view=home">Crypto<span class="count">1</span></a><a class="pill" data-label="Deepfakes" href="preview.html?view=home">Deepfakes<span class="count">1</span></a><a class="pill" data-label="Energy" href="preview.html?view=home">Energy<span class="count">1</span></a><a class="pill" data-label="GTA 6" href="preview.html?view=home">GTA 6<span class="count">1</span></a><a class="pill" data-label="Game Money" href="preview.html?view=home">Game Money<span class="count">1</span></a><a class="pill" data-label="Gaming" href="preview.html?view=home">Gaming<span class="count">1</span></a><a class="pill" data-label="Gas Prices" href="preview.html?view=home">Gas Prices<span class="count">1</span></a><a class="pill" data-label="Google" href="preview.html?view=home">Google<span class="count">1</span></a><a class="pill" data-label="How AI Works" href="preview.html?view=home">How AI Works<span class="count">1</span></a><a class="pill" data-label="Nvidia" href="preview.html?view=home">Nvidia<span class="count">1</span></a><a class="pill" data-label="Prompt Injection" href="preview.html?view=home">Prompt Injection<span class="count">1</span></a><a class="pill" data-label="Scams" href="preview.html?view=home">Scams<span class="count">1</span></a><a class="pill" data-label="Search" href="preview.html?view=home">Search<span class="count">1</span></a></div></div></div>
+<div class="widget BlogArchive" id="BlogArchive1"><div class="side-card"><h2 class="side-title">Archive</h2><ul class="archive-list"><li><a href="#"><span>November 2026</span><span class="count">15</span></a></li></ul></div></div>
+</div></aside></div><footer class='site-footer'>
+    <div class='wrap footer-top'>
+      <div class='footer-brand'>
+        <a class='brand-link' href='preview.html?view=home'>
+          <img alt='' class='brand-logo' height='42' loading='lazy' src='https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s120-c-k-c0x00ffffff-no-rj' width='42'/>
+          <span class='brand-text'><span class='brand-name'>Peel the Stack</span></span>
+        </a>
+        <p>Tech, AI and money, one layer at a time. Researched explainers with sourced numbers, written for readers in the US, the UK and everywhere else, each paired with a video.</p>
+        <a class='btn btn-red' href='https://www.youtube.com/@PeeltheStack?sub_confirmation=1' rel='noopener' target='_blank'>Subscribe on YouTube</a>
+      </div>
+      <nav aria-labelledby='footer-series' class='footer-col'>
+        <h2 id='footer-series'>Series</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>How It Actually Makes Money</a></li>
+          <li><a href='preview.html?view=home'>AI Unmasked</a></li>
+          <li><a href='preview.html?view=home'>Dark Files</a></li>
+          <li><a href='preview.html?view=home'>Game Money</a></li>
+          <li><a href='preview.html?view=home'>Internet Breakdowns</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-site' class='footer-col'>
+        <h2 id='footer-site'>The site</h2>
+        <ul>
+          <li><a href='preview.html?view=home'>About</a></li>
+          <li><a href='preview.html?view=page'>Contact</a></li>
+          <li><a href='preview.html?view=home'>Privacy Policy</a></li>
+          <li><a href='preview.html?view=home'>Disclaimer</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby='footer-follow' class='footer-col'>
+        <h2 id='footer-follow'>Watch and follow</h2>
+        <ul>
+          <li><a href='https://www.youtube.com/@PeeltheStack' rel='noopener' target='_blank'>YouTube</a></li>
+          <li><a href='https://www.youtube.com/@PeeltheStackHindi' rel='noopener' target='_blank'>YouTube in Hindi</a></li>
+          <li><a href='https://www.instagram.com/peelthestack' rel='noopener' target='_blank'>Instagram</a></li>
+          <li><a href='https://www.facebook.com/peelthestack' rel='noopener' target='_blank'>Facebook</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class='wrap footer-bottom'>
+      <p>As an Amazon Associate we earn from qualifying purchases.</p>
+      <div class='small-links'>
+        <span>&#169; 2026 Peel the Stack</span>
+        <span>Powered by <a href="https://www.blogger.com" rel="nofollow noopener" target="_blank">Blogger</a></span><a href="https://www.blogger.com/go/report-abuse" rel="noopener nofollow" target="_blank">Report abuse</a>
+      </div>
+    </div>
+  </footer></template>
+<nav class="preview-switch" aria-label="Preview views"><a href="preview.html?view=home">Home</a><a href="preview.html?view=post">Article</a><a href="preview.html?view=page">Contact page</a><a href="preview.html?view=about">About page</a></nav>
+<script>
+/* Preview only: render the chosen view (?view=home|post|page|about, &clean hides the switcher). */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var view = q.get('view') || (location.hash || '#home').slice(1);
+  var tpl = document.getElementById('view-' + view) || document.getElementById('view-home');
+  document.body.className = tpl.getAttribute('data-body-class') + (q.has('clean') ? ' clean' : '');
+  document.title = tpl.getAttribute('data-title');
+  document.body.insertBefore(tpl.content.cloneNode(true), document.body.firstChild);
+  Array.prototype.forEach.call(document.querySelectorAll('.preview-switch a'), function (a) {
+    if (a.getAttribute('href').indexOf('view=' + view) > -1) a.setAttribute('aria-current', 'page');
+  });
+})();
+</script>
+<script>
+/* PTS-JS-START: Peel the Stack theme behaviour. Plain JS, no libraries; every feature degrades to the server-rendered page. */
+(function () {
+  'use strict';
+  var doc = document;
+  var body = doc.body;
+  // Series labels (channel/series.json). Series pills sort first and pick related posts.
+  var SERIES = {
+    'How It Actually Makes Money': true,
+    'AI Unmasked': true,
+    'Dark Files': true,
+    'Game Money': true,
+    'Internet Breakdowns': true,
+    'Is It Worth It?': true
+  };
+  var WORDS_PER_MINUTE = 230;
+  var LOGO = 'https://yt3.ggpht.com/2ceLS3bAcqbshfBbU73FhTdRem0Sop_RJnKd5vjocwx1YniduUIXd-rpyU55sHFG-XAJohe-8Q=s144-c-k-c0x00ffffff-no-rj';
+
+  function one(sel, ctx) { return (ctx || doc).querySelector(sel); }
+  function all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  function countWords(text) { var m = String(text || '').match(/\S+/g); return m ? m.length : 0; }
+  function readTime(words) { return Math.max(1, Math.round(words / WORDS_PER_MINUTE)) + ' min read'; }
+  function stripHtml(html) {
+    return String(html || '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  }
+  function whenIdle(fn) { (window.requestIdleCallback || function (f) { return setTimeout(f, 400); })(fn); }
+
+  /* Header: compact once the page scrolls; hamburger menu on small screens. */
+  var header = one('#site-header');
+  if (header) {
+    var ticking = false;
+    var update = function () { ticking = false; header.classList.toggle('is-compact', (window.pageYOffset || 0) > 24); };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+    update();
+    var toggle = one('.nav-toggle', header);
+    if (toggle) {
+      var setOpen = function (open) {
+        header.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      toggle.addEventListener('click', function () { setOpen(!header.classList.contains('nav-open')); });
+      doc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && header.classList.contains('nav-open')) { setOpen(false); toggle.focus(); }
+      });
+      doc.addEventListener('click', function (e) {
+        if (header.classList.contains('nav-open') && !header.contains(e.target)) { setOpen(false); }
+      });
+    }
+  }
+
+  /* Contact page: the form section is server-rendered on every static page and shown here. */
+  if (/\/p\/contact(-us)?\.html$/.test(location.pathname)) { body.classList.add('page-contact'); }
+
+  /* Series pills first; the breadcrumb points at the series when the post has one. */
+  all('.pills').forEach(function (box) {
+    all('.pill', box).reverse().forEach(function (pill) {
+      if (SERIES[pill.textContent.trim()]) { pill.classList.add('is-series'); box.insertBefore(pill, box.firstChild); }
+    });
+  });
+  var crumb = one('.breadcrumb .crumb-label');
+  var seriesPill = one('.entry-header .pill.is-series');
+  if (crumb && seriesPill) { crumb.textContent = seriesPill.textContent; crumb.href = seriesPill.href; }
+
+  /* YouTube thumbnails: a missing size (or a private/removed video) returns a 120x90 grey image.
+     Step down maxresdefault -> hqdefault, then fall back to the logo on navy. */
+  function fixYoutubeThumb(img) {
+    var check = function () {
+      if (img.naturalWidth !== 120 || !/(ytimg\.com|img\.youtube\.com)\/vi\//.test(img.src)) { return; }
+      if (/\/maxresdefault\.jpg/.test(img.src)) { img.src = img.src.replace('/maxresdefault.jpg', '/hqdefault.jpg'); return; }
+      img.removeEventListener('load', check);
+      img.classList.add('is-fallback');
+      img.src = LOGO;
+    };
+    img.addEventListener('load', check);
+    if (img.complete) { check(); }
+  }
+  all('img[src*="ytimg.com/vi/"], img[src*="img.youtube.com/vi/"]').forEach(fixYoutubeThumb);
+
+  /* Article page enhancements. */
+  var postBody = one('.entry .post-body');
+  if (postBody) {
+    var rtSelf = one('[data-rt-self]');
+    if (rtSelf && body.classList.contains('is-post')) { rtSelf.textContent = readTime(countWords(postBody.textContent)); }
+
+    all('table', postBody).forEach(function (table) {
+      if (table.parentNode.classList && table.parentNode.classList.contains('table-scroll')) { return; }
+      var scroller = doc.createElement('div');
+      scroller.className = 'table-scroll';
+      table.parentNode.insertBefore(scroller, table);
+      scroller.appendChild(table);
+    });
+
+    all('div', postBody).forEach(function (box) {
+      var first = box.firstElementChild;
+      if (first && /^key (numbers|facts)/i.test(first.textContent.trim())) { box.classList.add('key-numbers'); }
+    });
+
+    all('h2, h3', postBody).forEach(function (heading) {
+      if (!/^(faq|frequently asked questions)\b/i.test(heading.textContent.trim())) { return; }
+      heading.classList.add('faq-heading');
+      for (var node = heading.nextElementSibling; node && !/^H[1-3]$/.test(node.tagName); node = node.nextElementSibling) {
+        var lead = node.firstElementChild;
+        if (node.tagName === 'P' && lead && /^(B|STRONG)$/.test(lead.tagName) &&
+            node.textContent.trim().indexOf(lead.textContent.trim()) === 0) {
+          node.classList.add('faq-item');
+        }
+      }
+    });
+
+    var cta = one('.watch-cta');
+    var video = one('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]', postBody);
+    var videoId = video && (video.getAttribute('src').match(/embed\/([\w-]{6,})/) || [])[1];
+    if (!videoId) {
+      var ytLink = one('a[href*="youtu.be/"], a[href*="youtube.com/watch"], a[href*="youtube.com/shorts/"]', postBody);
+      var href = ytLink ? ytLink.getAttribute('href') : '';
+      videoId = (href.match(/youtu\.be\/([\w-]{6,})/) || href.match(/[?&]v=([\w-]{6,})/) || href.match(/shorts\/([\w-]{6,})/) || [])[1];
+    }
+    if (cta && videoId) {
+      one('.watch-cta-title', cta).textContent = 'Watch the video';
+      one('.watch-cta-text', cta).textContent = 'This explainer has a video version on YouTube, with the numbers and animations on screen.';
+      var watch = one('.watch-cta-link', cta);
+      watch.href = 'https://www.youtube.com/watch?v=' + videoId;
+      watch.textContent = 'Watch on YouTube';
+      one('.watch-cta-sub', cta).hidden = false;
+    }
+  }
+
+  /* Share buttons: plain links, upgraded with the title; copy link with a visible confirmation. */
+  var share = one('.share');
+  if (share) {
+    var url = share.getAttribute('data-url') || location.href.split('#')[0];
+    var title = share.getAttribute('data-title') || doc.title;
+    var u = encodeURIComponent(url);
+    var t = encodeURIComponent(title);
+    var targets = {
+      x: 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t,
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u,
+      whatsapp: 'https://api.whatsapp.com/send?text=' + t + '%20' + u
+    };
+    all('[data-share]', share).forEach(function (a) {
+      var target = targets[a.getAttribute('data-share')];
+      if (target) { a.href = target; }
+    });
+    var copyBtn = one('[data-copy]', share);
+    if (copyBtn) {
+      var label = one('.share-label', copyBtn);
+      var showCopied = function (ok) {
+        label.textContent = ok ? 'Link copied' : 'Copy failed';
+        copyBtn.classList.toggle('is-done', ok);
+        setTimeout(function () { label.textContent = 'Copy link'; copyBtn.classList.remove('is-done'); }, 2200);
+      };
+      var legacyCopy = function () {
+        var area = doc.createElement('textarea');
+        area.value = url;
+        area.setAttribute('readonly', '');
+        area.style.position = 'absolute';
+        area.style.left = '-9999px';
+        body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = doc.execCommand('copy'); } catch (err) { ok = false; }
+        body.removeChild(area);
+        return ok;
+      };
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(function () { showCopied(true); }, function () { showCopied(legacyCopy()); });
+        } else {
+          showCopied(legacyCopy());
+        }
+      });
+    }
+  }
+
+  /* Blogger JSON feeds (same origin). Used for list reading times and related posts. */
+  function loadFeed(path, done) {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) { return; }
+    fetch(path, { credentials: 'omit' })
+      .then(function (res) { if (!res.ok) { throw new Error('HTTP ' + res.status); } return res.json(); })
+      .then(function (data) { done((data.feed && data.feed.entry) || []); })
+      .catch(function (err) { if (window.console) { console.warn('Peel the Stack theme: feed ' + path + ' unavailable', err); } });
+  }
+  function entryId(e) { var m = ((e.id && e.id.$t) || '').match(/post-(\d+)/); return m ? m[1] : ''; }
+  function entryHtml(e) { return ((e.content || e.summary || {}).$t) || ''; }
+  function entryUrl(e) {
+    var links = e.link || [];
+    for (var i = 0; i < links.length; i++) { if (links[i].rel === 'alternate') { return links[i].href; } }
+    return '';
+  }
+  function entryImage(e) {
+    var src = e.media$thumbnail && e.media$thumbnail.url;
+    if (!src) { var m = entryHtml(e).match(/<img[^>]+src=["']([^"']+)["']/i); src = m && m[1]; }
+    if (!src) { return ''; }
+    if (/img\.youtube\.com|ytimg\.com/.test(src)) { return src.replace(/\/(default|hqdefault|sddefault|maxresdefault)\.jpg/, '/mqdefault.jpg'); }
+    return src.replace(/\/s72-c\//, '/w480-h270-p-k-no-nu/').replace(/=s72-c$/, '=w480-h270-p-k-no-nu');
+  }
+  function sameUrl(a, b) {
+    var clean = function (s) { return String(s || '').split('#')[0].split('?')[0].replace(/^https?:/, ''); };
+    return clean(a) === clean(b);
+  }
+
+  /* List pages: reading time per card, from the full text in the feed. */
+  var cards = all('.post-list [data-post-id]');
+  if (cards.length) {
+    whenIdle(function () {
+      var listHeader = one('.list-header[data-label]');
+      var feedPath = '/feeds/posts/default' + (listHeader ? '/-/' + encodeURIComponent(listHeader.getAttribute('data-label')) : '');
+      loadFeed(feedPath + '?alt=json&max-results=' + Math.min(cards.length + 5, 50), function (entries) {
+        var minutesById = {};
+        entries.forEach(function (e) { minutesById[entryId(e)] = readTime(countWords(stripHtml(entryHtml(e)))); });
+        cards.forEach(function (card) {
+          var slot = one('.rt', card);
+          var value = minutesById[card.getAttribute('data-post-id')];
+          if (slot && value) { slot.textContent = value; }
+        });
+      });
+    });
+  }
+
+  /* Article page: "Keep reading" from the post's series (or first label), topped up with recent posts. */
+  var related = one('.related');
+  if (related && body.classList.contains('is-post')) {
+    whenIdle(function () {
+      var labels = all('.entry-header .pill').map(function (p) { return p.textContent.trim(); });
+      var pick = labels.filter(function (l) { return SERIES[l]; })[0] || labels[0];
+      var canonical = one('link[rel="canonical"]');
+      var self = canonical ? canonical.href : location.href;
+      var chosen = [];
+      var add = function (entries) {
+        entries.forEach(function (e) {
+          var link = entryUrl(e);
+          if (chosen.length < 3 && link && !sameUrl(link, self) && !chosen.some(function (c) { return sameUrl(entryUrl(c), link); })) { chosen.push(e); }
+        });
+      };
+      var render = function () {
+        if (!chosen.length) { return; }
+        var grid = one('.related-grid', related);
+        chosen.forEach(function (e) {
+          var a = doc.createElement('a');
+          a.className = 'mini-card';
+          a.href = entryUrl(e);
+          var thumb = doc.createElement('span');
+          thumb.className = 'card-thumb';
+          var img = doc.createElement('img');
+          img.loading = 'lazy';
+          img.alt = '';
+          img.width = 480;
+          img.height = 270;
+          img.src = entryImage(e) || LOGO;
+          if (!entryImage(e)) { thumb.className += ' thumb-fallback'; }
+          thumb.appendChild(img);
+          var info = doc.createElement('span');
+          info.className = 'mini-card-body';
+          var name = doc.createElement('span');
+          name.className = 'mini-card-title';
+          name.textContent = (e.title && e.title.$t) || '';
+          var date = doc.createElement('span');
+          date.className = 'mini-card-date';
+          var published = new Date((e.published && e.published.$t) || '');
+          date.textContent = isNaN(published) ? '' : published.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          info.appendChild(name);
+          info.appendChild(date);
+          a.appendChild(thumb);
+          a.appendChild(info);
+          grid.appendChild(a);
+        });
+        related.hidden = false;
+      };
+      var recent = function () {
+        loadFeed('/feeds/posts/default?alt=json&max-results=6', function (entries) { add(entries); render(); });
+      };
+      if (pick) {
+        loadFeed('/feeds/posts/default/-/' + encodeURIComponent(pick) + '?alt=json&max-results=6', function (entries) {
+          add(entries);
+          if (chosen.length < 3) { recent(); } else { render(); }
+        });
+      } else {
+        recent();
+      }
+    });
+  }
+})();
+/* PTS-JS-END */
+</script>
+</body>
+</html>

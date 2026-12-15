@@ -1,0 +1,333 @@
+{
+ "made": "2026-12-12",
+ "style": "studio-3d",
+ "title": "Tyre Phat Jaye To Kya Kare? Brake Mat Dabana",
+ "format": "short",
+ "music": "tension",
+ "channel": "hi",
+ "series": "survive",
+ "lang": "hi",
+ "title_variants": [
+  "100 Ki Speed Par Tyre Phata: Pehle Accelerator Kyun?",
+  "Tyre Burst हो जाए तो Brake नहीं, Steering: ऐसे बचें"
+ ],
+ "engine": "emotion",
+ "voice_ref": "~/.faceless-shorts/voices/hi-narrator",
+ "voice_fx": "premium",
+ "seed": 31,
+ "speed": 1.2,
+ "lead": 0.15,
+ "outro": 1.5,
+ "gap": 0.2,
+ "flow": true,
+ "emotion": "serious",
+ "engage": {
+  "photos_ok": "The one named place (the Yamuna Expressway) is named only as the source of a statistic (YEIDA's own accident data, credited on screen and in the description); nothing is shown or claimed about its look. The Short stays in one generic 3D expressway world (film-grammar §0, no photo inserts)"
+ },
+ "written": {
+  "हाईवे": "Highway",
+  "टायर": "Tyre",
+  "डिवाइडर": "Divider",
+  "ब्रेक": "Brake",
+  "एक्सप्रेसवे": "Expressway",
+  "स्टीयरिंग": "Steering",
+  "एक्सिलरेटर": "Accelerator",
+  "हैज़र्ड": "Hazard",
+  "गेज": "Gauge",
+  "लिंक": "link",
+  "कमेंट": "comment",
+  "सब्सक्राइब": "Subscribe"
+ },
+ "qa_alias": {
+  "highway": "हाईवे",
+  "tyre": "टायर",
+  "tire": "टायर",
+  "divider": "डिवाइडर",
+  "brake": "ब्रेक",
+  "brakes": "ब्रेक",
+  "expressway": "एक्सप्रेसवे",
+  "steering": "स्टीयरिंग",
+  "accelerator": "एक्सिलरेटर",
+  "hazard": "हैज़र्ड",
+  "gauge": "गेज",
+  "link": "लिंक",
+  "comment": "कमेंट",
+  "subscribe": "सब्सक्राइब",
+  "speed": "स्पीड",
+  "delhi": "दिल्ली"
+ },
+ "lines": [
+  {
+   "text": "हाईवे पर, आपका आगे का टायर, धड़ाम से फटा!",
+   "caps": "*Highway पर | आपका *आगे का | *Tyre | *धड़ाम से | *फटा!",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "your blue hatchback races down a sun-baked concrete expressway at 100 km/h; the front-right tyre explodes in a burst of rubber strips and dust and that corner of the car drops",
+   "cam": "track+handheld"
+  },
+  {
+   "text": "गाड़ी ज़ोर से, डिवाइडर की तरफ़ खिंचने लगी।",
+   "caps": "*गाड़ी | *ज़ोर से | *Divider की | *तरफ़ | *खिंचने लगी",
+   "beat": "tension",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "the car's nose swings right towards the steel crash barrier on the median, the shredded tyre flapping on its rim",
+   "cam": "push+handheld"
+  },
+  {
+   "text": "घबराकर आपने ब्रेक दबाया, और गाड़ी घूम गई।",
+   "caps": "*घबराकर | आपने *Brake | *दबाया | और गाड़ी | *घूम गई",
+   "beat": "tension",
+   "emotion": "dramatic",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "your shoe stamps the brake pedal; from above, the car snaps sideways and spins across the lanes towards a truck, tyre smoke trailing",
+   "cam": "crane+orbit"
+  },
+  {
+   "text": "यमुना एक्सप्रेसवे पर, करीब हर आठवाँ हादसा, इसी से।",
+   "caps": "*यमुना | *Expressway पर | *करीब | हर *आठवाँ | *हादसा | *इसी से",
+   "beat": "surprise",
+   "emotion": "serious",
+   "caps_ok": true,
+   "gap": 0.2,
+   "act": "the spun car rocks to a stop broadside across the lanes, smoke drifting; the camera pulls up and away over the empty expressway in the heat haze",
+   "cam": "pull+crane"
+  },
+  {
+   "text": "रुकिए! यहाँ ब्रेक ही दुश्मन क्यों है?",
+   "caps": "*रुकिए! | यहाँ *Brake ही | *दुश्मन | *क्यों है?",
+   "open_loop": true,
+   "rehook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "the frame peels back in cyan layers while the world runs backwards: the car unspins and slides back into its lane to the instant the tyre bursts",
+   "cam": "orbit+pull"
+  },
+  {
+   "text": "स्टीयरिंग, दोनों हाथों से कसकर, सीधा पकड़िए।",
+   "caps": "*Steering | *दोनों हाथों से | *कसकर | *सीधा पकड़िए",
+   "beat": "tension",
+   "emotion": "serious",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "inside the cabin your hands clamp the wheel at nine and three; it tugs right and your hands hold it straight",
+   "cam": "push+tilt"
+  },
+  {
+   "text": "अब अजीब लगेगा: एक पल, एक्सिलरेटर हल्का-सा दबाइए, ताकि गाड़ी सीधी रहे।",
+   "caps": "अब *अजीब लगेगा | एक *पल | *Accelerator | *हल्का-सा दबाइए | ताकि गाड़ी | *सीधी रहे",
+   "rehook": true,
+   "beat": "surprise",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "your right foot presses the accelerator a little for a moment; outside, the car's pull fades and it runs straight in its lane",
+   "cam": "tilt+track"
+  },
+  {
+   "text": "आपका पैर पहले, किस पर जाता? कमेंट कीजिए।",
+   "caps": "आपका *पैर पहले | *किस पर | *जाता? | *comment | कीजिए",
+   "cta": "mid",
+   "emotion": "warm",
+   "caps_ok": true,
+   "gap": 0.15,
+   "act": "the camera rises beside the car as it runs straight down the expressway on its flat tyre, the farmland opening behind",
+   "cam": "crane+track"
+  },
+  {
+   "text": "फिर पैर उठाइए, गाड़ी ख़ुद धीमी होगी।",
+   "caps": "फिर पैर *उठाइए | गाड़ी *ख़ुद | *धीमी होगी",
+   "beat": "relief",
+   "emotion": "serious",
+   "gap": 0.1,
+   "act": "your foot lifts off the accelerator; on the cluster the speed needle sweeps down from 100 to 40",
+   "cam": "push+pan"
+  },
+  {
+   "text": "धीमी हो, तब हल्का ब्रेक, हैज़र्ड, और किनारे।",
+   "caps": "*धीमी हो | तब *हल्का Brake | *Hazard | और *किनारे",
+   "beat": "relief",
+   "caps_ok": true,
+   "gap": 0.2,
+   "act": "the hazard lights blink, the car eases left across the lanes onto the paved shoulder and rolls to a stop",
+   "cam": "track+crane"
+  },
+  {
+   "text": "गर्मी में, कम हवा वाला टायर, मुड़-मुड़कर तपता है।",
+   "caps": "*गर्मी में | *कम हवा वाला | *Tyre | *मुड़-मुड़कर | *तपता है",
+   "rehook": true,
+   "beat": "awe",
+   "emotion": "warm",
+   "caps_ok": true,
+   "gap": 0.1,
+   "act": "macro on a front tyre rolling on the hot concrete in the heat haze: its soft sidewall squashes and bulges at every turn and, in its cut-open section, glows from grey to orange",
+   "cam": "orbit+push"
+  },
+  {
+   "text": "इसलिए सफ़र से पहले, हवा चेक कीजिए; लिंक नीचे है।",
+   "caps": "इसलिए *सफ़र से | पहले | *हवा चेक | कीजिए | *link नीचे है",
+   "link": "TYRE GAUGE: LINK DESCRIPTION MEIN",
+   "beat": "relief",
+   "caps_ok": true,
+   "gap": 0.2,
+   "act": "your hand presses a digital pressure gauge onto a tyre valve on a cool morning before the trip and the screen counts up to 33 PSI",
+   "cam": "push+orbit"
+  },
+  {
+   "text": "ब्रेक दुश्मन इसलिए: फटा टायर, गाड़ी को अपनी ओर घसीटता है,",
+   "caps": "*Brake | *दुश्मन इसलिए | *फटा Tyre | गाड़ी को | *अपनी ओर | *घसीटता है",
+   "rehook": true,
+   "beat": "tension",
+   "emotion": "dramatic",
+   "caps_ok": true,
+   "gap": 0.3,
+   "act": "from above, your car in x-ray runs down the lane; one red arrow grows at the burst front-right wheel, dragging that corner back so the nose turns right",
+   "cam": "crane+push"
+  },
+  {
+   "text": "ज़ोर का ब्रेक, ये खिंचाव बढ़ाकर, गाड़ी घुमाता है।",
+   "caps": "*ज़ोर का | *Brake | ये *खिंचाव | *बढ़ाकर | गाड़ी | *घुमाता है",
+   "payoff": true,
+   "beat": "awe",
+   "caps_ok": true,
+   "gap": 0.2,
+   "act": "the brake lights flash on the red ghost of your car: the arrow at the burst wheel swells, the ghost yaws and spins away while your real car runs straight",
+   "cam": "pull+orbit"
+  },
+  {
+   "text": "हवा कब चेक की? सब्सक्राइब कीजिए, कल: सोलह सौ साल का लौह स्तंभ, ज़ंग क्यों नहीं?",
+   "caps": "हवा *कब चेक की? | *Subscribe कीजिए | *कल: | *1600 साल का | *लौह स्तंभ | *ज़ंग क्यों नहीं?",
+   "cta": "end",
+   "end_card": true,
+   "emotion": "warm",
+   "caps_ok": true,
+   "act": "your car waits safe on the shoulder, hazards blinking, as the camera cranes high over the expressway into the low sun; the end card comes up",
+   "cam": "crane+orbit"
+  }
+ ],
+ "hook": {
+  "pattern": "danger-now",
+  "subject": "टायर",
+  "frame0": "टायर फटा: your blue hatchback at 100 km/h on a bright concrete expressway, seen low from behind-right, the front-right tyre bursting into rubber strips within 1.5 s; only the caption on screen",
+  "demand": {
+   "url": "https://www.youtube.com/watch?v=SvFsVdLeItE",
+   "views": 1735890,
+   "checked": "2026-12-12"
+  },
+  "asks": "तेज़ रफ़्तार में टायर फट जाए तो क्या करें, और ब्रेक दबाना ग़लत क्यों है? (DDS Desi Driving School, 'चलती गाड़ी में TYRE फट जाए तो आप क्या करोगे ? || TYRE BURST || AT HIGH SPEED', 1,735,890 views, 6 min; mukesh chandra gond, 'What are the reasons for tyre burst and vehicle overturn?', 1,118,727 views; CAR POINT HINDI, 'हाईवे पर अचानक टायर फट जाये तो दोनो हाथ ही काम आयेंगे', 18,951 views; city to village, 'चलती गाड़ी में टायर फट जाए तो आप क्या करेंगे', 14,181 views. Read from YouTube's public search metadata on 2026-12-12 (yt-dlp --flat-playlist, nothing downloaded). The Hindi results are talking heads and dashcam clips; none shows the burst, the wrong brake and the right fix in one 3D world)"
+ },
+ "strategy": {
+  "audience": "Hindi-speaking drivers and families who take Indian expressways and highways (Yamuna, Agra-Lucknow, Samruddhi, Mumbai-Pune, NH routes) at 80-120 km/h, especially on summer and holiday trips; Survive It on @PeeltheStackHindi; promised by yesterday's Short (liftstuck-hi: 'कल आ रहा है: तेज़ रफ़्तार में टायर फट जाए तो?')",
+  "search": "tyre phat jaye to kya kare; tyre burst ho jaye to kya kare; chalti gadi ka tyre phat jaye to kya kare; tyre burst kyu hota hai; highway par tyre burst; tyre burst hone par brake; tyre pressure kitna hona chahiye",
+  "hook_number": "YEIDA data (RTI reply, Aug 2012 to 31 Mar 2018, reported by Gulf News, The Hans India and The Quint): 4,956 accidents and 718 deaths on the Yamuna Expressway, 595 of the accidents (12 %, about one in eight) caused by tyre bursts. Michelin: a blowout 'creates an immediate pull toward the affected side'; 'Do not slam the brakes'; 'Keep your foot on the accelerator briefly to maintain momentum and stabilize the vehicle, then ease off gradually'; 'Apply gentle braking only once the vehicle is traveling slowly and tracking straight'; 'Activate hazard lights'; underinflation 'causes the tire to overheat and fail structurally'. AAA: 'step on the accelerator for an instant to maintain forward momentum'; 'NEVER slam on your brakes'; underinflated sidewalls flex more and heat builds until they give way",
+  "why_views": "Promised by name in yesterday's Hindi Short (rule 10). Hindi tyre-burst videos hold 1.1-1.7 M views and autocomplete is full of 'tyre phat jaye to kya kare'; car survival is the Hindi channel's best lane. Built for the 6-9 s drop: the burst is on screen by 1.5 s, line 2 shows the car yanked towards the divider, the wrong move (the brake) is shown happening and spins the car, then a rewind; the counter-intuitive fix (a moment of accelerator) is the rehook, and the title's contradiction (why not the brake?) is answered in the last 20 %",
+  "earning": "Hindi Shorts views toward the expanded YPP tier (plan §4b); a digital tyre-pressure gauge and a 12 V tyre inflator on Amazon India (upload.products; the prevention line points to the gauge); the same file as a Facebook Reel",
+  "next": "Kal: Delhi ka loha stambh, 1600 saal se jang kyun nahi? (promised in the end line; the coordinator makes it)"
+ },
+ "upload": {
+  "intro": "Tyre phat jaye to kya kare, khaas kar highway par 100 ki speed mein? Is Short mein aage ka tyre phat-ta hai: Brake dabane ki galti aur gaadi ka ghoom jaana, phir sahi tarika: Steering dono haathon se seedha pakadiye, ek pal Accelerator halka-sa dabaiye, phir pair uthaakar gaadi ko khud dheema hone dijiye, tab halka Brake, Hazard aur poora kinaare. Aur jaaniye ki Brake yahan dushman kyun hai.",
+  "summary": "Tyre phat jaye to: Brake mat dabaiye. Steering dono haathon se kaskar seedha pakadiye (phata tyre gaadi ko apni taraf kheenchta hai), ek pal ke liye Accelerator halka-sa dabaiye taaki gaadi seedhi aur sthir rahe, phir pair dheere se uthaiye aur gaadi ko khud dheema hone dijiye; speed kam ho jaaye tab halka Brake, Hazard lights, aur gaadi poori tarah kinaare (shoulder) par. Zor ka Brake phate tyre ki kheench ko aur badha deta hai aur gaadi ghoom sakti hai. Garmi mein kam hawa wala tyre zyada mudta hai, garam hota hai aur phat-ta hai, isliye lambe safar se pehle thande tyre mein hawa check kijiye.",
+  "pin": "Tyre phate to aapka pair pehle kis par jaata? Brake ya Accelerator?",
+  "audio_langs": [
+   "hi"
+  ],
+  "products": [
+   {
+    "name": "Onelap TyreChek Digital Tyre Pressure Gauge (0-150 PSI)",
+    "asin_in": "B0CW3HYVRH",
+    "checked": "2026-12-12: amazon.in product page and search listing show 4.1 stars from 2,878 ratings, Rs 599, in stock (producer, page fetch); the coordinator checks the listing before upload"
+   },
+   {
+    "name": "Amazon Basics Portable DC Digital Tyre Inflator (12V, 150 PSI)",
+    "asin_in": "B0BTDDVB67",
+    "checked": "2026-12-12: amazon.in search listing shows 4.0 stars from 24,881 ratings (producer, page fetch); the coordinator checks the listing before upload"
+   }
+  ],
+  "disclaimer": "Ye video jaankari ke liye hai. Tyre phatne par har gaadi alag bartaav kar sakti hai; apni car ki manual padhiye aur tyre ki jaanch kisi tyre expert se karvaiye. Sahi hawa ka dabaav car ke darwaze ke sticker ya manual mein likha hota hai; thande tyre mein check kijiye. Gaadi, sadak aur kheenchne ki taaqat 3D animation mein rang se dikhaye gaye hain; laal 'ghost' car galat tareeke ka natija dikhati hai. Yamuna Expressway ke aankde YEIDA ke (Aug 2012 se March 2018, RTI ke zariye) hain.",
+  "hashtags": "#Safety #TyreBurst #SurviveIt #CarTips #shorts",
+  "seo": {
+   "primary": "tyre phat jaye to kya kare",
+   "secondary": [
+    "tyre fat jaye to kya kare",
+    "car ka tyre fat jaye to kya kare",
+    "gadi ka tyre fat jaye to kya karen",
+    "tyre burst ho jaye to kya kare",
+    "tyre burst kyu hota hai"
+   ],
+   "questions": [
+    "Tyre phat jaye to kya kare?",
+    "Tyre phatne par Brake kyun nahi dabana chahiye?",
+    "Tyre burst kyun hota hai?"
+   ],
+   "faq": [
+    {
+     "q": "Tyre phat jaye to kya kare?",
+     "a": "Brake mat dabaiye. Steering dono haathon se kaskar seedha pakadiye, ek pal ke liye Accelerator halka-sa dabaiye taaki gaadi seedhi aur sthir rahe, phir pair dheere se uthakar gaadi ko khud dheema hone dijiye. Speed kam ho jaye tab halka Brake, Hazard lights, aur gaadi poori tarah kinaare par (Michelin, AAA)."
+    },
+    {
+     "q": "Tyre phatne par Brake kyun nahi dabana chahiye?",
+     "a": "Phata tyre gaadi ko apni taraf kheenchta hai. Zor ka Brake us kheench ko aur badha deta hai, pahiye lock ho sakte hain aur gaadi ghoom sakti hai. Halka Brake tabhi jab gaadi dheemi aur seedhi chal rahi ho."
+    },
+    {
+     "q": "Tyre burst kyun hota hai?",
+     "a": "Sabse bada kaaran kam hawa: kam hawa wala tyre har chakkar mein zyada mudta hai aur garam hota hai, garmi mein tapti sadak par aur bhi. Isliye lambe safar se pehle thande tyre mein hawa check kijiye; sahi dabaav car ke darwaze ke sticker ya manual mein likha hota hai."
+    }
+   ],
+   "in_video": "Tyre phat jaye to: Brake mat dabaiye. Steering dono haathon se kaskar seedha pakadiye (phata tyre gaadi ko apni taraf kheenchta hai), ek pal ke liye Accelerator halka-sa dabaiye taaki gaadi seedhi aur sthir rahe, phir pair dheere se uthaiye aur gaadi ko khud dheema hone dijiye; speed kam ho jaaye tab halka Brake, Hazard lights, aur gaadi poori tarah kinaare (shoulder) par. Zor ka Brake phate tyre ki kheench ko aur badha deta hai aur gaadi ghoom sakti hai. Garmi mein kam hawa wala tyre zyada mudta hai, garam hota hai aur phat-ta hai, isliye lambe safar se pehle thande tyre mein hawa check kijiye.",
+   "reels_hashtags": [
+    "#TyreBurst",
+    "#Safety",
+    "#CarTips"
+   ],
+   "checked": "2026-12-12",
+   "locked": true
+  },
+  "tags": [
+   "tyre phat jaye to kya kare",
+   "tyre fat jaye to kya kare",
+   "car ka tyre fat jaye to kya kare",
+   "gadi ka tyre fat jaye to kya karen",
+   "tyre burst ho jaye to kya kare",
+   "tyre burst kyu hota hai",
+   "tyre burst",
+   "highway par tyre burst",
+   "tyre pressure kitna hona chahiye",
+   "car safety tips hindi",
+   "driving tips hindi",
+   "Peel the Stack Hindi",
+   "Survive It"
+  ]
+ },
+ "sources": [
+  "Michelin USA, 'Tire Blowout: What to Do During a Tire Blowout' (published 5 Nov 2020, updated 10 Nov 2026) https://www.michelinman.com/auto/auto-tips-and-advice/car-emergencies/tire-blowout :: a blowout 'creates an immediate pull toward the affected side'; 'Hold the steering wheel firmly with both hands'; 'Do not slam the brakes' / 'Do not brake hard during a blowout'; 'Hard braking during a blowout can cause the vehicle to spin or veer sharply out of control'; 'The sudden pull toward the failed side combined with hard braking can cause a spin or roll'; 'Keep your foot on the accelerator briefly to maintain momentum and stabilize the vehicle, then ease off gradually'; 'Keep the direction of the car as straight as possible'; 'Look ahead toward the shoulder and steer there progressively as speed drops'; 'Apply gentle braking only once the vehicle is traveling slowly and tracking straight'; 'Activate hazard lights'; cause: 'sustained underinflation (which causes the tire to overheat and fail structurally)'; prevention: 'Regular pressure checks' (lines 1, 2, 5-9, 10-13)",
+  "AAA Club Alliance, 'How To Handle A Tire Explosion While Driving' https://cluballiance.aaa.com/the-extra-mile/advice/car/tire-explosion-while-driving :: 'your vehicle will pull in the direction of the blown tire'; 'step on the accelerator for an instant to maintain forward momentum'; 'You should NEVER slam on your brakes or jerk your steering wheel'; 'steady but firm steering keeps your vehicle in its lane as it decelerates'; 'turn on your hazard lights'; 'As underinflated tires roll down the road, their sidewall flexes more than it would if the tire were inflated properly' and 'with enough heat, the weak points of the sidewall can give way' (lines 1, 5, 6, 9, 10)",
+  "The Car Expert (UK), 'Tyre blowout' https://www.thecarexpert.co.uk/tyre-blowout/ :: front tyre: 'Hard braking can exaggerate the pull on the car to the right or left and could cause an accident'; 'The car will try to go to the direction of the blown tyre'; 'hold your steering wheel very tightly and stabilise the car' (lines 2, 12, 13)",
+  "Jalopnik, 'How To Survive A Tire Blowout On The Highway' https://jalopnik.com/2019868/how-to-survive-tire-blowout-on-the-highway/ :: 'Braking during a blowout actually makes things worse, because it can cause the wheels to lock up' and 'a loss of vehicle control'; 'gradually ease off the accelerator until the car slows down naturally' (lines 2, 8, 13)",
+  "Gulf News, 'Killer road in India: 4,956 accidents, 718 deaths on Yamuna Expressway in 5 years' (updated 31 Mar 2019) https://gulfnews.com/world/asia/india/killer-road-in-india-4956-accidents-718-deaths-on-yamuna-expressway-in-5-years-1.63034215 :: RTI reply (K.C. Jain): 'A total of 4,956 accidents, 718 deaths and 7,671 serious injuries were recorded on the Yamuna Expressway' between 'August 2012 to March 31, 2018'; YEIDA data: '12 per cent accidents due to tyre bursting'. 595 / 4,956 = 12.0 %, said as 'करीब हर आठवाँ' (1 in 8 = 12.5 %) (line 3)",
+  "The Hans India, '4956 accidents, 718 deaths on Yamuna Expressway in 5 years' https://www.thehansindia.com/news/national/4956-accidents-718-deaths-on-yamuna-expressway-in-5-years-516929 :: the same YEIDA figures: '595 or 12 per cent of these accidents were a result of burst tyres' (line 3)",
+  "The Quint, 'Highway to Hell: 548 killed in 5 years in road accidents on Yamuna Expressway' https://www.thequint.com/news/india/highway-to-hell-548-killed-in-5-years-in-road-accidents-on-yamuna-expressway-uttar-pradesh :: the Central Road Research Institute names overspeeding and tyre bursts as the main causes on the Yamuna Expressway (line 3, background)",
+  "Apollo Tyres, 'Tyre Burst - Most Common Reasons and Prevention' https://www.apollotyres.com/en-in/stories/blogs/tyre-guides/tyre-burst---most-common-reasons-and-prevention/ :: 'The excessive flexing caused by underinflation leads to increased friction and hence possible damage to the tyre structure'; 'During summers, some parts of northern India witness temperatures nearing 50 degrees Celsius'; 'Driving on the hot tarmac can cause tyre bursts'; 'Inspect your car tyres before starting a journey' (lines 10, 11)",
+  "Mechanism (lines 12-13): the burst tyre drags far more than the other three roll, so that corner is held back and the car pulls towards it (Michelin: 'an immediate pull toward the affected side'; AAA; The Car Expert); a hard brake adds to that pull and can lock the wheels, and 'the sudden pull toward the failed side combined with hard braking can cause a spin' (Michelin; The Car Expert: 'Hard braking can exaggerate the pull'; Jalopnik: wheels lock, loss of control). Shown as one red force arrow in the animation",
+  "Next Short (line 14): the Iron Pillar of Delhi (Qutb complex), about 1,600 years old (Gupta period, c. 400 CE), known for its resistance to corrosion; to be sourced in that Short",
+  "Demand: YouTube public search metadata read 2026-12-12 (see hook.asks)"
+ ],
+ "thumb": {
+  "t": 2.7,
+  "title": "Tyre *Phata!"
+ },
+ "thumb_variants": [
+  {
+   "t": 14.4,
+   "title": "Brake *Mat Dabana"
+  },
+  {
+   "t": 48.9,
+   "title": "Ye Galti *Ghuma Degi"
+  }
+ ]
+}

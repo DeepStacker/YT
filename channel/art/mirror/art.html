@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Mechanism (@MechanismIndia) channel art (2026-12-03). Render with art.sh in this folder (headless Chrome):
+     ?banner (2560x1440) or ?icon (800x800). The banner keeps all text inside YouTube's 1546x423 safe area. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Anton; src: url(../../../.agents/skills/faceless-shorts/shared/fonts/Anton-Regular.ttf); }
+@font-face { font-family: Deva; src: url(../../../.agents/skills/faceless-shorts/shared/fonts/NotoSansDevanagari.ttf); font-weight: 100 900; }
+@font-face { font-family: Inter; src: url(../../../.agents/skills/faceless-shorts/shared/fonts/Inter-Black.otf); }
+:root { --bg: #101318; --bg2: #1E2530; --brass: #F2A900; --steel: #DCE3EA; --teal: #1FC8B0; --mute: #9AA6B4; }
+html, body { margin: 0; background: var(--bg); overflow: hidden; }
+.stage { position: relative; background: radial-gradient(circle at 30% 50%, var(--bg2), var(--bg) 65%); }
+.banner { width: 2560px; height: 1440px; }
+.banner .safe { position: absolute; left: 507px; top: 508px; width: 1546px; height: 423px; display: flex; align-items: center; gap: 64px; }
+.title { font-family: Anton; color: var(--steel); font-size: 190px; line-height: 0.9; letter-spacing: 6px; }
+.deva { font-family: Deva; font-weight: 800; color: var(--brass); font-size: 58px; margin-top: 12px; }
+.tag { font-family: Inter; color: var(--mute); font-size: 34px; margin-top: 12px; letter-spacing: 2px; }
+.icon { width: 800px; height: 800px; display: flex; align-items: center; justify-content: center; }
+</style></head><body>
+<div id="root"></div>
+<script>
+// the mark: two meshing gears, a big steel one and a small brass one, the steel gear cut open to show its hub
+function gear(cx, cy, r, teeth, fill, hole) {
+  const d = [], n = teeth * 4;
+  for (let i = 0; i < n; i++) {   // square-ish teeth: out, out, in, in
+    const a = (i / n) * Math.PI * 2, rr = (i % 4 < 2) ? r : r * 0.84;
+    d.push(`${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`);
+  }
+  return `<polygon points="${d.join(' ')}" fill="${fill}"/><circle cx="${cx}" cy="${cy}" r="${r * hole}" fill="var(--bg)"/>`;
+}
+function mark(size) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 400 400">
+    ${gear(165, 215, 150, 12, 'var(--steel)', 0.46)}
+    <circle cx="165" cy="215" r="34" fill="var(--teal)"/>
+    ${gear(318, 92, 78, 8, 'var(--brass)', 0.38)}
+  </svg>`;
+}
+const mode = location.search.slice(1) || 'banner', st = document.createElement('div');
+st.className = 'stage ' + mode; document.getElementById('root').appendChild(st);
+if (mode === 'icon') st.innerHTML = mark(640);
+else st.innerHTML = `<div class="safe">${mark(380)}<div><div class="title">MECHANISM</div>
+  <div class="deva">भारत के सिस्टम, अंदर से</div><div class="tag">HOW INDIA'S SYSTEMS ACTUALLY WORK</div></div></div>`;
+</script></body></html>

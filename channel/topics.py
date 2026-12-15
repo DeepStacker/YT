@@ -1,5 +1,6 @@
 """Weekly topic signals for the channel (Python standard library, no keys or accounts).
 
+  python3 channel/topics.py radar      daily breakout radar (channel/radar.py): channel/radar/<today>.md
   python3 channel/topics.py            writes channel/topics/<today>.md and prints its path
 
 Three free signals, all read-only:
@@ -10,7 +11,7 @@ Three free signals, all read-only:
 The file is raw material: Claude scores it against docs/content-plan.md (section 8) and proposes topics. YouTube's
 pages are parsed without an API, so a layout change can empty the WATCH section; ASK and NEWS use stable endpoints.
 """
-import datetime, json, re, time, urllib.parse, urllib.request
+import datetime, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -84,4 +85,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:2] == ['radar']:   # daily breakout radar: channel/radar.py
+        import radar; radar.main(sys.argv[2:])
+    else: main()

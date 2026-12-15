@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Studio 3D</title>
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('fonts/NotoSansDevanagari.ttf'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Inter'; font-weight: 900; src: url('fonts/Inter-Black.otf'); }
+@font-face { font-family: 'Inter'; font-weight: 800; src: url('fonts/Inter-Black.otf'); }
+html, body { margin: 0; background: #111; height: 100%; } body { display: flex; align-items: center; justify-content: center; }
+#cv { display: block; width: 100vw; height: auto; } body.capture #cv { width: auto; } #gl { display: none; }
+</style></head>
+<body>
+<canvas id="cv" width="1920" height="1080"></canvas><canvas id="gl" width="1920" height="1080"></canvas>
+<script>if (location.search.includes('capture')) document.body.className = 'capture';</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="src/main.js"></script>
+</body></html>

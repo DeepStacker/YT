@@ -1,0 +1,92 @@
+[
+ {
+  "video": "memory-shortage",
+  "channel": "en",
+  "date": "2026-11-23",
+  "layout": "closeup",
+  "palette": "orange",
+  "variants": [
+   "split",
+   "number"
+  ],
+  "note": "repackaged 2026-11-24: Studio A/B test (title + thumbnail) of closeup/orange, split/red and number/yellow; the cartoon poster was retired"
+ },
+ {
+  "video": "tsmc",
+  "channel": "en",
+  "date": "2026-11-24",
+  "layout": "photo",
+  "palette": "teal",
+  "variants": [
+   "noir",
+   "number"
+  ],
+  "note": "replaced 2026-11-23 with the new shared layouts"
+ },
+ {
+  "video": "nvidia-spy",
+  "channel": "en",
+  "date": "2026-11-25",
+  "layout": "headline",
+  "palette": "white",
+  "variants": [
+   "photo",
+   "number"
+  ]
+ },
+ {
+  "video": "ai-debt",
+  "channel": "en",
+  "date": "2026-11-26",
+  "layout": "split",
+  "palette": "yellow",
+  "variants": [
+   "number",
+   "rocket"
+  ]
+ },
+ {
+  "video": "ai-power-bill",
+  "channel": "en",
+  "date": "2026-11-28",
+  "layout": "dossier",
+  "palette": "black",
+  "variants": [
+   "rocket",
+   "hotspot"
+  ]
+ },
+ {
+  "video": "undersea-cables",
+  "channel": "en",
+  "date": "2026-11-30",
+  "layout": "closeup",
+  "palette": "orange",
+  "variants": [
+   "noir",
+   "hotspot"
+  ]
+ },
+ {
+  "video": "hoover-dam",
+  "channel": "en",
+  "date": "2026-12-01",
+  "layout": "noir",
+  "palette": "blue",
+  "variants": [
+   "number",
+   "closeup"
+  ]
+ },
+ {
+  "video": "cheyenne-mountain",
+  "channel": "en",
+  "date": "2026-12-04",
+  "layout": "cutaway",
+  "palette": "green",
+  "variants": [
+   "photo",
+   "question"
+  ]
+ }
+]

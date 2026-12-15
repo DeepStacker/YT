@@ -1,0 +1,105 @@
+{
+ "style": "studio-3d",
+ "series": "ai-unmasked",
+ "title": "Why Your Next Phone Costs $100 More (It's Not the Camera) #shorts",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.35,
+ "outro": 1.0,
+ "gap": 0.24,
+ "music": "tension",
+ "say": {
+  "DRAM": "D RAM"
+ },
+ "strategy": {
+  "audience": "US/UK phone and laptop buyers who noticed prices going up and blame cameras, tariffs or inflation",
+  "search": "why are phones more expensive 2026; RAM prices 2026; memory shortage AI; Galaxy S26 price increase",
+  "hook_number": "Samsung raised Galaxy S26 US prices by about $100, blaming memory (Bloomberg); a 32 GB DDR5 kit went from $100-200 to about $350 (Tom's Hardware)",
+  "why_views": "Everyone buying a phone this season feels it; the memory shortage is one of the biggest tech stories of late 2026; second video in the approved map-to-street 3D look: real models of the phone, memory, servers and factory",
+  "earning": "US tech-buyer audience (high ad value); feeds the AI Unmasked playlist and the long memory-shortage video",
+  "next": "The long video on who is collecting the memory money (memory-shortage), linked as the Related video"
+ },
+ "lines": [
+  {
+   "text": "Your next phone could cost a hundred dollars more.",
+   "caps": "Your next *phone | could cost | a *hundred dollars | *more",
+   "hook": true,
+   "beat": "surprise"
+  },
+  {
+   "text": "Samsung just raised its Galaxy prices by about that much, and it's not the camera.",
+   "caps": "*Samsung | just *raised | its *prices | and it's *not | the *camera"
+  },
+  {
+   "text": "It's the memory. And by the end, you'll know when it gets cheaper again.",
+   "caps": "It's the *memory | by the *end | you'll know | when it gets *cheaper",
+   "open_loop": true,
+   "beat": "tension"
+  },
+  {
+   "text": "A gaming memory kit cost a hundred and fifty dollars last year.",
+   "caps": "A *memory kit | cost *$150 | last *year"
+  },
+  {
+   "text": "Now it's over three fifty.",
+   "caps": "Now it's | over *$350",
+   "beat": "surprise"
+  },
+  {
+   "text": "So where did all the memory go? Into AI.",
+   "caps": "So *where | did it *go? | Into *AI",
+   "beat": "tension"
+  },
+  {
+   "text": "Every AI chip carries towers of memory, twelve chips stacked on top of each other.",
+   "caps": "every AI *chip | carries *towers | of memory | *twelve | *stacked",
+   "beat": "awe"
+  },
+  {
+   "text": "SK hynix, one of the biggest makers, says it's sold out through twenty twenty nine.",
+   "caps": "*SK hynix | one of the *biggest | *sold out | through *2029",
+   "beat": "surprise"
+  },
+  {
+   "text": "Buying a phone? Check the memory size, not just the price.",
+   "caps": "Buying a *phone? | check the *memory | not just | the *price",
+   "cta": "mid"
+  },
+  {
+   "text": "The cheapest phones were hit hardest. Sales under a hundred dollars fell almost sixty percent.",
+   "caps": "the *cheapest | hit *hardest | under *$100 | fell almost *60%",
+   "beat": "tension"
+  },
+  {
+   "text": "So when does it get cheaper? New memory factories open in late twenty twenty seven.",
+   "caps": "When does it get *cheaper? | new *factories | open in | late *2027",
+   "payoff": true,
+   "beat": "relief"
+  },
+  {
+   "text": "Until then, AI gets the memory first, and you pay the difference.",
+   "caps": "Until then | *AI goes first | and *you | pay the *difference"
+  },
+  {
+   "text": "Subscribe to see who's getting rich from this. Would you wait, or buy now?",
+   "caps": "*Subscribe | who's getting *rich | Would you *wait | or *buy now?",
+   "cta": "end"
+  }
+ ],
+ "sources": [
+  "Samsung Galaxy S26 US prices +~$100, blamed on memory (Bloomberg via The Next Web): https://thenextweb.com/news/samsung-s26-price-rise-memory",
+  "32GB DDR5 kit ~$100-200 (Oct 2025) to ~$350-375 (Tom's Hardware): https://www.tomshardware.com/pc-components/ddr5/32gb-of-ddr5-now-costs-usd375-minimum-ai-shortage-continues-to-squeeze-pc-building",
+  "HBM: 12-high stacks of DRAM dies (Micron/SK hynix HBM3E 12-high), Counterpoint Q3 2026: https://www.counterpointresearch.com/en/insights/dram-super-cycle-nears-dollar-200b",
+  "SK hynix: DRAM/HBM effectively sold out through 2029 (Korea JoongAng Daily): https://koreajoongangdaily.com/business/sk-hynix-says-dram-hbm-booked-through-2029-as-profit-soars-to-62b/12942008",
+  "IDC, 26 Aug 2026: average smartphone price +27.6% to $581; sub-$100 phones down almost 60% in Q2: https://idc.com/resource-center/blog/smartphone-shipments-set-for-record-16-7-drop-in-2026-as-the-memory-crisis-hits-full-force",
+  "Micron Idaho fab: first DRAM wafer output 2H 2027: https://www.tomshardware.com/pc-components/dram/micron-details-new-u-s-fab-projects-idaho-fab-1-comes-online-in-2h-2027-new-york-fabs-come-later-hbm-assembly-in-the-u-s"
+ ],
+ "format": "short",
+ "photos": [
+  {
+   "commons": "SK hynix",
+   "file": "commons-sk-hynix-0.jpg",
+   "note": "Photo: 4300streetcar, CC BY 4.0, Wikimedia Commons"
+  }
+ ]
+}

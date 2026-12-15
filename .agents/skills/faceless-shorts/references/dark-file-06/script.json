@@ -1,0 +1,307 @@
+{
+ "style": "inside-out",
+ "series": "dark-files",
+ "title": "Hackers Ran Up a $740,000 AI Bill on Other People's Keys | Dark File 06 #shorts",
+ "look": "bold",
+ "lang": "en-us",
+ "engine": "emotion",
+ "emotion": "calm",
+ "seed": 7,
+ "lead": 0.2,
+ "outro": 0.8,
+ "gap": 0.2,
+ "music": "tension",
+ "strategy": {
+  "audience": "US/UK/AU developers, tech workers and AI users scrolling Shorts",
+  "search": "Railway breach; stolen AI API keys; AI bill hacked",
+  "hook_number": "About $740,000 of AI usage run up on stolen customer keys (Railway, Nov 2026)",
+  "why_views": "fresh (Railway's final report 10 Nov 2026) dark true story in our AI-security lane; Dark Files hold viewers best on our channel (46-77% stayed)",
+  "earning": "US tech audience; security and AI ads; feeds the Dark Files playlist",
+  "next": "Dark File 07; the AI-security long video"
+ },
+ "sources": [
+  "The Hacker News, Nov 2026: Railway says stolen customer AI keys: https://thehackernews.com/2026/11/railway-says-stolen-customer-ai-keys.html",
+  "BleepingComputer, Nov 2026: Railway breach leads to $740,000 in fraudulent AI charges; up to about 100,000 workspaces (at most 1.85%) may have had environment variables exposed: https://bleepingcomputer.com/news/apple/railway-breach-leads-to-740-000-in-fraudulent-ai-charges",
+  "CSO Online, Nov 2026: hackers stole AI credentials for about $740,000 of free compute; Railway picked up the bill: https://www.csoonline.com/article/4247578/hackers-stole-ai-credentials-to-get-740000-in-free-compute-railway-picked-up-the-bill.html",
+  "iTnews, 12 Nov 2026: Railway attackers ran up US$740,000 on stolen AI keys; Railway believes the keys were meant for resale through relay services: https://www.itnews.com.au/news/app-hoster-railway-attackers-ran-up-us740000-on-stolen-ai-keys-630277",
+  "Breach disclosed 22 Oct 2026; final report 10 Nov 2026 (Railway first said it could not refund the charges, then said it would cover what AI providers decline to refund), per the coverage above. Figures are Railway's. The screens are illustrations."
+ ],
+ "lines": [
+  {
+   "text": "Hackers ran up a seven hundred and forty thousand dollar bill, on other people's accounts.",
+   "hook": true,
+   "beat": "shock",
+   "emotion": "dramatic",
+   "caps": "A *$740,000 bill | on *other people's | accounts.",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "$740,000",
+     "NOT",
+     "THEIR BILL"
+    ],
+    "bg": "red",
+    "hi": 0
+   }
+  },
+  {
+   "text": "October twenty twenty six.",
+   "beat": "tension",
+   "emotion": "calm",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "OCTOBER",
+     "2026"
+    ],
+    "bg": "#1A1F2B",
+    "hi": 1
+   }
+  },
+  {
+   "text": "Cloud company Railway finds intruders inside.",
+   "scene": {
+    "type": "timeline",
+    "mood": "worry",
+    "kicker": "DARK FILE 06",
+    "bg": "#1A1F2B",
+    "events": [
+     {
+      "year": 2026,
+      "label": "Railway finds intruders",
+      "on": "Railway"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Railway runs apps for developers, and many of those apps keep secret keys there.",
+   "emotion": "calm",
+   "scene": {
+    "type": "flow",
+    "mood": "think",
+    "kicker": "HOW IT WORKS",
+    "bg": "#1A1F2B",
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "A developer's app",
+      "on": "apps"
+     },
+     {
+      "icon": "db",
+      "label": "Stored on Railway",
+      "on": "keep"
+     },
+     {
+      "icon": "ai",
+      "label": "Secret keys that pay for AI",
+      "on": "keys"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Keys that pay for artificial intelligence, by the minute.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "swipe",
+    "mood": "worry",
+    "kicker": "A SECRET KEY",
+    "bg": "#2A0D12",
+    "tapOn": "Keys",
+    "feeOn": "minute",
+    "fee": "$ PER USE",
+    "bank": "AI PROVIDERS"
+   }
+  },
+  {
+   "text": "The intruders reached the place where those keys were stored.",
+   "beat": "shock",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "locked",
+    "mood": "shock",
+    "bg": "#2A0D12",
+    "doc": "SECRET KEYS",
+    "badge": "INTRUDER",
+    "on": "reached"
+   }
+  },
+  {
+   "text": "Up to a hundred thousand workspaces may have had their secrets exposed.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "many",
+    "mood": "shock",
+    "kicker": "WORKSPACES AT RISK (RAILWAY)",
+    "bg": "#1A1F2B",
+    "icon": "store",
+    "counter": {
+     "to": 100000,
+     "label": "UP TO, AT MOST 1.85% OF ALL"
+    }
+   }
+  },
+  {
+   "text": "Do you know where your passwords and keys are stored? Tell me in the comments.",
+   "cta": "mid",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "text": "Mine are in...",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "Then the bills came. About seven hundred and forty thousand dollars of computing, Railway says.",
+   "beat": "shock",
+   "emotion": "intense",
+   "caps": "About *$740,000 | of computing.",
+   "scene": {
+    "type": "cash",
+    "mood": "shock",
+    "kicker": "RAILWAY'S FIGURE",
+    "bg": "#2A0D12",
+    "items": [
+     {
+      "label": "AI USAGE ON STOLEN KEYS",
+      "value": 740,
+      "text": "$740K",
+      "on": "seven"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Railway believes the keys were meant to be resold.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "scale",
+    "mood": "worry",
+    "kicker": "THE MOTIVE (RAILWAY'S VIEW)",
+    "bg": "#1A1F2B",
+    "left": {
+     "label": "Stolen keys"
+    },
+    "right": {
+     "label": "Resold, cheap"
+    },
+    "tilt": "right",
+    "on": "resold"
+   }
+  },
+  {
+   "text": "Cheap access to expensive artificial intelligence, for someone else.",
+   "emotion": "dramatic",
+   "beat": "tension",
+   "scene": {
+    "type": "swipe",
+    "mood": "worry",
+    "kicker": "RESOLD",
+    "bg": "#2A0D12",
+    "tapOn": "Cheap",
+    "feeOn": "expensive",
+    "fee": "STOLEN ACCESS",
+    "bank": "RELAY SELLERS"
+   }
+  },
+  {
+   "text": "At first, Railway said it couldn't refund the charges.",
+   "beat": "tension",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "receipt",
+    "mood": "worry",
+    "kicker": "OCTOBER",
+    "bg": "#1A1F2B",
+    "items": [
+     [
+      "AI usage",
+      "$$$"
+     ],
+     [
+      "AI usage",
+      "$$$"
+     ],
+     [
+      "AI usage",
+      "$$$"
+     ]
+    ],
+    "total": "$740K",
+    "stamp": {
+     "text": "NO REFUND",
+     "on": "refund"
+    }
+   }
+  },
+  {
+   "text": "In November, it said it would cover what the providers wouldn't.",
+   "beat": "relief",
+   "emotion": "calm",
+   "scene": {
+    "type": "receipt",
+    "mood": "happy",
+    "kicker": "NOVEMBER",
+    "bg": "#1D3A2A",
+    "items": [
+     [
+      "AI usage",
+      "$$$"
+     ],
+     [
+      "AI usage",
+      "$$$"
+     ],
+     [
+      "AI usage",
+      "$$$"
+     ]
+    ],
+    "total": "$740K",
+    "stamp": {
+     "text": "RAILWAY PAYS",
+     "on": "cover"
+    }
+   }
+  },
+  {
+   "text": "So if you use one of these keys, set a spending limit.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "icon": "card",
+    "title": "Set a spending limit",
+    "sub": "many providers let you cap spending",
+    "on": "limit"
+   }
+  },
+  {
+   "text": "And change the key the moment something looks wrong.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "icon": "hook",
+    "title": "Rotate the key",
+    "sub": "a reported theft doesn't cancel it for you",
+    "on": "change"
+   }
+  },
+  {
+   "text": "This was Dark File six. Subscribe if you want File seven.",
+   "cta": "end",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "kind": "subscribe",
+    "mood": "point",
+    "next": "DARK FILE 07 IS NEXT",
+    "on": "Subscribe"
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "title": "Peel the Stack Studio: intro reel",
+  "note": "Promo for the Fiverr seller account (gig video and profile intro), not a channel video: no series, no upload block, so the channel gates in engage.py do not apply. Built by src/main.js (own renderer); see README.md.",
+  "style": "studio-3d",
+  "format": "wide",
+  "voice": "am_michael",
+  "voice_fx": "broadcast",
+  "speed": 0.97,
+  "lead": 1.6,
+  "gap": 0.3,
+  "outro": 2.9,
+  "music": {
+    "file": "data/music.wav",
+    "gain": 4.5
+  },
+  "say": {
+    "3D": "three D"
+  },
+  "lines": [
+    {
+      "text": "Peel the Stack Studio.",
+      "gap": 0.6
+    },
+    {
+      "text": "We make videos that show how things really work.",
+      "gap": 0.6
+    },
+    {
+      "text": "Faceless Shorts for your channel.",
+      "gap": 0.35
+    },
+    {
+      "text": "Thirty to sixty second explainers,"
+    },
+    {
+      "text": "and product videos.",
+      "gap": 0.6
+    },
+    {
+      "text": "Everything is animated in our own engine:"
+    },
+    {
+      "text": "3D scenes, motion graphics, charts and maps.",
+      "gap": 2.2
+    },
+    {
+      "text": "Here's how it works.",
+      "gap": 0.4
+    },
+    {
+      "text": "We write the script, and fact-check it.",
+      "gap": 0.3
+    },
+    {
+      "text": "A clear AI voiceover, like this one, in English or Hindi.",
+      "gap": 0.3
+    },
+    {
+      "text": "We animate every line,"
+    },
+    {
+      "text": "add word-timed captions,"
+    },
+    {
+      "text": "and check every frame before delivery.",
+      "gap": 0.6
+    },
+    {
+      "text": "You get the finished video, ready to post, with full usage rights.",
+      "gap": 1.2
+    },
+    {
+      "text": "Peel the Stack Studio."
+    },
+    {
+      "text": "Send us your idea."
+    }
+  ]
+}

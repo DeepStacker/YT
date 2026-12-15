@@ -1,0 +1,2 @@
+# Sample cuts are rendered from our videos (rebuildable, 8-10 MB each); keep them out of git.
+samples/*.mp4

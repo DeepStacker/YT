@@ -44,9 +44,29 @@ The 3D kits are not order-independent (for example `Human.pose()` keeps the last
 `look`), so 3D videos render with one browser. Making those kits pure would unlock parallel 3D rendering; it changes
 how existing 3D shots look where they relied on carried-over state, so it needs its own review.
 
-## First whole video with the new tools (`videos/ai-bubble`, 8 min 17 s, 2026-11-16)
+## First whole video with the new tools (`ai-bubble` (published; folder removed after upload), 8 min 17 s, 2026-11-16)
 
 Measured on the wall clock, load about 5-7: pre-voice script check 0.02 s per run (three rounds of fixes before any
 voice was made) · voice-over 83 s · word timing 56 s · check + cues + sound mix 10 s · render 84 s (14,920 frames,
 4 browsers) · subtitles, upload text, thumbnail and contact sheet 5 s. From starting the script to the finished
 MP4: 464 s (under 8 minutes), not counting the fact research done before it.
+
+## GPU test, 3D (2026-11-21, owner asked whether the Mac GPU is used)
+Chrome draws WebGL on the Apple GPU by default ("ANGLE Metal Renderer: Apple M4 Pro"); `SOFTWARE_GL=1` forces the
+CPU (SwiftShader). 10 s (300 frames) of `dark-file-05` (published; folder removed after upload) (Night File 3D), 4 browsers (the order probe passed),
+machine load about 3-5, silent:
+
+| Setting | Wall clock | Render |
+|---|---|---|
+| GPU, normal quality | 13 s | 6 s |
+| GPU, sharp preset (`QS='&res=1.5&shadow=4096'`) | 10 s | 7 s |
+| CPU only (`SOFTWARE_GL=1`) | 95 s | 71 s |
+
+The GPU is about 12x faster than the CPU here; the sharp preset costs almost nothing on it, so use it for 3D masters.
+Frames from the three versions look the same.
+
+## GPU test, 2D (2026-11-21, owner asked to use the GPU for 2D too)
+`GPU2D=1` (new switch in `capture.mjs`) lets Chrome draw the 2D canvas on the GPU. 60 s of `nvidia` (published; folder removed after upload) (wide, 1,800
+frames, 4 browsers), run in both orders: **CPU canvas 30 s, GPU canvas 52-53 s**; the images differ slightly
+(PSNR 43.9 dB, not visible). Copying every finished frame back from the GPU costs more than drawing flat shapes on
+the CPU, so 2D stays on the CPU by default; 3D (WebGL) stays on the GPU, where it is 12x faster.

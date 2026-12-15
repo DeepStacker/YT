@@ -51,5 +51,201 @@
     "airpods",
     "airbnb",
     "aim "
-  ]
+  ],
+  "radar": {
+    "seeds": [
+      {
+        "q": "ai data centers electricity bills",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "nvidia ai chip news",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "openai news this week",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "ai agents spending money",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "ai bubble",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "chatgpt ads",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "ai layoffs jobs",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "ai chip shortage memory prices",
+        "series": "ai-unmasked"
+      },
+      {
+        "q": "how companies make money secret",
+        "series": "makes-money"
+      },
+      {
+        "q": "hidden fees subscription",
+        "series": "makes-money"
+      },
+      {
+        "q": "costco business model",
+        "series": "makes-money"
+      },
+      {
+        "q": "amazon prime price increase",
+        "series": "makes-money"
+      },
+      {
+        "q": "shrinkflation grocery prices",
+        "series": "makes-money"
+      },
+      {
+        "q": "credit card rewards trap",
+        "series": "makes-money"
+      },
+      {
+        "q": "outage cloudflare aws down",
+        "series": "internet-breakdowns"
+      },
+      {
+        "q": "internet outage explained",
+        "series": "internet-breakdowns"
+      },
+      {
+        "q": "data breach millions of users",
+        "series": "internet-breakdowns"
+      },
+      {
+        "q": "undersea cable cut internet",
+        "series": "internet-breakdowns"
+      },
+      {
+        "q": "hacker stole millions",
+        "series": "dark-files"
+      },
+      {
+        "q": "cyberattack company shut down",
+        "series": "dark-files"
+      },
+      {
+        "q": "tech scandal exposed",
+        "series": "dark-files"
+      },
+      {
+        "q": "ai deepfake scam",
+        "series": "dark-files"
+      },
+      {
+        "q": "gta 6 money",
+        "series": "game-money"
+      },
+      {
+        "q": "video game prices increase",
+        "series": "game-money"
+      },
+      {
+        "q": "steam xbox playstation news",
+        "series": "game-money"
+      },
+      {
+        "q": "game studio layoffs",
+        "series": "game-money"
+      },
+      {
+        "q": "is it worth it tech price",
+        "series": "worth-it"
+      },
+      {
+        "q": "iphone price vs cost to make",
+        "series": "worth-it"
+      },
+      {
+        "q": "ram ssd prices rising",
+        "series": "worth-it"
+      },
+      {
+        "q": "tariff electronics prices",
+        "series": "worth-it"
+      },
+      {
+        "q": "impossible engineering explained 3d",
+        "series": "invented"
+      },
+      {
+        "q": "how it was invented",
+        "series": "invented"
+      },
+      {
+        "q": "inside the biggest machine in the world",
+        "series": "invented"
+      },
+      {
+        "q": "how is it made inside factory",
+        "series": "invented"
+      },
+      {
+        "q": "what happens if the internet shuts down",
+        "series": "internet-breakdowns"
+      },
+      {
+        "q": "how a chip is made 3d",
+        "series": "invented"
+      }
+    ],
+    "news_queries": [
+      "AI chips Nvidia",
+      "AI data centers electricity",
+      "OpenAI",
+      "big tech layoffs",
+      "cyberattack data breach",
+      "consumer prices subscription fees",
+      "tariffs electronics prices",
+      "GTA 6 video game industry",
+      "internet outage cloud"
+    ],
+    "us_uk_words": [
+      "us ",
+      "u.s.",
+      "american",
+      "america",
+      "uk ",
+      "britain",
+      "british",
+      "dollar",
+      "$",
+      "£",
+      "amazon",
+      "walmart",
+      "costco",
+      "tariff",
+      "fed ",
+      "irs",
+      "medicare",
+      "bills",
+      "prices",
+      "apple",
+      "google",
+      "microsoft",
+      "nvidia",
+      "openai",
+      "tesla",
+      "meta ",
+      "netflix",
+      "comcast",
+      "at&t",
+      "verizon",
+      "ofgem",
+      "nhs",
+      "tesco"
+    ],
+    "max_requests": 110,
+    "delay_s": 3
+  }
 }

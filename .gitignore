@@ -32,9 +32,17 @@ videos/*/review/
 videos/*/renders/
 videos/style-examples/
 **/data/voice-cache/
+# satellite map crops (scripts/mapdata.py build): rebuilt from ~/.faceless-shorts/maps; countries.json stays as the record
+**/data/map/sat.jpg
+# AI illustrations (scripts/aiclip.py): frame sequences are rebuilt from the prompts; the manifest is the provenance record
+**/data/ai/*
+!**/data/ai/manifest.json
 
 # YouTube API credentials live in ~/.faceless-shorts; never commit a copy
 **/youtube-client.json
 **/youtube-token.json
 **/client_secret*.json
 youtube-stats.json
+
+# Daily trend radar: raw responses (rebuilt on demand)
+channel/radar/.cache/

@@ -36,7 +36,7 @@ report) · C = single-channel test, creator heuristic or vendor blog.
 
 ## 3. What this means for our videos
 
-Measured against the findings, `videos/company-ai-nova` has these gaps:
+Measured against the findings, `company-ai-nova` (archived in ~/PeelTheStack-archive/videos/) has these gaps:
 
 1. **Weak first 3 seconds** (finding 1, 6): it opens on an abstract stack of blocks. The strongest moment, the AI
    confidently giving a wrong answer, arrives at 30 s.
@@ -105,3 +105,126 @@ millions of US views. The route that fits the numbers is **English videos for US
 finance, with long videos (5-10 minutes, 16:9) earning the money and Shorts bringing viewers to them**. A Hindi
 version of each video costs little with this system (same shots, translated script) and can run as a second channel.
 The system does not make 16:9 long videos yet.
+
+## 6. Retention, suspense and packaging: what viral creators do (research 2026-11-21)
+Two research passes after the owner asked for videos that hold attention through suspense, real pictures and a better
+way of talking. The evidence is thin outside packaging: most narration advice is creator experience, not measured data.
+Grades: STRONG = measured dataset or official, CREATOR = practitioner experience, WEAK = vendor or unverified.
+
+**Policy limits (STRONG).** YouTube's July 2026 clarification of "inauthentic content" names three kinds it will not pay:
+template-made or repetitive videos, "emotionally manipulative formulas" or shock only for views, and AI personas posing as
+experts giving financial, legal, health or political advice ([Tubefilter](https://www.tubefilter.com/2026-07-13/youtube-inauthentic-content-monetization-policy-update/),
+[TechCrunch](https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/)).
+So we use suspense the video pays off, never bait; we keep "not financial advice" on money videos; and we vary structure.
+
+**Benchmarks.** Long videos: about 30% average viewed is realistic for 6-9 minutes; the top quarter of 21,755 videos keep
+41%+ ([AIR](https://air.io/en/youtube-hacks/watch-time-vs-average-view-duration), STRONG-ish). A drop at about 30 s means
+the intro is too long ([YouTube](https://support.google.com/youtube/answer/9314415), STRONG). Shorts: watch "viewed vs
+swiped away" in Studio; length studies conflict, so we test 25-35 s against 50-60 s ourselves.
+
+**Script techniques we adopt (CREATOR).**
+- Three-level hook: line one restates the title's promise in new words, the picture shows it at the same moment, and the
+  next line restates why it matters ([1of10](https://1of10.com/blog/storytelling-techniques-top-youtubers-use-to-keep-viewers-hooked)).
+- Context by about 7 s and a second hook by about 30 s; spend the most effort on the first minute (Paddy Galloway,
+  [summary](https://thetranscriptdesk.substack.com/p/the-new-rules-of-youtube-2025-edited)).
+- Open loops paid off at the same intensity they were set up ([Jay Acunzo](https://jayacunzo.com/blog/open-loops-a-simple-technique-to-make-your-stories-more-gripping));
+  a bridging "but / so" line before every chapter break; each section raises the stakes; a pattern break (silence, a
+  real photo, a sudden number) at key moments; a re-engagement beat about every 3 minutes at the least (MrBeast's leaked
+  production guide, [Tubefilter](https://www.tubefilter.com/2024/09/17/mrbeast-internal-production-guide-leaked-key-points/)).
+- Shorts (Jenny Hoyos, [vidIQ](https://vidiq.com/blog/post/how-jenny-hoyos-gets-10m-views-per-youtube-short)): write the
+  hook and the last line first; conflict → resolution → new conflict, chained with "but" and "so"; the hook reads on
+  mute (a clear picture of the gist); end on a new question or a line that flows back into the first. Never end with
+  "watch my full video".
+- Dark Files: calm documentary voice, crime → investigation → resolution → what it means, court records and filings as
+  evidence on screen, no graphic images, reconstructions labelled.
+
+**Thumbnails and titles.** vidIQ's 500 breakout thumbnails (July 2026): 69% show a face, 89% a face or high contrast,
+most text is three words or fewer, only 5% an exaggerated expression ([vidIQ](https://vidiq.com/research/youtube-thumbnail-study/),
+STRONG as a description, not causation); another 300k-video study found faces and no faces perform about the same
+([SEJ](https://www.searchenginejournal.com/do-faces-help-youtube-thumbnails-heres-what-the-data-says/563944/)). So a real
+face of the person in the story is good when we have one; otherwise an object or number. Write many title options
+(Galloway: 30+), keep titles near 50 characters, one curiosity gap (versus, superlative, "what really happens"). YouTube's
+Test & compare works on long videos only and judges watch time, not clicks ([YouTube](https://support.google.com/youtube/answer/16391400)).
+
+**Not found:** no reliable data on cuts per second, words per minute, loop endings, the number of facts per Short, or
+part-2 Shorts. Those stay our own rules and tests, measured in `docs/video-metrics.csv`.
+
+## 7. How the top 3D explainers do it: a frame-by-frame study (2026-11-21)
+Studied in the browser, frame by frame with exact seeks (no downloads; audio not heard): Branch Education, "How are
+Microchips Made?" (12.0M views, 27:48) and a Zack D. Films Short (15M views in 8 days, 55 s). Rules for our own,
+original style (Studio 3D):
+- **Hook (long):** a big number about the viewer's own object ("inside this phone are N chips"), then a size analogy,
+  then where it happens with scale stats, then a roadmap by about 1:30, then the story. The question stays open and
+  is answered step by step.
+- **Hook (Short):** an odd, specific person or fact, then "But he wasn't X. He was Y.", then a before/now contrast,
+  then the name of the concept, then an emotional reframe; the last image loops back to the first.
+- **Pacing:** long videos about 12 distinct shots in the first 60 s (a cut every ~5 s), then a cut every 8-10 s with the
+  camera always gliding in between; Shorts about 8 shots in the first 10 s, then 2.5-4 s per shot. Every cut is a scale
+  or subject change (macro, then medium, then wide); never the same framing twice in a row. Nothing is ever static.
+- **Picture:** realistic hero objects on a clean dark or single-colour set; "scale zoom-throughs" (device, chip,
+  wires); size references (a bus next to a machine); price tags as physical 3D tags on the object; dimensions as
+  bracket lines with ticks; everything but the subject desaturated when focusing; ghost objects sliding into
+  side-by-side comparisons; one colour per meaning (green = this area, blue = these parts, red = cost/danger).
+- **Labels:** 1-3 words, thin sans with a soft glow, a hairline leader to the part, faded in when the noun is spoken,
+  held 2-3 s.
+- **Voice:** long videos calm and exact (20-30 word sentences, a number with its unit every 5-7 s, "zooming in even
+  further" transitions, no hype); Shorts 6-12 word sentences, concrete nouns, one concept name.
+- **Shorts characters:** one recurring expressive host, costume swaps for roles, a colour-grade flip at the emotional beat.
+
+## 8. Our own retention curves: where our viewers leave (measured 2026-11-26)
+Source: YouTube Analytics API, 28 days to 26 Nov (36 videos, 4,646 views, 10 subscribers gained, about 2 per 1,000 views;
+26 % of known-country views from high-paying countries). Curves from `youtube.py retention` (audienceWatchRatio at
+each share of the video; 1.00 = everyone who started, above 1 = replays). Samples are small (60-1,300 views per video):
+treat these as strong hints, and re-check on the 3D Shorts at their 48-hour review.
+
+| Video | Length | 10 % | 20 % | 30 % | 50 % | end |
+|---|---|---|---|---|---|---|
+| GTA 6 made $1.8B in a day (Short) | 36 s | 1.02 | 0.78 | 0.57 | 0.39 | 0.10 |
+| GTA 6 costs $80 (Short) | 45 s | 1.04 | 0.74 | 0.61 | 0.43 | 0.07 |
+| Google Maps traffic (Short) | 41 s | 1.00 | 0.75 | 0.48 | 0.37 | 0.01 |
+| Costco 2 cents (Short) | 29 s | 1.01 | 0.74 | 0.46 | 0.32 | 0.04 |
+| **$50 fill-up, station keeps $2 (Short, best)** | 31 s | 1.12 | **0.91** | **0.74** | **0.58** | **0.17** |
+| Nvidia made $65B (long) | 8:21 | 0.50 | 0.38 | 0.31 | 0.31 | 0.12 |
+| AI is eating the RAM (long) | 9:32 | 0.15 | 0.08 | 0.08 | | |
+
+**Finding 1, Shorts: the hook works; the second beat loses a quarter of viewers.** Every Short holds about 100 % for
+its first 3-4 s, then drops 25 % between 10 % and 20 % of its length (seconds 4-8). What was said there (archived
+subtitles): GTA day one, a hedged comparison ("By one estimate, that's more than the film The Odyssey has made in its
+whole run"); GTA price, a restatement ("But that's not the whole story. Rockstar priced the standard edition at
+79.99..."); Maps, the answer itself ("So how does it know? Phones."), which closes the question the hook opened. The
+one Short that kept 91 % stacked a new, bigger surprise every 3 s ("$50 on gas, the station keeps about 2" →
+"35-40 cents a gallon" → "the banks take 8 cents" → "about 13 cents is left"). So beat two must raise the stake with
+a new fact, never explain, hedge, restate or answer.
+**Finding 2, Shorts: almost nobody reaches the end** (1-17 %), so no replays, which is what pushes a Short to wider
+test audiences. The 3D Shorts' payoff-in-the-last-20 % and `"loop"` rules (2026-11-25) target exactly this.
+**Finding 3, long videos lose half their viewers in the first minute.** Nvidia: −25 % by 15 s and −50 % by 50 s.
+Its first minute: a table of contents ("In this video, where that money really comes from..."), then basics an
+informed viewer already knows ("You asked an AI a question... a data center, a warehouse full of computers"), then
+company history ("founded in 1993 by three engineers"). That breaks §9 of the content plan (no 101 padding) in the
+place that costs most. The RAM video lost 85 % in its first minute.
+**What changes** (rules for the next videos; AGENTS.md "Hook in the first 2-4 s"):
+- Shorts: line 2 (about 3-8 s) is a second, bigger surprise that keeps the hook's question open; no hedging
+  ("by one estimate"), no restating, no answer before the last 20 %.
+- Long videos: no "in this video" list and no basics or history in the first 60 s; after the hook, go straight into
+  the strongest scene of the story, and save background for after the first rehook.
+- Check every upload's curve with `youtube.py retention <id> --video videos/<name>` at the 48-hour review, and write
+  each lesson here.
+
+## 9. Progress review across every channel (2026-11-27, analytics to 24 Nov: YouTube lags 2-3 days)
+**English YouTube (@PeeltheStack), last 28 days:** 4,854 views, 16.8 watch hours, +15/-3 subscribers (12 total), 78 likes, 3 comments, 0 shares, average view 22 s. 96% of views are Shorts and 90% come from the Shorts feed; search 239, related videos 130. Long videos: 203 views and 4.6 watch hours in 28 days (YPP needs 4,000 h; Shorts-feed watch time doesn't count). Daily views jumped from about 100 to 1,636 on 20-21 Nov (the GTA 6 Shorts: 1,292 and 1,231 views, 46% viewed, retention 0.55-0.57 against similar videos, i.e. above typical) and fell back to 136-213 a day by 23-24 Nov.
+- **Audience:** India 44% of views, US 13%, Indonesia and the Philippines next; high-paying-country share 27% views-weighted (target 50%). The same GTA topic split by angle: "$1.8 billion in one day" went 83% India, "$80 costs less than GTA 5 did" 58% high-paying: the US-stakes framing (a price, "you") is what reaches the paying audience.
+- **Weak spots:** long videos (RAM long 11% viewed, Nvidia 27%, outage 21%); Google Maps Short reached 563 views but retained badly (0.06 relative); 0 shares and 3 comments in a month: the end questions are not pulling replies.
+- **Too early to judge:** the 3D story Shorts (growth plan from 25 Nov: microwave 26 Nov, sinking car and elevator 27-28 Nov) and the US-prime-time slots (from 22 Nov) have no analytics yet.
+
+**Hindi YouTube (@PeeltheStackHindi):** 2 Shorts, 3 views, 0 subscribers so far; the first Hindi-first 3D Shorts go out 27-30 Nov with the new IISc narrator. Judge after 2 weeks.
+
+**Facebook Page:** 12 published Reels, about 3 plays in total. Most likely cause: the Graph API app "Peel the Stack Publisher" is still in development mode, and content posted by a development-mode app is generally visible only to the app's admins/testers. Fix: take the app Live (needs the privacy-policy URL, which the blog has, and accepting Meta's terms: the owner's yes) or stop investing in Facebook.
+**Instagram:** 2 Reels by hand (the API is blocked by the owner's Meta restriction); too early.
+**Blog:** 18 articles, 15 views in total since 22 Nov: Google sends nothing yet. Fix: add the blog to Google Search Console and submit its sitemap (owner's yes: new service/terms), link each article from its video's description (deliver.py) and pin comments.
+**Affiliate:** Amazon US 3 clicks, 0 orders in 30 days; Cuelinks 0.
+
+**Verdict:** the Shorts engine is the only thing producing reach, and it works when the topic is something people already know with a concrete number and a "you" (GTA price, Costco, gas station). Long videos are not working yet and cost the most to make. Changes (2026-11-27):
+1. Long videos: pause new long-video production until a Short topic proves itself (more than 1,000 views and above-typical retention); then make the long video on that proven topic (e.g. GTA 6's money), in the 3D story style, with no host-cartoon thumbnail. The weekly target becomes Shorts first.
+2. Shorts: keep 1-2 a day in the 3D story format; lead with a US/UK price or a direct "you" stake (the $80 framing, not the $1.8B framing); every Short ends on a question people can answer in one word or number (state, price, yes/no) to draw comments.
+3. Follow the winners: a Short above 1,000 views gets 2-3 follow-ups in its formula within the week (GTA: next game-money Shorts).
+4. Facebook: fix the app mode or stop; Blog: Search Console; both need the owner's yes.

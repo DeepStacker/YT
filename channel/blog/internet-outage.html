@@ -1,0 +1,73 @@
+<!-- {"title": "Why Can One Outage Take Down Half the Internet?", "labels": ["Outages", "Internet Breakdowns", "Cloud"], "description": "Three companies rent out about 63% of the world's cloud computing, and one routine change can cascade worldwide. Here's how the Microsoft, AWS, CrowdStrike and Facebook outages happened."} -->
+<p>In October 2025, one empty entry in Amazon's internal phone book for a single database service left apps, banks and games around the world struggling for about 15 hours. Nobody attacked anything.</p>
+<img src="https://img.youtube.com/vi/SRuIAOAHO3E/maxresdefault.jpg" alt="Why one outage can take down half the internet" style="width:100%;border-radius:8px;margin:0.5em 0">
+<p><b>Short answer:</b> One outage can take down half the internet because the network has no center, but the services you use do. Amazon, Microsoft and Google rent out about <b>63%</b> of the world's cloud infrastructure, and countless apps quietly depend on the same few regions and systems. The biggest outages of recent years weren't attacks; they were routine changes that spread through automation faster than people could stop them.</p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5em 0"><iframe src="https://www.youtube.com/embed/SRuIAOAHO3E" title="Why One Outage Can Take Down Half the Internet" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>
+
+<div style="border:2px solid #e2e2e2;border-radius:10px;padding:12px 18px;margin:1.2em 0;background:#fafafa">
+<p style="margin:0 0 6px"><b>Key numbers</b></p>
+<ul style="margin:0;padding-left:20px">
+<li>Share of world cloud infrastructure held by Amazon, Microsoft and Google: about <b>63%</b> (Q1 2026)</li>
+<li>Windows devices crashed by the CrowdStrike update: about <b>8.5 million</b></li>
+<li>Estimated CrowdStrike losses for US Fortune 500 companies: about <b>$5.4 billion</b></li>
+<li>Microsoft email gateway servers unresponsive at the worst point, Nov 2026: <b>over 80%</b></li>
+</ul></div>
+
+<h2>Doesn't the internet route around failures?</h2>
+<p>The internet's original design really does route around damage: your data can take thousands of paths, and if one breaks it takes another. But the things you actually use, your email, your bank's app, the game your kids play, don't live at that layer. They live in a handful of very large buildings owned by a handful of companies.</p>
+<p>In the first quarter of 2026, according to Synergy Research, Amazon had about <b>28%</b> of the cloud infrastructure market, Microsoft <b>21%</b> and Google <b>14%</b>. Each company that rents from them made a sensible choice: it's cheaper, faster and usually more reliable than running your own computers. Together, they put everyone in the same basket.</p>
+<p>It's even more concentrated than that. Each cloud is split into <i>regions</i>, groups of data centers in one area. Amazon's oldest, US-EAST-1 in northern Virginia, hosts or underpins a huge number of services, which is why the world notices when it has a bad day.</p>
+
+<h2>How did one change at Microsoft stop work worldwide?</h2>
+<p>On November 12-13, 2026, Outlook, Teams and Microsoft's Copilot went down for millions of people. Microsoft's preliminary report, as relayed by The Register, describes a software change made back in July that carried a dormant bug. It was triggered when Teams traffic failed over to the Exchange gateway while about <b>14%</b> of those servers were out for maintenance.</p>
+<p>Servers began failing automatic health checks and were pulled from service, which pushed their load onto the rest, which then failed too. At the low point more than <b>80%</b> of gateway servers were unresponsive. </p>
+<p>The problem was detected at 16:03 UTC on November 12 and declared healthy at 16:10 UTC on November 13.</p>
+<p>Engineers call this a <b>cascade</b>: the safety system becomes the thing that spreads the failure. Microsoft's final report was still to come when we wrote this, so details may change.</p>
+
+<h2>Which other outages followed the same pattern?</h2>
+<ul>
+<li><b>Amazon, October 2025.</b> A race condition in DNS automation left an empty address record for DynamoDB in US-EAST-1. DNS is the internet's phone book; with an empty entry, the service was running but nothing could find it. Amazon's own summary puts the disruption from 11:48 PM to 2:20 PM Pacific, roughly 15 hours, and apps, banks and games around the world struggled.</li>
+<li><b>CrowdStrike, July 2024.</b> A faulty security update crashed about <b>8.5 million</b> Windows devices, by Microsoft's estimate. Flights were grounded and hospitals cancelled appointments. The insurer Parametrix estimated about <b>$5.4 billion</b> in direct losses for US Fortune 500 companies alone.</li>
+<li><b>Facebook, October 2021.</b> Facebook, Instagram and WhatsApp vanished for about <b>six hours</b> after a faulty configuration change on backbone routers. Staff reportedly couldn't even badge into buildings.</li>
+</ul>
+<p>None of these was an attack. Each was a routine change by skilled people at a well-funded company, and each spread through automation. The tools that let one engineer update a million machines in a minute let one mistake reach a million machines in a minute.</p>
+
+<h2>Why do outages hit apps that don't even use that company?</h2>
+<p>You might think, "I don't use Microsoft, so I'm fine." But the service you use might, or its payment provider, or its login button, or the company that sends its text messages. In the Amazon outage, the first thing to fail was one database service, but many of Amazon's other services were built on it, and thousands of companies were built on those. During the Microsoft outage, AI tools from other companies reportedly lost access to people's email too. A company can do everything right and still go down because of a supplier's supplier.</p>
+
+<h2>Why doesn't everyone just use two clouds?</h2>
+<p>Some do. But running on two clouds costs much more, keeping both copies in step is hard, and many building blocks exist on only one cloud. Complexity also causes outages: a rarely tested backup often fails on the day you need it. A common middle path is to spread across several regions of the same cloud, which helps when one region fails but not when something every region shares, like the login system, breaks.</p>
+<p>The cloud companies do fight back: they roll out changes to a small group of machines first, split systems into separate "cells" so a failure stays contained, deliberately break their own systems to practice, and publish post-incident reports. It helps, but every fix adds more automation, and automation is how failures spread. The trade-off is that we've swapped many small outages for a few enormous ones.</p>
+
+<h2>How can you make the next outage boring?</h2>
+<ul>
+<li>Keep copies of what matters somewhere else: a second service, or simply your own computer.</li>
+<li>Know your plan B. If email is down, how will you reach the people you need? Keep key phone numbers on paper.</li>
+<li>Keep a way to pay that doesn't depend on one app: a card and a little cash.</li>
+<li>If you run a business, list what you depend on, then ask each supplier what <i>they</i> depend on. Almost nobody asks that second question.</li>
+</ul>
+
+<h3>Further reading and tools</h3>
+<ul>
+<li><a href="https://www.amazon.com/dp/149192912X?tag=peelthestack-20">Site Reliability Engineering: How Google Runs Production Systems</a> | <a href="https://www.amazon.in/dp/9368082529?tag=peelthestack-21">Amazon India</a></li>
+</ul>
+<p style="font-size:0.9em">As an Amazon Associate we earn from qualifying purchases. Listings checked on 23 November 2026.</p>
+
+<h2>FAQ</h2>
+<p><b>What caused the big AWS outage in October 2025?</b><br>Amazon says a race condition in its DNS automation left an empty DNS record for DynamoDB in its US-EAST-1 region. The service kept running, but other systems couldn't find it.</p>
+<p><b>Was the CrowdStrike outage a cyberattack?</b><br>No. It was a faulty update from the security company CrowdStrike, which crashed about 8.5 million Windows devices in July 2024.</p>
+<p><b>Which companies control most cloud computing?</b><br>Amazon, Microsoft and Google, with about 28%, 21% and 14% of the market in early 2026, according to Synergy Research.</p>
+
+<p><b>Related on this blog:</b> <a href="https://peelthestack.blogspot.com/search?q=outage">Why Microsoft, the FAA, Chase and the NSA all went down in one week</a>.</p>
+
+<p>This article goes with our video <a href="https://youtu.be/SRuIAOAHO3E">Why One Outage Can Take Down Half the Internet</a>, part of the series <a href="https://www.youtube.com/playlist?list=PLVkeyeMlgYBM">Internet Breakdowns: Why Things Fail</a>. For the next big outage explained, <a href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1">subscribe to Peel the Stack on YouTube</a>.</p>
+
+<h3>Sources</h3>
+<ul style="font-size:0.9em">
+<li>Microsoft 365 outage, Nov 2026 (preliminary report): <a href="https://www.theregister.com/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026">The Register</a>; <a href="https://www.technology.org/2026/11/16/microsoft-365-outage-network-capacity-upgrade-outlook-teams/">Technology.org</a>; <a href="https://www.latintimes.com/microsoft-365-global-outage-outlook-teams-copilot-601369">Latin Times</a></li>
+<li>Cloud market share, Q1 2026 (Synergy Research): <a href="https://www.statista.com/chart/18819/worldwide-market-share-of-leading-cloud-infrastructure-service-providers/">Statista</a></li>
+<li>AWS summary of the DynamoDB disruption in US-EAST-1, Oct 2025: <a href="https://aws.amazon.com/message/101925">aws.amazon.com</a></li>
+<li>CrowdStrike, July 2024: <a href="https://www.techtarget.com/cybersecurity/news/366596532/Microsoft-Faulty-CrowdStrike-update-affected-85M-devices">TechTarget</a>; loss estimate: <a href="https://www.itpro.com/software/millions-of-devices-bricked-and-dollar54-billion-in-losses-the-cost-of-the-crowdstrike-outage-continues-to-mount">ITPro</a></li>
+<li>Facebook outage, Oct 2021: <a href="https://www.computerweekly.com/news/252507717/Facebook-unplugged-for-six-hours-due-to-configuration-error">Computer Weekly</a>; <a href="https://krebsonsecurity.com/2021/10/what-happened-to-facebook-instagram-whatsapp/">Krebs on Security</a></li>
+</ul>

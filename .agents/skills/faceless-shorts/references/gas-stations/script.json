@@ -1,0 +1,837 @@
+{
+ "style": "inside-out",
+ "series": "makes-money",
+ "title": "How Gas Stations Actually Make Money (It's Not the Gas)",
+ "short_title": "How gas stations make money",
+ "format": "wide",
+ "look": "bold",
+ "lang": "en-us",
+ "engine": "emotion",
+ "emotion": "neutral",
+ "seed": 7,
+ "lead": 0.3,
+ "outro": 1.5,
+ "gap": 0.24,
+ "music": "bed",
+ "thumb": {
+  "layout": "poster",
+  "big": "$50 IN.|*$2 KEPT?",
+  "tag": "THE GAS ISN'T THE BUSINESS",
+  "bg": "#15357A",
+  "scene": {
+   "type": "pump",
+   "total": 50,
+   "gallons": 15,
+   "keep": {
+    "text": "~$2"
+   }
+  },
+  "arrow": [
+   1080,
+   905
+  ],
+  "t": 5
+ },
+ "chapters": [
+  {
+   "title": "The two dollars",
+   "line": 0
+  },
+  {
+   "title": "Where the money goes",
+   "line": 3
+  },
+  {
+   "title": "The fee that eats the profit",
+   "line": 7
+  },
+  {
+   "title": "The pumps are the bait",
+   "line": 13
+  },
+  {
+   "title": "Pizza pays the bills",
+   "line": 19
+  },
+  {
+   "title": "Or win on volume",
+   "line": 25
+  },
+  {
+   "title": "Rockets and feathers",
+   "line": 29
+  },
+  {
+   "title": "What it means for you",
+   "line": 34
+  },
+  {
+   "title": "The answer",
+   "line": 38
+  }
+ ],
+ "sources": [
+  "NACS (National Association of Convenience Stores), 'Who Makes Money Selling Gas?': card fees 8.4 cents per gallon in 2023 (latest data); in its model retail costs take a 35-cent gross margin to about 13 cents net: https://www.convenience.org/stay-current/conveniencecorner/who-makes-money-selling-gas",
+  "NACS Magazine, June 2025: gasoline gross margin almost 40 cents per gallon in 2024; June 2026: over 40 cents in 2025: https://nacsmagazine.com/issues/june-2025/keeping-up-with-the-fast-moving-fuel-market ; https://nacsmagazine.com/issues/june-2026/5-key-metrics-defining-the-convenience-industrys-health",
+  "OPIS via NACS: average fuel margin 35.7 cents per gallon, 30 Jan 2025 (the video says 'about thirty five to forty cents').",
+  "NACS press release, 15 Apr 2026: in 2025 fuel was 65.0% of convenience-store sales dollars but 38.8% of gross profit dollars: https://www.convenience.org/stay-current/press-releases/2026-press-releases/u-s-convenience-in-store-sales-top-%24340-billion",
+  "NACS store count, 31 Dec 2025: 151,975 convenience stores, 122,620 selling fuel: https://www.convenience.org/storecount",
+  "Casey's fiscal 2026 results (year to 30 Apr 2026), 9 Jun 2026: fuel margin 42.6 cents per gallon excluding card fees; prepared food and dispensed beverage margin about 58.6%: https://www.businesswire.com/news/home/20260609792833/en/Caseys-Announces-Fourth-Quarter-and-Fiscal-Year-Results",
+  "Fortune, 29 Aug 2026: Casey's, the fifth-largest US pizza chain: https://fortune.com/2026/08/29/caseys-gas-station-pizza-chain-fortune-500-gen-z-texas/",
+  "Murphy USA Q3 2026 results, 28 Oct 2026: retail fuel margin 27.4 cents per gallon: https://www.sec.gov/Archives/edgar/data/0001573516/000157351626000193/exh991_09302026er.htm ; stores mostly near Walmart (10-K): https://www.sec.gov/Archives/edgar/data/1573516/000157351620000007/musa1231201910-kdoc.htm",
+  "FTC Working Paper 302 (Chesnes, 2010), asymmetric pass-through in US gasoline prices ('rockets and feathers'): https://www.ftc.gov/sites/default/files/documents/reports/asymmetric-pass-through-u.s.gasoline-prices/wp302_0.pdf ; St. Louis Fed overview: https://www.stlouisfed.org/publications/regional-economist/october-2014/rockets-and-feathers-why-dont-gasoline-prices-always-move-in-sync-with-oil-prices",
+  "The $50 fill-up and ~$2 kept is an illustration: about 15 gallons x about 13 cents net per gallon (NACS model). Cash discounts are offered by some stations, not all.",
+  "The shrink animation splits the non-card costs (wages, electricity, rent, repairs) equally as an illustration; NACS gives only the card fee (8.4 cents) and the 35-to-13-cent total. The oil-vs-pump chart is a sketch of the pattern, not data."
+ ],
+ "lines": [
+  {
+   "text": "You just spent around fifty dollars on gas. The station kept about two.",
+   "hook": true,
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps": "You spent *$50 | on gas. | The station kept | about *$2.",
+   "scene": {
+    "type": "pump",
+    "mood": "shock",
+    "kicker": "ONE FILL-UP",
+    "total": 50,
+    "gallons": 15,
+    "keep": {
+     "text": "~$2",
+     "on": "kept"
+    }
+   }
+  },
+  {
+   "text": "So how do gas stations make money, and why are there more than a hundred and twenty thousand of them in America?",
+   "beat": "tension",
+   "emotion": "neutral",
+   "caps": "So how do | gas stations | make *money? | And why are there | *120,000 of them?",
+   "scene": {
+    "type": "many",
+    "mood": "think",
+    "kicker": "WHY SO MANY?",
+    "icon": "pump",
+    "counter": {
+     "to": 122620,
+     "label": "US STORES THAT SELL FUEL (NACS, END OF 2025)"
+    }
+   }
+  },
+  {
+   "text": "In this video, where your money really goes, the fee that eats the profit, and the real business hiding behind the pumps.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "list",
+    "mood": "point",
+    "kicker": "IN THIS VIDEO",
+    "items": [
+     {
+      "text": "Where your money goes",
+      "on": "money"
+     },
+     {
+      "text": "The fee that eats the profit",
+      "on": "fee"
+     },
+     {
+      "text": "The real business",
+      "on": "business"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Let's start with one gallon of gas, and follow the money.",
+   "emotion": "calm",
+   "scene": {
+    "type": "big",
+    "mood": "point",
+    "text": "1 GALLON",
+    "size": 200,
+    "sub": "follow the money",
+    "on": "gallon"
+   },
+   "beat": "tension"
+  },
+  {
+   "text": "Most of what you pay never stays at the station. It pays for the crude oil, the refinery, the trucks, and the taxes.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "split",
+    "mood": "think",
+    "kicker": "WHERE YOUR MONEY GOES",
+    "top": "YOUR $",
+    "items": [
+     {
+      "label": "Crude oil",
+      "on": "crude",
+      "color": "grey"
+     },
+     {
+      "label": "Refinery",
+      "on": "refinery",
+      "color": "blue"
+     },
+     {
+      "label": "Trucks",
+      "on": "trucks",
+      "color": "purple"
+     },
+     {
+      "label": "Taxes",
+      "on": "taxes",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "What's left for the station is the margin, the gap between what it pays for fuel and what you pay.",
+   "emotion": "neutral",
+   "caps": "What's left | is the *margin: | what it pays | versus what *you pay.",
+   "scene": {
+    "type": "gap",
+    "mood": "point",
+    "kicker": "THE MARGIN",
+    "a": "IT PAYS",
+    "b": "YOU PAY",
+    "gap": "THE MARGIN",
+    "on": "gap"
+   }
+  },
+  {
+   "text": "In recent years, that gap has been somewhere around thirty five to forty cents a gallon.",
+   "beat": "surprise",
+   "emotion": "neutral",
+   "caps": "That gap: | about *35 to 40 cents | a gallon.",
+   "scene": {
+    "type": "big",
+    "mood": "think",
+    "text": "35–40¢",
+    "size": 260,
+    "sub": "gross margin per gallon, before costs",
+    "on": "thirty"
+   }
+  },
+  {
+   "text": "That sounds decent, but the station isn't done paying yet.",
+   "beat": "tension",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "card",
+    "mood": "worry",
+    "kick": "NOT SO FAST",
+    "title": "The bills aren't paid yet",
+    "on": "paying"
+   }
+  },
+  {
+   "text": "Every time you tap a card, the station pays a fee to the banks and the card networks.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "swipe",
+    "mood": "worry",
+    "kicker": "THE SWIPE FEE",
+    "tapOn": "tap",
+    "feeOn": "fee",
+    "fee": "8¢",
+    "bank": "BANKS + CARD NETWORKS",
+    "per": " A GALLON"
+   }
+  },
+  {
+   "text": "The industry's own figures put that at about eight cents a gallon, and it grows when gas prices rise.",
+   "beat": "shock",
+   "emotion": "dramatic",
+   "caps": "About *8 cents | a gallon, | and it *grows | when prices rise.",
+   "scene": {
+    "type": "big",
+    "mood": "shock",
+    "text": "8¢",
+    "color": "red",
+    "sub": "card fees per gallon (NACS, 2023)",
+    "on": "eight"
+   }
+  },
+  {
+   "text": "Then come the wages, the electricity, the rent, and the repairs.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "shrink",
+    "mood": "worry",
+    "kicker": "ONE GALLON'S MARGIN (NACS EXAMPLE)",
+    "start": 35,
+    "end": 13,
+    "unit": "¢",
+    "cuts": [
+     {
+      "label": "Card fees",
+      "on": "Then",
+      "n": 8
+     },
+     {
+      "label": "Wages",
+      "on": "wages",
+      "n": 3.5
+     },
+     {
+      "label": "Electricity",
+      "on": "electricity",
+      "n": 3.5
+     },
+     {
+      "label": "Rent",
+      "on": "rent",
+      "n": 3.5
+     },
+     {
+      "label": "Repairs",
+      "on": "repairs",
+      "n": 3.5
+     }
+    ]
+   }
+  },
+  {
+   "text": "In the industry group's own example, a thirty five cent margin shrinks to about thirteen cents a gallon.",
+   "beat": "shock",
+   "emotion": "dramatic",
+   "caps": "A *35 cent margin | shrinks to | about *13 cents.",
+   "scene": {
+    "type": "bars",
+    "mood": "shock",
+    "kicker": "PER GALLON (NACS EXAMPLE)",
+    "items": [
+     {
+      "label": "GROSS MARGIN",
+      "value": 35,
+      "text": "35¢",
+      "color": "grey",
+      "on": "margin"
+     },
+     {
+      "label": "LEFT AFTER COSTS",
+      "value": 13,
+      "text": "13¢",
+      "color": "red",
+      "on": "thirteen"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So on a fifty dollar fill-up of about fifteen gallons, the station keeps around two dollars.",
+   "emotion": "neutral",
+   "caps": "15 gallons | times 13 cents: | about *$2.",
+   "scene": {
+    "type": "math",
+    "mood": "shock",
+    "kicker": "YOUR FILL-UP",
+    "rows": [
+     {
+      "text": "15 gallons",
+      "on": "fifteen"
+     },
+     {
+      "text": "× about 13¢",
+      "on": "station"
+     }
+    ],
+    "result": {
+     "text": "≈ $2",
+     "on": "keeps"
+    }
+   },
+   "beat": "shock"
+  },
+  {
+   "text": "Would you have guessed it was that small? Tell me in the comments.",
+   "cta": "mid",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "text": "I'd have guessed...",
+    "on": "comments"
+   }
+  },
+  {
+   "text": "So if gas barely pays, why is there a station on every corner?",
+   "beat": "tension",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "many",
+    "mood": "think",
+    "kicker": "A STATION ON EVERY CORNER",
+    "icon": "store"
+   }
+  },
+  {
+   "text": "Here's the trick. The pumps aren't really the business. They're the bait.",
+   "beat": "surprise",
+   "emotion": "intense",
+   "caps": "The pumps | aren't the *business. | They're the *bait.",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "THE PUMPS",
+     "ARE THE",
+     "BAIT"
+    ],
+    "bg": "red",
+    "hi": 2
+   }
+  },
+  {
+   "text": "In twenty twenty five, fuel brought in about sixty five percent of convenience store sales.",
+   "emotion": "neutral",
+   "caps": "Fuel: | about *65% | of the sales.",
+   "scene": {
+    "type": "bars",
+    "mood": "think",
+    "kicker": "US CONVENIENCE STORES, 2025",
+    "items": [
+     {
+      "label": "FUEL'S SHARE OF SALES",
+      "value": 65,
+      "text": "65%",
+      "color": "grey",
+      "on": "sixty"
+     }
+    ]
+   }
+  },
+  {
+   "text": "But it made only about thirty nine percent of the profit.",
+   "beat": "shock",
+   "emotion": "dramatic",
+   "caps": "But only *39% | of the *profit.",
+   "scene": {
+    "type": "bars",
+    "mood": "think",
+    "kicker": "US CONVENIENCE STORES, 2025",
+    "items": [
+     {
+      "label": "FUEL'S SHARE OF SALES",
+      "value": 65,
+      "text": "65%",
+      "color": "grey"
+     },
+     {
+      "label": "FUEL'S SHARE OF PROFIT",
+      "value": 39,
+      "text": "39%",
+      "color": "red",
+      "on": "thirty"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The rest of the profit comes from inside the store.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card",
+    "mood": "happy",
+    "kick": "THE REAL BUSINESS",
+    "title": "Inside the store",
+    "on": "inside"
+   }
+  },
+  {
+   "text": "Coffee, fountain drinks, snacks, and above all, hot food.",
+   "emotion": "calm",
+   "scene": {
+    "type": "store",
+    "mood": "happy",
+    "kicker": "WHERE THE PROFIT IS",
+    "items": [
+     {
+      "icon": "coffee",
+      "label": "Coffee",
+      "on": "Coffee"
+     },
+     {
+      "icon": "drink",
+      "label": "Fountain drinks",
+      "on": "fountain"
+     },
+     {
+      "icon": "snacks",
+      "label": "Snacks",
+      "on": "snacks"
+     },
+     {
+      "icon": "pizza",
+      "label": "Hot food",
+      "on": "food"
+     }
+    ]
+   },
+   "beat": "awe"
+  },
+  {
+   "text": "Take Casey's, a chain from Iowa with thousands of stores.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card",
+    "mood": "point",
+    "kick": "EXAMPLE",
+    "title": "Casey's",
+    "sub": "a gas station chain from Iowa",
+    "on": "Casey's",
+    "size": 120
+   }
+  },
+  {
+   "text": "On fuel, it made about forty three cents a gallon last year, before card fees.",
+   "emotion": "neutral",
+   "caps": "Fuel: | about *43 cents | a gallon, | before card fees.",
+   "scene": {
+    "type": "big",
+    "mood": "think",
+    "text": "43¢",
+    "sub": "Casey's fuel margin per gallon, FY2026",
+    "on": "forty"
+   }
+  },
+  {
+   "text": "But on its hot food and fountain drinks, it keeps about fifty nine cents of each dollar.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "caps": "Hot food and drinks: | about *59 cents | of every *dollar.",
+   "scene": {
+    "type": "grid100",
+    "mood": "shock",
+    "kicker": "CASEY'S HOT FOOD AND DRINKS",
+    "n": 59,
+    "label": "59¢ KEPT FROM EVERY $1",
+    "on": "fifty",
+    "color": "green"
+   }
+  },
+  {
+   "text": "Casey's now calls itself the fifth biggest pizza chain in America.",
+   "beat": "surprise",
+   "emotion": "calm",
+   "caps": "The *fifth biggest | *pizza chain | in America.",
+   "scene": {
+    "type": "store",
+    "mood": "happy",
+    "kicker": "#5 PIZZA CHAIN IN AMERICA",
+    "items": [
+     {
+      "icon": "pizza",
+      "label": "Pizza",
+      "on": "pizza"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So the gas gets you to stop, and the pizza pays the bills.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "scale",
+    "mood": "point",
+    "kicker": "THE MODEL",
+    "left": {
+     "label": "Gas: gets you to stop"
+    },
+    "right": {
+     "label": "Pizza: pays the bills",
+     "icon": "pizza"
+    },
+    "tilt": "right",
+    "on": "pizza"
+   }
+  },
+  {
+   "text": "There's a second way to win, and it's the opposite, volume.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "MODEL TWO",
+    "title": "Win on volume",
+    "on": "volume"
+   },
+   "beat": "surprise"
+  },
+  {
+   "text": "Murphy U-S-A puts most of its stations right next to Walmart stores.",
+   "emotion": "neutral",
+   "caps": "*Murphy USA | puts its stations | next to *Walmart.",
+   "scene": {
+    "type": "card",
+    "mood": "point",
+    "kick": "EXAMPLE",
+    "title": "Murphy USA",
+    "sub": "stations mostly near Walmart stores",
+    "on": "Walmart",
+    "size": 110
+   }
+  },
+  {
+   "text": "It takes a smaller cut, about twenty seven cents a gallon, and sells a huge number of gallons.",
+   "emotion": "neutral",
+   "caps": "A smaller cut: | about *27 cents. | A *huge number | of gallons.",
+   "scene": {
+    "type": "bars",
+    "mood": "think",
+    "kicker": "FUEL MARGIN PER GALLON",
+    "items": [
+     {
+      "label": "CASEY'S",
+      "value": 42.6,
+      "text": "43¢",
+      "color": "yellow"
+     },
+     {
+      "label": "MURPHY USA",
+      "value": 27.4,
+      "text": "27¢",
+      "color": "blue",
+      "on": "twenty"
+     }
+    ],
+    "note": "Casey's FY2026 · Murphy USA Q3 2026 (retail)"
+   }
+  },
+  {
+   "text": "So there are two models, high margins with great food, or low margins at enormous volume.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "versus",
+    "mood": "point",
+    "a": {
+     "title": "High margin + food",
+     "sub": "like Casey's"
+    },
+    "b": {
+     "title": "Low margin + volume",
+     "sub": "like Murphy USA",
+     "on": "low"
+    }
+   },
+   "beat": "tension"
+  },
+  {
+   "text": "And there's one more thing you've probably noticed at the pump.",
+   "beat": "tension",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card",
+    "mood": "think",
+    "kick": "ONE MORE THING",
+    "title": "You've noticed this",
+    "on": "noticed"
+   }
+  },
+  {
+   "text": "When oil prices jump, gas prices jump fast. When oil falls, pump prices drift down slowly.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "chart",
+    "mood": "worry",
+    "kicker": "OIL VS THE PUMP (THE PATTERN)"
+   }
+  },
+  {
+   "text": "Economists have a name for it, rockets and feathers.",
+   "beat": "surprise",
+   "emotion": "intense",
+   "caps": "*Rockets | and *feathers.",
+   "scene": {
+    "type": "punch",
+    "lines": [
+     "ROCKETS",
+     "AND",
+     "FEATHERS"
+    ],
+    "bg": "blue",
+    "hi": 0
+   }
+  },
+  {
+   "text": "Several studies, including one at the Federal Trade Commission, found prices tend to rise faster than they fall.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "card",
+    "mood": "point",
+    "kick": "THE RESEARCH",
+    "title": "Up fast, down slow",
+    "sub": "FTC working paper 302 and other studies",
+    "on": "faster"
+   }
+  },
+  {
+   "text": "And in those slow weeks, the station's margin gets wider, which is where a lot of fuel profit is made.",
+   "beat": "surprise",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "chart",
+    "mood": "shock",
+    "kicker": "THE SLOW WEEKS: A WIDER MARGIN"
+   }
+  },
+  {
+   "text": "So what does all this mean for you?",
+   "emotion": "neutral",
+   "scene": {
+    "type": "list",
+    "mood": "point",
+    "kicker": "WHAT IT MEANS FOR YOU",
+    "items": [
+     {
+      "text": "Ask about a cash price",
+      "on": "you"
+     },
+     {
+      "text": "Prices fall slowly",
+      "on": "you"
+     },
+     {
+      "text": "Cheap gas is the bait",
+      "on": "you"
+     }
+    ]
+   }
+  },
+  {
+   "text": "One. Some stations charge less for cash, because they skip the card fee.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "happy",
+    "num": 1,
+    "icon": "cash",
+    "title": "Ask about a cash price",
+    "sub": "some stations skip the card fee for you",
+    "on": "cash"
+   },
+   "beat": "relief"
+  },
+  {
+   "text": "Two. When oil prices drop, pump prices follow slowly, so compare a few stations before you fill up.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "point",
+    "num": 2,
+    "icon": "compare",
+    "title": "Compare before you fill up",
+    "sub": "prices fall slowly after oil drops",
+    "on": "compare"
+   }
+  },
+  {
+   "text": "Three. That cheap gas price is there to get you inside. The snacks are where your money goes.",
+   "emotion": "neutral",
+   "scene": {
+    "type": "tip",
+    "mood": "think",
+    "num": 3,
+    "icon": "hook",
+    "title": "Cheap gas is the bait",
+    "sub": "the snacks are the business",
+    "on": "inside"
+   },
+   "beat": "surprise"
+  },
+  {
+   "text": "So, how do gas stations make money? Barely, on the gas itself.",
+   "beat": "relief",
+   "emotion": "calm",
+   "scene": {
+    "type": "grid100",
+    "mood": "think",
+    "kicker": "THE ANSWER",
+    "n": 13,
+    "label": "~13¢ A GALLON, AFTER COSTS",
+    "on": "Barely",
+    "color": "red"
+   }
+  },
+  {
+   "text": "They make it on everything you buy once you've stopped.",
+   "emotion": "dramatic",
+   "scene": {
+    "type": "store",
+    "mood": "happy",
+    "kicker": "THE ANSWER",
+    "items": [
+     {
+      "icon": "coffee",
+      "label": "Coffee",
+      "on": "everything"
+     },
+     {
+      "icon": "drink",
+      "label": "Drinks",
+      "on": "everything"
+     },
+     {
+      "icon": "snacks",
+      "label": "Snacks",
+      "on": "everything"
+     },
+     {
+      "icon": "pizza",
+      "label": "Hot food",
+      "on": "everything"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Next in this series, how Costco really makes its money. Subscribe so you don't miss it.",
+   "cta": "end",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "kind": "subscribe",
+    "mood": "point",
+    "next": "NEXT: HOW COSTCO MAKES MONEY",
+    "on": "Subscribe"
+   },
+   "beat": "humour"
+  },
+  {
+   "text": "And tell me, which business should I decode next?",
+   "emotion": "neutral",
+   "scene": {
+    "type": "cta",
+    "mood": "point",
+    "text": "Decode...",
+    "on": "business"
+   }
+  }
+ ],
+ "strategy": {
+  "audience": "US/UK/AU adults who drive and buy gas weekly; informed non-experts curious about everyday money",
+  "search": "how do gas stations make money; gas station profit per gallon; why are gas prices slow to drop",
+  "hook_number": "You spend about $50 on gas; the station keeps about $2 (NACS: ~13 cents a gallon net)",
+  "why_views": "'How X makes money' business-economics videos are proven: Paisa Decode's petrol-pump video 242K views in 2 days; Wendover's airline economics ~12M. Everyone buys gas, rockets-and-feathers is a common complaint.",
+  "earning": "Finance/business topic with US viewers: high-CPM ad categories (finance, auto, credit cards); long video (3-4 min) earns watch hours",
+  "shorts": [
+   "The station keeps $2 of your $50 (pump hook)",
+   "Card fees: 8 cents a gallon to the banks",
+   "Casey's: a gas station that became the #5 pizza chain"
+  ],
+  "next": "How Costco actually makes money (membership fees)"
+ },
+ "upload": {
+  "tags": [
+   "gas stations",
+   "how gas stations make money",
+   "gas prices",
+   "business explained",
+   "money explained",
+   "Casey's",
+   "rockets and feathers"
+  ],
+  "hashtags": "#money #business #gasprices"
+ }
+}

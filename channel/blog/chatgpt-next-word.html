@@ -1,0 +1,81 @@
+<!-- {"title": "How Does ChatGPT Work? It Doesn't Look Anything Up. It Guesses.", "labels": ["ChatGPT", "AI Unmasked", "How AI Works"], "description": "ChatGPT has no database of answers. It predicts the next piece of text, one token at a time. Here's what happens when you press Enter, in plain English."} -->
+<p>GPT-3 had 175 billion adjustable numbers inside it. Turn one per second and you'd still be turning them more than 5,000 years later, and nowhere among them is a list of facts.</p>
+<img src="https://img.youtube.com/vi/Nf1P2onTbBI/maxresdefault.jpg" alt="ChatGPT doesn't look anything up, it guesses the next word" style="width:100%;border-radius:8px;margin:0.5em 0">
+<p><b>Short answer:</b> How does ChatGPT work? It doesn't look your answer up. A large language model turns your words into numbers, scores every possible next piece of text, picks one, and repeats, hundreds of times, until the reply is done. There's no database of facts inside it: what it "knows" is spread across billions of adjustable numbers learned in training.</p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5em 0"><iframe src="https://www.youtube.com/embed/Nf1P2onTbBI" title="ChatGPT Doesn't Look Anything Up. It Guesses." style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>
+
+<div style="border:2px solid #e2e2e2;border-radius:10px;padding:12px 18px;margin:1.2em 0;background:#fafafa">
+<p style="margin:0 0 6px"><b>Key numbers</b></p>
+<ul style="margin:0;padding-left:20px">
+<li><b>100 tokens</b> is about 75 words of English (OpenAI)</li>
+<li>Parameters in GPT-3 (2020): <b>175 billion</b></li>
+<li>The transformer, the T in GPT, was introduced by Google researchers in <b>2017</b></li>
+</ul></div>
+
+<h2>Is ChatGPT just fancy autocomplete?</h2>
+<p>You've probably heard two opposite claims: that ChatGPT is "just autocomplete," or that it's a mind that knows everything. Both are wrong in a useful way.</p>
+<p>Your phone's autocomplete looks at the last few words. A model like ChatGPT looks at everything you wrote at once and weighs every word against every other word. That idea, called <i>attention</i>, came from a 2017 Google paper, "Attention Is All You Need," which introduced the <b>transformer</b>, the "T" in GPT.</p>
+
+<h2>What happens to your words first?</h2>
+<p>Your message is chopped into pieces called tokens. A token can be a whole word, part of a word, or a comma. Common words are usually one token; long, rare words are split into several. OpenAI's rule of thumb is that <b>100 tokens is about 75 words</b> of English.</p>
+<p>Each token then becomes a number, and from that point the model never sees letters. That's why these systems have famously stumbled on tasks like counting the letters in a word: they can write a poem, but they never saw the spelling.</p>
+
+<h2>How does ChatGPT choose each word?</h2>
+<p>The numbers pass through one enormous formula. Out comes a score for every token in the model's vocabulary: how likely is each one to come next? If you type "The capital of France is," the token "Paris" gets a very high score and "banana" almost none. The model picks one, adds it to the text, and runs the whole thing again for the next piece.</p>
+<p>A long answer is the same formula run hundreds of times in a row. That's why replies appear a few words at a time: you're not watching it type, you're watching it predict.</p>
+
+<h2>If there's no database, where does ChatGPT's knowledge come from?</h2>
+<p>If there's no database, where does "Paris" come from? From the formula's adjustable values, called <b>parameters</b>. GPT-3, described by OpenAI in 2020, had <b>175 billion</b> of them. (The 5,000-year figure above is our arithmetic: 175 billion seconds.) OpenAI hasn't published the count for its newest models.</p>
+<p>In training, the model was shown huge amounts of text and did one exercise over and over: hide the next word, guess it, check, and nudge the parameters slightly. Nobody typed in that Paris is the capital of France, or the rules of grammar. The values gradually settled into a shape where the right continuation is likely. So knowledge isn't stored like a file, and there's no page the model can go back to and check.</p>
+
+<h2>Why does ChatGPT give different answers to the same question?</h2>
+<p>If the model always took the top-scoring token, it would sound flat and repetitive. So it samples: likely tokens win most of the time, but not always.</p>
+<p>A setting called <b>temperature</b> controls this. Lower it and answers become steady and a bit dull; raise it and they become more creative, then strange. When you click "regenerate," there was never one fixed answer.</p>
+
+<h2>Does ChatGPT remember your conversations?</h2>
+<p>The model itself keeps nothing between messages. Each time you send one, the app sends the whole conversation again from the first line, and the model reads it fresh. That's why long chats take more computing, and why there's a size limit, the <b>context window</b>.</p>
+<p>In a very long chat, the oldest parts can fall out and it loses the thread. "Memory" features are the app saving notes about you and pasting them in ahead of your message.</p>
+
+<h2>What is a system prompt?</h2>
+<p>Before your first word, the company has written instructions called the <b>system prompt</b>: how to behave, what to refuse, often today's date. To the model, it's all one document. That's why the same model can feel careful in one app and playful in another.</p>
+<p>When it "searches the web," the model writes a short request, an ordinary program runs the search and pastes results into the document, and the model continues predicting with those pages in view. When it shows "thinking," it's the same prediction aimed at a scratch pad first: notes, attempts and checks, before the visible answer.</p>
+
+<h2>Why does ChatGPT make things up?</h2>
+<ul>
+<li><b>Recent events:</b> training stopped on a certain date, so without a search it never read about them.</li>
+<li><b>Long exact math:</b> it predicts digits rather than calculating, unless the app gives it a calculator.</li>
+<li><b>Not knowing:</b> there's no reliable internal alarm. A confident wrong answer comes out exactly like a right one. That's what people call a hallucination.</li>
+</ul>
+<p>Is it "really thinking"? Researchers disagree. Predicting well seems to require picking up a lot about the world, and even its builders can't fully read what grew inside.</p>
+
+<h2>How should you use ChatGPT, knowing this?</h2>
+<ul>
+<li>Give it the text: paste the document, email or numbers. It's far better at reading than recalling.</li>
+<li>For facts that matter, ask for sources and open them.</li>
+<li>If a chat goes off the rails, start a new one; a clean page beats a cluttered one.</li>
+<li>When the answer matters, ask twice. If two answers disagree, be careful.</li>
+</ul>
+
+<h3>Further reading and tools</h3>
+<ul>
+<li><a href="https://www.amazon.com/dp/059371671X?tag=peelthestack-20">Co-Intelligence: Living and Working with AI (Ethan Mollick)</a> | <a href="https://www.amazon.in/dp/B0CHHY2PS4?tag=peelthestack-21">Amazon India</a></li>
+<li><a href="https://www.amazon.com/dp/1633437167?tag=peelthestack-20">Build a Large Language Model (From Scratch) (Sebastian Raschka)</a> | <a href="https://www.amazon.in/dp/1633437167?tag=peelthestack-21">Amazon India</a></li>
+</ul>
+<p style="font-size:0.9em">As an Amazon Associate we earn from qualifying purchases. Listings checked on 23 November 2026.</p>
+
+<h2>FAQ</h2>
+<p><b>Does ChatGPT search the internet?</b><br>Not by itself. When an app shows it searching, the model writes a search request, an ordinary program runs it and pastes the results into the conversation, and the model keeps predicting with those pages in view.</p>
+<p><b>Why can't ChatGPT count the letters in a word?</b><br>It reads tokens, numbers that stand for whole words or word pieces, not individual letters. It never sees the spelling directly.</p>
+<p><b>What is temperature in ChatGPT?</b><br>A setting that controls how often the model picks less likely words. Low temperature gives steadier, plainer answers; high temperature gives more varied and eventually strange ones.</p>
+
+<p><b>Related on this blog:</b> <a href="https://peelthestack.blogspot.com/search?q=prompt+injection">What is prompt injection?</a>; <a href="https://peelthestack.blogspot.com/search?q=AI+water">How much water does AI use?</a>.</p>
+
+<p>This article goes with our video <a href="https://youtu.be/Nf1P2onTbBI">ChatGPT Doesn't Look Anything Up. It Guesses.</a>, part of the series <a href="https://www.youtube.com/playlist?list=PLSzIIjNwKnPY">AI, Unmasked: What It Really Does</a>. For more on how AI really works, <a href="https://www.youtube.com/@PeeltheStack?sub_confirmation=1">subscribe to Peel the Stack on YouTube</a>.</p>
+
+<h3>Sources</h3>
+<ul style="font-size:0.9em">
+<li>What tokens are, and 100 tokens is about 75 words: <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">OpenAI Help Center</a></li>
+<li>GPT-3, 175 billion parameters: Brown et al., "Language Models are Few-Shot Learners" (2020): <a href="https://arxiv.org/abs/2005.14165">arXiv</a></li>
+<li>The transformer and attention: Vaswani et al., "Attention Is All You Need" (2017): <a href="https://arxiv.org/abs/1706.03762">arXiv</a></li>
+</ul>
