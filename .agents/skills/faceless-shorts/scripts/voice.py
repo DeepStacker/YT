@@ -18,6 +18,11 @@ Languages: the voice's first letter picks the language (a/b English US/UK, e Spa
 p Brazilian Portuguese, j Japanese, z Mandarin), or set "lang" in script.json. `--list` shows every voice by language.
 Sentences end at . ? ! and also । (Hindi) and 。？！ (Chinese/Japanese).
 
+Indic: "engine": "indic" (the Hindi channel since 2026-12-15) speaks with AI4Bharat IndicF5 (MIT, local, CPU;
+~/.faceless-shorts/venv-indicf5, setup.sh --indic), cloning a native speaker from a "voice_ref" folder of mood clips plus
+refs.json, the exact words each clip says (default: the owner's voice, ~/.faceless-shorts/voices/owner/hi). Same "emotion",
+"take", "seed" and "speed" as below. About 5-7x real time on the CPU: a 50 s Short takes about 5 minutes.
+
 Emotion: "engine": "emotion" uses Chatterbox (MIT, local; ~/.faceless-shorts/venv-emotion, set up by setup.sh --emotion)
 instead of Kokoro. Each sentence can carry "emotion" on its first line: calm · neutral · warm · excited · dramatic ·
 intense (and serious), or a number 0.25-2 (script-level "emotion" is the default). "voice_ref": "my_voice.wav" (5-15 s of clean
@@ -82,6 +87,7 @@ EMOTION = {'calm': 0.3, 'serious': 0.4, 'neutral': 0.5, 'warm': 0.6, 'excited': 
 MOOD_CLIP = {'calm': 'calm', 'serious': 'serious', 'neutral': 'calm', 'warm': 'warm', 'excited': 'surprise', 'dramatic': 'surprise', 'intense': 'urgent'}
 RESTART_EVERY = 20  # emotion engine: generations per process before it restarts itself (MPS memory creep, 2026-12-10)
 EMO_PY = HOME / 'venv-emotion' / 'bin' / 'python'
+INDIC_PY = HOME / 'venv-indicf5' / 'bin' / 'python'
 CLONE_PY = HOME / 'venv-clone' / 'bin' / 'python'
 ENH_PY = HOME / 'venv-enhance' / 'bin'
 # What the emotion engine is told to say, when the written form reads wrong: it said "AI" as "eye" and "ChatGPT" as
@@ -176,7 +182,7 @@ def collapse(toks):
     return out
 
 
-def clean_take(x, text, heard):
+def clean_take(x, text, heard, loose=False):
     """The emotion engine sometimes repeats a phrase or adds a stray word after the sentence, and the old fixed-threshold
     trim then chopped that junk mid-sound. Cut the take from just before its first word to just after the first point
     where the sentence's last words are heard, with short fades. None = first or last words missing (retake)."""
@@ -185,6 +191,9 @@ def clean_take(x, text, heard):
     hw = collapse([(norm(p), s, e) for w, s, e in heard for p in dash(w) if norm(p)])
     if not exp or not hw: return None
     same = lambda e, h: h == e or (len(e) >= 5 and h[:4] == e[:4])
+    if loose:   # Hindi: Whisper writes पानि for पानी, चेदो for छेदों, है for हैं (IndicF5 takes, 2026-12-15)
+        from difflib import SequenceMatcher
+        strict = same; same = lambda e, h: strict(e, h) or SequenceMatcher(None, e, h).ratio() >= 0.6
     # Whisper may split a name ("JPMorgan" -> "J", "P", "Morgan"): also try the first few heard pieces joined
     joined = ''.join(h[0] for h in hw[:3])
     if not (any(same(exp[0], h[0]) for h in hw[:2]) or joined.startswith(exp[0])): return None
@@ -299,10 +308,7 @@ def emotion_engine(P, S, lang, voice, speed):
     elif ref: ref = str((P / Path(ref).expanduser()).resolve())   # "~/.faceless-shorts/..." is the documented owner-voice path
     def ref_for(emo):
         if not ref or not Path(ref).is_dir(): return ref
-        e = emo if emo is not None else S.get('emotion', 'neutral')
-        name = MOOD_CLIP.get(e) if isinstance(e, str) else ('calm' if e < 0.45 else 'warm' if e < 0.7 else 'surprise' if e < 1.2 else 'urgent')
-        clip = Path(ref) / f'{name}.wav'
-        return str(clip if clip.exists() else Path(ref) / 'calm.wav')
+        return str(Path(ref) / f'{mood_clip(Path(ref), emo if emo is not None else S.get("emotion", "neutral"))}.wav')
     code = lang.split('-')[0].replace('cmn', 'zh')
     level = lambda e: float(EMOTION.get(e, e)) if e is not None else float(EMOTION.get(S.get('emotion', 'neutral'), S.get('emotion', 0.5)))
     # check every emotion before the first take: a bad name used to stop the run after minutes of finished lines
@@ -350,6 +356,69 @@ def emotion_engine(P, S, lang, voice, speed):
         if dev == 'mps': torch.mps.empty_cache()
     say.release = release
     return say, cache, f"emotion engine ({S.get('emotion', 'neutral')}, {code}{', voice ' + S['voice_ref'] if S.get('voice_ref') else ''}) on {dev}"
+
+
+def mood_clip(folder, e, have=None):
+    """the clip name in a voice_ref folder for an emotion (a name or a number); calm when that mood's clip is missing"""
+    name = MOOD_CLIP.get(e) if isinstance(e, str) else ('calm' if e < 0.45 else 'warm' if e < 0.7 else 'surprise' if e < 1.2 else 'urgent')
+    ok = (folder / f'{name}.wav').exists() and (have is None or name in have)
+    return name if ok else 'calm'
+
+
+HINDI_LETTERS = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'ए बी सी डी ई एफ़ जी एच आई जे के एल एम एन ओ पी क्यू आर एस टी यू वी डब्ल्यू एक्स वाई ज़ेड'.split()))
+
+
+def indic_letters(text):
+    """acronyms (2-5 capitals: AC, UPI, ATM) as Hindi letter names, the way people say them: "AC" → "एसी"""
+    return re.sub(r'\b[A-Z]{2,5}\b', lambda m: ''.join(HINDI_LETTERS[c] for c in m.group()), text)
+
+
+def indic_engine(P, S, lang, speed):
+    """AI4Bharat IndicF5 (MIT, local, CPU) cloning a native speaker → say(text, emotion). The owner chose it with their own
+    voice on 2026-12-15: our Chatterbox Hindi "feels like some foreigner is saying" (docs/decisions.md). It clones from a
+    clip plus that clip's exact words, so the voice_ref folder carries refs.json {mood: text}. Own environment
+    (~/.faceless-shorts/venv-indicf5, setup.sh --indic): re-launches this script there."""
+    try:
+        import torch
+        from transformers import AutoModel
+    except ImportError:
+        if INDIC_PY.exists() and Path(sys.prefix).resolve() != INDIC_PY.parent.parent.resolve():
+            os.execv(str(INDIC_PY), [str(INDIC_PY), '-I', __file__, *sys.argv[1:]])
+        raise SystemExit('the indic engine is not installed: run  bash scripts/setup.sh --indic')
+    ref = Path(S.get('voice_ref', '~/.faceless-shorts/voices/owner/hi')).expanduser()
+    if not (ref / 'refs.json').exists(): raise SystemExit(f'{ref}/refs.json missing: {{"calm": "<the words calm.wav says>", ...}}')
+    texts = {k: v for k, v in json.loads((ref / 'refs.json').read_text()).items() if not k.startswith('_')}
+    code = lang.split('-')[0]; cache, state = VoiceCache(P), {}
+    # IndicF5 knows only Indic letters: a Latin word came out silent in all 4 takes ("AC", 2026-12-15). Acronyms are spoken
+    # as Hindi letter names; any other Latin word needs a Devanagari spelling in script.json "say", checked before any take
+    latin = sorted({w for ln in S['lines'] for w in re.findall(r'[A-Za-z][A-Za-z\'-]*', indic_letters(spoken(ln['text'], S, base=False)))})
+    if latin: sys.exit(f'the indic engine cannot read Latin letters: add "say" spellings for {", ".join(latin)} (e.g. "say": {{"{latin[0]}": "..."}})')
+    dev = 'mps' if torch.backends.mps.is_available() else 'cpu'   # MPS 2.6x real time, CPU 6.2x (one sentence, 2026-12-15)
+    def speak(text, written, mood, take):
+        if 'm' not in state:
+            state['m'] = AutoModel.from_pretrained('ai4bharat/IndicF5', trust_remote_code=True).to(dev); state['hear'] = take_checker(code, 'large-v3-turbo')
+        m, hear = state['m'], state['hear']
+        for attempt in range(4):
+            torch.manual_seed(int(S.get('seed', 7)) * 100 + int(take) * 1000 + attempt)   # "take": N gives a fresh take
+            a = m(text, ref_audio_path=str(ref / f'{mood}.wav'), ref_text=texts[mood])
+            if dev == 'mps': torch.mps.empty_cache()
+            x = (a.astype(np.float64) / 32768.0) if a.dtype == np.int16 else np.asarray(a, np.float64)
+            from scipy.signal import resample_poly; x = resample_poly(x, SR, 24000)
+            if not hear: return trim(x)
+            # Whisper writes a spoken "एसी" as "AC": read its acronyms the same Hindi way before comparing
+            cut = clean_take(x, written, [[indic_letters(w), a0, b0] for w, a0, b0 in hear(x)], loose=True)   # IndicF5 can drop opening words too
+            if cut is not None: return cut
+            print(f'   retake {attempt + 1}: "{text[:50]}" (first or last word missing)', flush=True)
+        print(f'   WARNING: no clean take for "{text[:60]}"; listen to it', flush=True)
+        return trim(x)
+    def say(text, emo=None, written=None, take=0):
+        text = indic_letters(text)
+        mood = mood_clip(ref, emo if emo is not None else S.get('emotion', 'neutral'), texts)
+        x = cache.audio(cache.key('indicf5', text, mood, str(ref), S.get('seed', 7), *([take] if take else [])),
+                        lambda: speak(text, indic_letters(written or text), mood, take))
+        return tempo(x, speed) if speed != 1.0 else x
+    say.release = lambda: state.clear()
+    return say, cache, f'indic engine (IndicF5, voice {ref}, {code})'
 
 
 def clone_engine(P, S, lang, speed):
@@ -493,12 +562,14 @@ def main():
     P = Path(a.project); S = json.loads((P / 'script.json').read_text())
     voice = a.voice or S.get('voice', 'am_michael'); speed = a.speed or S.get('speed', 1.0)
     lang = S.get('lang') or LANGS.get(voice[0], 'en-us')
-    slow = S.get('engine') in ('emotion', 'clone', 'qwen')   # engines too slow to measure every line separately
+    slow = S.get('engine') in ('emotion', 'clone', 'qwen', 'indic')   # engines too slow to measure every line separately
     length = None
     if S.get('engine') == 'emotion':
         say, cache, label = emotion_engine(P, S, lang, voice, speed)
     elif S.get('engine') == 'clone':
         say, cache, label = clone_engine(P, S, lang, speed)
+    elif S.get('engine') == 'indic':
+        say, cache, label = indic_engine(P, S, lang, speed)
     elif S.get('engine') == 'qwen':
         say, cache, label = qwen_engine(P, S, lang, voice, speed)
     else:
@@ -525,7 +596,7 @@ def main():
             g_say, g_len = own[who]; x = g_say(spoken(text, S, base=False)); g_slow = False
         else:
             g_len, g_slow = length, slow
-            x = say(spoken(text, S, base=S.get('engine') == 'emotion'), mood, written=text, **({'take': S['lines'][g[0]]['take']} if S['lines'][g[0]].get('take') and S.get('engine') in ('emotion', 'qwen') else {})) if slow else say(spoken(text, S, base=False), mood)   # the clone reads "AI" right: only a video's own "say" spellings
+            x = say(spoken(text, S, base=S.get('engine') == 'emotion'), mood, written=text, **({'take': S['lines'][g[0]]['take']} if S['lines'][g[0]].get('take') and S.get('engine') in ('emotion', 'qwen', 'indic') else {})) if slow else say(spoken(text, S, base=False), mood)   # the clone reads "AI" right: only a video's own "say" spellings
         cuts = [0.0]
         if len(g) > 1:                                    # find each cut inside the sentence
             # Kokoro is fast and steady, so each line's own length is measured; the emotion engine is slow and varies

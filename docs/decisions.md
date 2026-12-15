@@ -272,3 +272,15 @@ Every Short runs 45-150 s whatever its style (Engagement rule 2); the per-style 
   sheets are kept, outside the repo in `~/.faceless-shorts/study/`; conclusions go in `docs/research/presentation-study.md`. Nothing from it (audio, frames, script, shots) ever goes into our
   videos; we copy principles, never material. Originality rules are unchanged.
 - **Replaces:** "never download their videos" (Core principle 2, 2026-11-19).
+
+### 2026-12-15: Hindi narration in the owner's own voice, cloned by AI4Bharat IndicF5
+- **Asked (owner, 15 Dec):** "your Hindi explanation don't feel good. That feels like some foreigner is saying. Even the word
+  is not perfectly like how we people speak in Hindi." After a listening pack (the same everyday-Hindi lines in our Chatterbox
+  voice, IndicF5 with the IISc narrator, IndicF5 with the owner's recording, Indic Parler Rohit and Divya; all 93-96 % word
+  match), the owner chose: "I think I liked my own sound."
+- **Decided:** Hindi narration uses `"engine": "indic"` (AI4Bharat IndicF5, MIT, local) cloning the owner's recordings in
+  `~/.faceless-shorts/voices/owner/hi` (mood clips + refs.json with their exact words). Hindi scripts are written as everyday
+  spoken Hindi (the words people use at home, the English words they really say, short spoken sentences); English words are
+  given a Devanagari spelling for the voice ("say"), captions keep the Latin form.
+- **Replaces:** the IISc narrator on Chatterbox (`"engine": "emotion"`, `voice_ref` hi-narrator, 2026-11-27). Finished Shorts
+  voiced before this (tyreburst, ironpillar, baoli) keep their voice.

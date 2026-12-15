@@ -29,8 +29,8 @@ the video explains how the thing physically works, never the news, money or dram
   object": one famous object per video, plain searchable titles ("How X Works", "What's Inside X?"), a `cutaway`
   thumbnail with 0-3 words, explained fully in 3D. Voice: written as talk and spoken in whole thoughts (`"flow": true`); Kokoro `am_michael` (`"voice_fx": "broadcast"`) or the directed Qwen voice `aiden`, compared until the 13 Dec review (`docs/decisions.md` 2026-12-06).
 - **@PeeltheStackHindi:** Hindi editions of the flagships plus India-first how-it-works topics, published 19:00-22:00 IST.
-  Narrator: the IISc voice (`"engine": "emotion", "lang": "hi", "voice_ref": "~/.faceless-shorts/voices/hi-narrator",
-  "voice_fx": "premium"`, a fixed `"seed"`).
+  Narrator: the owner's own voice cloned by AI4Bharat IndicF5 (`"engine": "indic", "lang": "hi"`, voice
+  `~/.faceless-shorts/voices/owner/hi`, a fixed `"seed"`; `docs/decisions.md` 2026-12-15), scripts in everyday spoken Hindi.
 - **Mechanism (@MechanismIndia, `"channel": "mirror"`):** how India's systems actually work (UPI, trains, the grid,
   elections, Aadhaar, apps), in Hindi/Hinglish; Shorts first, never displacing the flagships; series `systems`, plus the
   engineering-view series (it broke, they built, it broke again). Queue and patterns: plan §7.

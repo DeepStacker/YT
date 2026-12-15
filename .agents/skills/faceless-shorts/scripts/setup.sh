@@ -4,6 +4,7 @@
 #   (numpy, scipy, kokoro-onnx, faster-whisper; on Apple Silicon the MLX forced aligner) · downloads the Kokoro voice (~340 MB) and Whisper small.en (~0.5 GB)
 #   bash setup.sh --emotion   also installs the optional emotion voice engine (Chatterbox) in ~/.faceless-shorts/venv-emotion
 #   bash setup.sh --clone     also installs the voice clone (owner's voice) and the premium voice finish
+#   bash setup.sh --indic     also installs the Hindi voice engine (AI4Bharat IndicF5, the owner's voice) in ~/.faceless-shorts/venv-indicf5
 #   bash setup.sh --youtube   also installs the YouTube API client (scripts/youtube.py: full-quality upload, scheduling, stats)
 set -u
 ok=1; say() { printf '%-12s %s\n' "$1" "$2"; }
@@ -52,6 +53,15 @@ if [ "${1:-}" = "--clone" ] && command -v uv >/dev/null; then
     [ -s "$M/$f" ] || { mkdir -p "$M/$(dirname "$f")"; curl -sL -o "$M/$f" "https://huggingface.co/ResembleAI/resemble-enhance/resolve/main/$f"; }; done
   "$FH/venv-clone/bin/python" -c "import mlx_audio" 2>/dev/null && "$FH/venv-enhance/bin/python" -c "import resemble_enhance" 2>/dev/null \
     && say clone "ok (voice profiles: $FH/voices/<name>/ref.wav + profile.json)" || { say clone "FAILED"; ok=0; }
+fi
+# Optional Hindi voice (AI4Bharat IndicF5, MIT; voice.py "engine": "indic"). The model (1.4 GB) is gated on Hugging Face: the
+# account must accept access at huggingface.co/ai4bharat/IndicF5 first. Its remote code needs transformers 4.49 (the meta-device
+# loader of 5.x breaks it) and datasets 3.x (4+ needs a newer huggingface_hub); torchcodec lets torchaudio read the clips.
+if [ "${1:-}" = "--indic" ] && command -v uv >/dev/null; then
+  uv venv -q --python 3.10 "$FH/venv-indicf5" >/dev/null 2>&1
+  uv pip install --python "$FH/venv-indicf5/bin/python" -q "git+https://github.com/ai4bharat/IndicF5.git" "transformers==4.49.0" "datasets==3.3.2" torchcodec soundfile scipy >/dev/null 2>&1
+  "$FH/venv-indicf5/bin/python" -c "import f5_tts, transformers, torchcodec" 2>/dev/null \
+    && say indic "ok (voice: $FH/voices/owner/hi with refs.json)" || { say indic "FAILED"; ok=0; }
 fi
 if [ "${1:-}" = "--emotion" ]; then
   EV="$FH/venv-emotion"

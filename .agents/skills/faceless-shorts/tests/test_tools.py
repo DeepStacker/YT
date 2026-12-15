@@ -48,6 +48,19 @@ class TakeChecker(unittest.TestCase):
 
 
 class VoiceQA(unittest.TestCase):
+    def test_indic_engine_spells_acronyms_in_hindi(self):
+        """2026-12-15: IndicF5 left "AC" silent in 4 takes; acronyms become Hindi letter names, other Latin words stay for "say\""""
+        self.assertEqual(voice.indic_letters('बस, यही है मटके का AC!'), 'बस, यही है मटके का एसी!')
+        self.assertEqual(voice.indic_letters('UPI और ATM, पर Power नहीं'), 'यूपीआई और एटीएम, पर Power नहीं')
+
+    def test_mood_clip_falls_back_to_calm(self):
+        """2026-12-15: the owner's warm.wav has no confirmed words in refs.json, so warm lines use calm"""
+        with tempfile.TemporaryDirectory() as d:
+            for n in ('calm', 'warm', 'urgent'): (Path(d) / f'{n}.wav').write_bytes(b'')
+            self.assertEqual(voice.mood_clip(Path(d), 'warm', {'calm': '', 'urgent': ''}), 'calm')
+            self.assertEqual(voice.mood_clip(Path(d), 'intense', {'calm': '', 'urgent': ''}), 'urgent')
+            self.assertEqual(voice.mood_clip(Path(d), 'serious'), 'calm')   # no serious.wav
+
     def test_percent_and_cents_match(self):
         """2026-11-20: '65%' and '$0.59' flagged as missing 'percent' / 'cents'"""
         self.assertEqual(tokens('about sixty five percent of sales'), tokens('about 65% of sales'))
