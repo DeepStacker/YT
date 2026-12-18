@@ -73,7 +73,7 @@ the video explains how the thing physically works, never the news, money or dram
   `LOCKED: <date> preview <path>` line).
 - **Hook:** the most surprising true moment in the first 2-4 s; line 2 raises the stake; no "in this video" list,
   basics or history before the first rehook.
-- **Length:** Shorts 30-60 s, aim 40-55 s (up to 90 s with `engage.long_ok` and the reason; `docs/decisions.md` 2026-12-12: our viewers watch 16-23 s of any Short); long videos 12-15 min (never under 8), calm pace
+- **Length:** Shorts 30-60 s, aim 40-55 s (up to 90 s with `engage.long_ok` and the reason; `docs/decisions.md` 2026-12-12: our viewers watch 16-23 s of any Short); a Hindi length test may run to 180 s with `engage.long_test` (decisions 2026-12-18); long videos 12-15 min (never under 8), calm pace
   (`"speed": 0.93`, `"gap": 0.45`), substance not padding.
 - **Pictures:** each line's picture shows what that line says; a new shot every 2-4 s (Shorts) / a new scene every 9 s (long); the
   line-1 event moving on screen by 1.5 s; problem-fix chain as the default Short skeleton (`docs/decisions.md` 2026-12-07); at least

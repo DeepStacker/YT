@@ -6,7 +6,7 @@
   scripts/py scripts/build.py <a> <b> <c> --to sheet         a queue: builds them one after another (never two voices at once)
 
 Steps: plan (engage --estimate) → lock (pre-production lock, below) → voice → words → qa (qa_voice) → engage → ai (aiclip.py: AI clips, plates, stills) → footage (Real Footage only:
-footage.py fetch + build, which cuts the pictures to the new timing and fails a fast-format video with a picture over 2.6 s) → check → cues → mix → sheet → video → qa_render →
+footage.py fetch + build, which cuts the pictures to the new timing and fails a fast-format video with a picture over 2.6 s) → check → cues (then the video's own src/score.py sound bed, when it has one) → mix → sheet → video → qa_render →
 thumb → deliver → seo → small. qa_render (qa_render.py) checks the master with ffmpeg: size, fps, sync, black and frozen stretches, loudness,
 captions and per-line motion, and must print RENDER OK before thumbnails and delivery files are made. The sheet step writes review/all.jpg: LOOK AT IT (and key frames) before publishing; the build
 cannot judge pictures. "thumb" first runs thumbs.py check (a long video needs 3 thumbnails in 3 layouts, and its
@@ -115,7 +115,11 @@ def do_step(st, v, S, name):
             run(PY + [SKILL / 'scripts/footage.py', '.', 'fetch'], v); run(PY + [SKILL / 'scripts/footage.py', '.', 'build'], v)
         else: print('not a Real Footage video: nothing to do')
     elif st == 'check': run(NODE + ['check'], v, 'CHECK OK')
-    elif st == 'cues': run(NODE + ['cues'], v)
+    elif st == 'cues':
+        run(NODE + ['cues'], v)
+        # a video's own sound bed (src/score.py writes data/score.wav from the cues), so mix never falls back to the
+        # placeholder bed; producers had to remember to run it by hand (jet, wing, Ferrari builds, 18-19 Dec)
+        if (v / 'src/score.py').exists(): run(PY + [v / 'src/score.py'], v)
     elif st == 'mix': run(PY + [SKILL / 'tools/mix.py', '.'], v)
     elif st == 'sheet': run(NODE + ['sheet', 'review/all.jpg', '3' if S.get('format') == 'wide' else '1', '10'], v)
     elif st == 'video':

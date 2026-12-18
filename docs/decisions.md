@@ -284,3 +284,26 @@ Every Short runs 45-150 s whatever its style (Engagement rule 2); the per-style 
   given a Devanagari spelling for the voice ("say"), captions keep the Latin form.
 - **Replaces:** the IISc narrator on Chatterbox (`"engine": "emotion"`, `voice_ref` hi-narrator, 2026-11-27). Finished Shorts
   voiced before this (tyreburst, ironpillar, baoli) keep their voice.
+
+### 2026-12-18: 3D explainers show the whole machine running, and long videos run on a suspense spine
+- **Owner's words:** on jet engine Short v1, "it is worst... just you're showing one part at a time. So show the entire
+  engine how it's working"; on v2, "this time was fantastic". On the long jet engine video: "It's good, but don't you think
+  that user will get bored?... there should be some suspense, thriller... So user keep watching, till the end. And
+  desperately wait till the end and also wait for our next content."
+- **Rule:** 3D mechanism videos follow `docs/research/presentation-study.md` "3D mechanism explainers" (whole machine
+  running, continuous camera, visible flow). Long videos follow `docs/craft/film-grammar.md` §4 "Suspense spine": a real
+  story with a cold open at its most dangerous moment, the explanation woven in as clues, the story's answer held to the
+  end, every chapter ending on a cliffhanger, and the next video teased as a new mystery.
+
+### 2026-12-18: growth push: question titles, more English Shorts, a Hindi long-Short test
+- **Owner's words:** "Okay, as per your decision, we can go forward. And please do something to grow our channel faster."
+  (after the growth-watch research, `docs/research/growth-watch.md`).
+- **Decided (Claude, delegated):**
+  1. Shorts titles lead with the paradox question the video answers ("Why don't jet engine blades melt?"), on the search
+     phrase; the three scheduled English Shorts were retitled before going public.
+  2. English Shorts rise from 2-3 a week toward one a day, reusing the 3D kits (engine, jet, A380) for new questions;
+     each Short tells its own part, never a re-cut.
+  3. Hindi length test: up to 180 s with `"engage": {"long_test": "<why>"}` (engage.py `HI_TEST_S`), because the fastest
+     Hindi channel's hits run 140-155 s. Judged on 48-hour views and average view duration against our 30-60 s Hindi
+     Shorts at the next Sunday review; the 60 s rule stays for everything else.
+  4. The long jet engine video goes public Tue 22 Dec 20:00 UTC and promises the A380 wing-cracks story "next Tuesday".

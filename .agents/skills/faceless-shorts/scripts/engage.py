@@ -55,6 +55,7 @@ from deliver import written   # spoken spelling → the spelling viewers read ("
 
 MAX_S, HOOK_END_S, BEAT_GAP_S = 60.0, 4.0, 16.0          # Shorts (2026-12-12, docs/decisions.md): our viewers watch 16-23 s of any Short, so
 LONG_OK_S = 90.0                                         # a 90-150 s Short shows ~20 % and stalls in YouTube's first test; engage.long_ok can't pass 90 s
+HI_TEST_S = 180.0                                        # Hindi length test (decisions 2026-12-18): FACT RADAR's hits run 140-155 s; engage.long_test lets a Hindi Short reach 180 s
 LONG_HOOK_END_S, LONG_BEAT_GAP_S = 6.0, 25.0             # long widescreen videos ("format": "wide"): no length cap
 LONG_MIN_S = 480.0                                       # long videos run 8+ min: YouTube allows mid-roll ads from 8:00 (owner's rule, 2026-11-20)
 YOU = re.compile(r"\b(you|your|you're)\b|आप|तुम|तुम्ह|tú|usted|vous|você", re.I)       # second-person address
@@ -95,6 +96,16 @@ HI_EDGE_L, HI_EDGE_R = r'(?:^|(?<=[\s,"“‘(]))', r'(?=$|[\s,.?!।"”’)])'
 HI_NEGATION = re.compile(HI_EDGE_L + r'(नहीं|न|ना|मत|असल में)' + HI_EDGE_R)
 HI_HEDGE = re.compile(HI_EDGE_L + r'(शायद|लगभग|करीब|क़रीब|कहते हैं|बताया जाता है)' + HI_EDGE_R)
 HI_ANSWER = re.compile(HI_EDGE_L + r'(क्योंकि|जवाब|इसलिए)' + HI_EDGE_R)
+# Spoken Hindi (owner, 2026-12-15: "Even the word is not perfectly like how we people speak in Hindi"): textbook and
+# Sanskritised words a narrator never says to a friend, each with the everyday word to use instead
+SPOKEN_FROM = '2026-12-18'
+BOOKISH_HI = {'उपयोग': 'इस्तेमाल', 'प्रयोग': 'इस्तेमाल', 'अत्यधिक': 'बहुत ज़्यादा', 'अत्यंत': 'बहुत', 'किंतु': 'लेकिन', 'किन्तु': 'लेकिन',
+              'परंतु': 'पर', 'परन्तु': 'पर', 'तथा': 'और', 'एवं': 'और', 'यदि': 'अगर', 'अतः': 'इसलिए', 'पश्चात': 'बाद में',
+              'प्रारंभ': 'शुरू', 'प्रारम्भ': 'शुरू', 'समाप्त': 'ख़त्म', 'आवश्यक': 'ज़रूरी', 'आवश्यकता': 'ज़रूरत', 'केवल': 'सिर्फ़',
+              'सहायता': 'मदद', 'प्रतीक्षा': 'इंतज़ार', 'स्थान': 'जगह', 'वायु': 'हवा', 'कार्य': 'काम', 'द्वारा': 'से',
+              'संपूर्ण': 'पूरा', 'सम्पूर्ण': 'पूरा', 'शीघ्र': 'जल्दी', 'विद्युत': 'बिजली', 'प्रकाश': 'रोशनी', 'ध्वनि': 'आवाज़',
+              'प्रत्येक': 'हर', 'अवश्य': 'ज़रूर', 'अधिक': 'ज़्यादा', 'उपलब्ध': 'मिलता'}
+BOOKISH = re.compile(HI_EDGE_L + '(' + '|'.join(sorted(BOOKISH_HI, key=len, reverse=True)) + ')' + HI_EDGE_R)
 TIME_WORD = re.compile(r"\b(\d{4}|\d{1,2}\s?(am|pm)|morning|night|midnight|noon|tonight|today|minutes?|hours?|seconds?)\b", re.I)
 
 
@@ -168,7 +179,7 @@ def main():
     if a.estimate:
         from estimate import estimate
         # Hindi on the emotion engine speaks ~2.8 words/s (gasleak2-hi and brakefail-hi, 2026-12-07); English emotion 4.2
-        wps = a.wps or ((2.8 if S.get('lang') == 'hi' else 4.2) if S.get('engine') == 'emotion' else 3.1)
+        wps = a.wps or ((2.8 if S.get('lang') == 'hi' else 4.2) if S.get('engine') == 'emotion' else 2.7 if S.get('engine') == 'indic' else 3.1)   # indic (owner's Hindi voice) ~2.7 words/s at speed 1.0-1.08 (jet, wing, matka, Ferrari Hindi Shorts, 18-19 Dec)
         el, _, ed = estimate(S, wps); L = {'lines': el, 'duration': ed}
     else: L = json.loads((P / 'data/lines.json').read_text())
     lines, dur, E = S['lines'], L['duration'], S.get('engage', {})
@@ -177,7 +188,8 @@ def main():
     wide = S.get('format') == 'wide'; hook_end, beat_gap = (LONG_HOOK_END_S, LONG_BEAT_GAP_S) if wide else (HOOK_END_S, BEAT_GAP_S)
     rule = lambda ok, msg: (notes if ok else fails).append(('ok   ' if ok else 'FAIL ') + msg)
 
-    rule(wide or dur <= MAX_S or (bool(E.get('long_ok')) and dur <= LONG_OK_S), f'length {dur:.1f} s (max {MAX_S:.0f} s, or up to {LONG_OK_S:.0f} s with engage.long_ok and the reason; longer stories become a series)')
+    hi_test = bool(E.get('long_test')) and str(S.get('lang', 'en'))[:2] == 'hi' and dur <= HI_TEST_S
+    rule(wide or dur <= MAX_S or (bool(E.get('long_ok')) and dur <= LONG_OK_S) or hi_test, f'length {dur:.1f} s (max {MAX_S:.0f} s, or up to {LONG_OK_S:.0f} s with engage.long_ok and the reason, or a Hindi test up to {HI_TEST_S:.0f} s with engage.long_test; longer stories become a series)')
     if wide: rule(dur >= LONG_MIN_S or bool(E.get('short_ok')), f'long video length {dur / 60:.1f} min (at least {LONG_MIN_S / 60:.0f} min for mid-roll ads; or set engage.short_ok with the reason)')
     rule(bool(lines[0].get('hook')) and L['lines'][0]['end'] <= hook_end,
          f'hook: line 0 is flagged "hook" and ends by {hook_end:.0f} s (ends at {L["lines"][0]["end"]:.1f} s): open on the most surprising moment')
@@ -219,6 +231,9 @@ def main():
         active = (json.loads(shelf.read_text()).get('active') or {}).get(S.get('channel') or ('hi' if S.get('lang', 'en')[:2] == 'hi' else 'en'))
         if active is not None and S.get('series') in ids:
             rule(S['series'] in active, f'brand: series "{S["series"]}" is retired for this channel; active: {", ".join(active)} (channel/series.json "active", AGENTS.md "One brand per channel")')
+    if str(S.get('lang', 'en'))[:2] == 'hi' and str(S.get('made', '')) >= SPOKEN_FROM:
+        found = sorted({m for ln in lines for m in BOOKISH.findall(ln.get('text', ''))})
+        rule(not found, 'spoken Hindi: everyday words, not textbook ones' + (' (' + ', '.join(f'{w} → {BOOKISH_HI[w]}' for w in found) + ')' if found else ''))
     scenes = [(i, ln.get('scene') or ln['scene3d']) for i, ln in enumerate(lines) if ln.get('scene') or ln.get('scene3d')]   # 2D "scene" or Studio 3D "scene3d"
     if scenes and scenes[0][0] == 0:   # first second: a moving picture stops the swipe, a text card does not (2026-11-20)
         rule(scenes[0][1].get('type') not in TEXT_SCENES, f'first frame: line 0 opens on an illustrated or photo scene, not a text card ({scenes[0][1].get("type")})')

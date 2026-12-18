@@ -55,6 +55,13 @@ class Hashtags(unittest.TestCase):
         h = json.loads((p / 'script.json').read_text())['upload']['hashtags'].split()
         self.assertTrue(3 <= len(h) <= 5); self.assertEqual(h[0], '#AI'); self.assertEqual(h[2], '#AIUnmasked')
 
+    def test_locked_seo_keeps_the_builders_hashtags(self):
+        """2026-12-19: three producers in a row saw seo.py rewrite their hand-set hashtags although upload.seo was locked"""
+        up = {'intro': 'Why is my electric bill so high? One capacity auction explains it.', 'hashtags': '#Matka #Science #Hindi',
+              'seo': {'locked': True, 'primary': 'why is my electric bill so high', 'secondary': [], 'questions': [], 'faq': [], 'in_video': ''}}
+        p = project(upload=up); quiet_run(p, offline=True, fetch=no_network, deliver=False)
+        self.assertEqual(json.loads((p / 'script.json').read_text())['upload']['hashtags'], '#Matka #Science #Hindi')
+
     def test_short_keeps_shorts_tag_somewhere(self):
         p = project(short=True, upload={'intro': 'Why is my electric bill so high? An auction.'}); quiet_run(p, offline=True, fetch=no_network, deliver=False)
         S = json.loads((p / 'script.json').read_text())

@@ -53,7 +53,7 @@ can change.
 
 | # | Change | How (engine setting) | Target (measured) |
 |---|---|---|---|
-| 1 | Voice almost wall to wall | script.json `"gap": 0.08` and no `"gap"` mid-thought; one thought per line, no commas that make the voice stop | voice share ≥ 0.9, ≤ 4 pauses over 0.3 s |
+| 1 | Voice almost wall to wall | script.json `"gap": 0.08` and no `"gap"` mid-thought; one thought per line, no commas that make the voice stop; `"max_pause": 0.22` (voice.py, 19 Dec) shortens the breaks Kokoro and IndicF5 leave inside a take | voice share ≥ 0.9, ≤ 4 pauses over 0.3 s |
 | 2 | Faster, livelier read | Hindi `"speed"` tuned per video for 3.0-3.4 words/s; emotion engine exaggeration up a step on hook and threat lines | 3.0-3.4 words/s, pitch spread ≥ 4.5 st |
 | 3 | Sound bed close under the voice | `"music": {"file": "tension", "gain": 2.0}` (+6 dB) and effects on every action | sound under the voice ≤ 8 dB below it, loudness swing ≤ 3.5 dB |
 | 4 | One wide "dollhouse" shot that shows the whole danger | open on it (danger moving by 1.5 s) and return to it at each turn | the line-1 frame alone tells the situation |
@@ -76,3 +76,35 @@ Final master: 3.18 w/s, voice share 0.91, 2 pauses, pitch spread 4.75 st, sound 
 all targets met with per-video settings (`"gap": 0.08`, exaggeration 0.85, speed 1.3, music gain 2.0, small captions).
 Still different: voice pitch 139 Hz against the hits' 170-200 Hz; that comes from the reference clip in
 `~/.faceless-shorts/voices/hi-narrator`, so a brighter reference clip is the next voice test.
+
+## 3D mechanism explainers: the jet engine study (18 Dec)
+
+**Why:** the owner on our first jet engine Short: "worst... no animation at all, there is no real looking thing... just you're
+showing one part at a time. So show the entire engine how it's working." Measured with `study.py`, sheets in
+`~/.faceless-shorts/study/jet-*`:
+
+| Video | Views | Length | Words/s | Mean shot (s) | Cuts |
+|---|---|---|---|---|---|
+| Jet Engine, How it works? (JAES / Sabin) | 41.7 M | 5:21 | 2.1 | 160 | 1 |
+| Safran, How does a jet engine work? | 8.4 M | 3:57 | 2.5 | 15.8 | 14 |
+| Animagraffs, How Jet Engines Work | 5.3 M | 5:01 | 2.1 | 150 | 1 |
+| Exploded Works, How a Jet Engine Works | 42 K (new) | 12:00 | 2.8 | 5.6 | 128 |
+| **Ours:** short-inside-jet-engine v1 | not shipped | 1:25 | ~3.2 | ~2 | ~40 |
+
+What the hits do that we did not:
+1. **One continuous camera on the whole machine.** The two biggest have one cut in five minutes: the camera glides along
+   the engine and pushes in; a part is explained where it sits, never cut out and floated on its own.
+2. **The whole machine always runs.** Fan, spools and turbines keep turning in every frame, so the viewer always sees how
+   each part drives the next.
+3. **The air is the story.** A continuous colour-coded stream (cold blue at the fan, warming through the compressor,
+   orange-white after the combustor) flows through the engine all the time; the viewer follows the air.
+4. **Reveal by peeling, not cutting.** Outside first (on the wing, then the nacelle), then the casing turns glassy or a
+   section slides away to show the core in place; an exploded view slides parts apart along the axis and back.
+5. **Colour codes the system.** Each spool (fan + LP turbine, IP, HP) has its own colour across its compressor, shaft and
+   turbine, so "this turbine drives that fan" is seen, not said.
+6. **Bright, clean studio light.** Light grey or sky backgrounds, crisp metal; ours was dark, orange-lit and muddy.
+7. **Small, few labels** in place on the part, one or two words.
+
+For our Shorts: keep the fast voice targets above, but direct a 3D mechanism Short as a few long, continuous camera moves
+over the whole running machine (a cut only at a chapter turn, about every 10-20 s), with the air or energy flow visible
+throughout. Close-ups push in from the whole and pull back out to it.

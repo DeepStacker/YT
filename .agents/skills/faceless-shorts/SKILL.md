@@ -52,7 +52,9 @@ spoken `"text"` keeps that spelling, `"caps"` and on-screen labels use the Latin
 (`{"यूपीआई": "UPI"}`, whole words) gives deliver.py's closed captions and transcript and engage.py's caption gate the
 written form; `"qa_alias"` maps Whisper's Latin back for VOICE OK. Titles, descriptions, pinned questions and thumbnails
 are Roman-script Hinglish built on what people type ("UPI kaise kaam karta hai"), with one variant mixing Devanagari or
-English. A **translated
+English. **Spoken Hindi (owner, 2026-12-15):** narration is the Hindi people say to a friend, never textbook Hindi;
+engage.py fails Hindi scripts made from 2026-12-18 that use a bookish word (उपयोग, यदि, केवल, आवश्यक...) and names the
+everyday one (`BOOKISH_HI`); the owner's ear still judges a sample. A **translated
 version of an existing video** keeps its shots: copy the project (without `data/ renders/ review/`), replace `script.json`,
 give each line `"keys"` mapping the shot's English cue words to the spoken ones (`{"melatonin": "मेलाटोनिन"}`, used by
 `Wd()`), and `"labels"` translating on-screen text (shots wrap it in `tr('BLUE LIGHT')`). Longer narration re-times
@@ -101,7 +103,7 @@ Every plan and script follows these, and `SKILL/scripts/py SKILL/scripts/engage.
 (after voice.py + words.py, before building shots). Flag the lines in script.json so the gate can check them.
 1. **Hook in the first 2-4 s:** open on the most surprising concrete moment (the failure, the result, the twist), then
    rewind to explain. Line 0 gets `"hook": true`. Never open on a title, a logo or a slow build-up.
-2. **Shorts: 30-60 s, aim 40-55 s** (2026-12-12, `docs/decisions.md`: on our channels viewers watch 16-23 s of any Short, so a 90-150 s Short shows them about a fifth and stalls in YouTube's first test of ~1.3K views; up to 90 s with `"engage": { "long_ok": "<why>" }`). A longer story becomes a numbered series (`"engage": { "series": { "part": 1, "of": 3 } }`, a small
+2. **Shorts: 30-60 s, aim 40-55 s** (2026-12-12, `docs/decisions.md`: on our channels viewers watch 16-23 s of any Short, so a 90-150 s Short shows them about a fifth and stalls in YouTube's first test of ~1.3K views; up to 90 s with `"engage": { "long_ok": "<why>" }`; a Hindi length test up to 180 s with `"engage": { "long_test": "<why>" }`, decisions 2026-12-18). A longer story becomes a numbered series (`"engage": { "series": { "part": 1, "of": 3 } }`, a small
    `PART 1/3` tag on screen), each part ending on an open question the next part answers. **Long videos (`"format": "wide"`):
    12-15 min, never under 8** (mid-roll ads start at 8:00), told as a story: `"open_loop"` in the first 20 %, its `"payoff"` in the last 30 %,
    a `"rehook"` at least every 90 s; calm pace (`"speed": 0.93`, `"gap": 0.45` with the emotion engine).

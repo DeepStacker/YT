@@ -10,7 +10,8 @@ One line = one CUT, not one sentence: a sentence can run across several lines ("
 in your stomach," / "where acid gets to work on it."). Lines are grouped into whole sentences and each sentence is
 spoken in ONE pass, so the intonation flows naturally; then every cut inside a sentence is found in the audio (Kokoro:
 by each line's measured length, snapped to the nearest pause; the slow engines: where Whisper hears the line's first
-word, heard_cuts(), else by characters). "gap" (on a sentence's last line) = the pause after that sentence.
+word, heard_cuts(), else by characters). "gap" (on a sentence's last line) = the pause after that sentence. "max_pause" (seconds, e.g. 0.22) shortens every pause inside a take to
+at most that, for wall-to-wall Shorts narration.
 Write numbers the way they're SAID. Then run words.py for the word timings.
 Re-runs are cheap: sentences are cached in data/voice-cache/, so after editing a few lines only those are spoken again.
 
@@ -208,6 +209,18 @@ def clean_take(x, text, heard, loose=False):
             y[:fi] *= np.linspace(0, 1, fi); y[-fo:] *= np.linspace(1, 0, fo)
             return y
     return None
+
+
+def squeeze(x, cap):
+    """shorten every pause inside a take to at most `cap` seconds: Kokoro and IndicF5 leave 0.3-1 s breaks at commas and
+    between sentences, which kept voice share at 0.81-0.88 on the 19-20 Dec Shorts against the 0.9 target
+    (docs/research/presentation-study.md); script.json "max_pause" turns it on"""
+    keep, pos = [], 0
+    for a, b in silences(x, min_len=cap + 0.02):
+        a0, b0 = int((a + cap / 2) * SR), int((b - cap / 2) * SR)
+        keep.append(x[pos:a0]); pos = b0
+    keep.append(x[pos:])
+    return np.concatenate(keep) if len(keep) > 1 else x
 
 
 def silences(x, thr=0.012, min_len=0.06):
@@ -597,6 +610,7 @@ def main():
         else:
             g_len, g_slow = length, slow
             x = say(spoken(text, S, base=S.get('engine') == 'emotion'), mood, written=text, **({'take': S['lines'][g[0]]['take']} if S['lines'][g[0]].get('take') and S.get('engine') in ('emotion', 'qwen', 'indic') else {})) if slow else say(spoken(text, S, base=False), mood)   # the clone reads "AI" right: only a video's own "say" spellings
+        if S.get('max_pause'): x = squeeze(x, float(S['max_pause']))
         cuts = [0.0]
         if len(g) > 1:                                    # find each cut inside the sentence
             # Kokoro is fast and steady, so each line's own length is measured; the emotion engine is slow and varies

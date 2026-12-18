@@ -217,6 +217,20 @@ Documentary structure, adapted (sources: Robert McKee's *Story*, Kurzgesagt/Bran
 - **Breathing.** After the biggest moment a 1-2 s hold (silence plus a held wide) is the only deliberate rest in a Short.
 - **Ending.** End on a pull-back that shows the whole finished thing, or a cut that continues into line 0 for the loop.
 
+### Suspense spine for long explainers (owner, 2026-12-18: "don't you think that user will get bored?")
+A long explainer is a thriller with the explanation inside it, not a lesson with a story at the end:
+1. **Cold open in the real story's worst moment** (0-60 s): the bang, the alarm, the people at risk, then a freeze and two
+   questions: the mechanism ("how does this survive every day?") and the mystery ("so why did it fail that day?").
+2. **Clues, not chapters.** Every explanation chapter plants a part of the mystery ("remember this disc"), so learning how
+   the machine works is how the viewer solves the case.
+3. **Cut back to the story every 2-3 minutes**, each time with the clock running and the stakes higher (alerts, fuel,
+   minutes left), and leave it on a cliffhanger.
+4. **Every chapter ends on an open question or a "but"**, never on a summary.
+5. **The reveal is held to the last 20 %**: the cause, shown slowly, then the outcome (the landing), then the answer to the
+   mechanism question in one line.
+6. **The next video is teased as a new mystery** with its day, never as a topic list.
+7. Dramatised, never fabricated: only sourced facts; reconstructions labelled.
+
 ## 5. Sound and music
 
 Principles (sound design guides: Walter Murch, "Dense Clarity - Clear Density"

@@ -305,6 +305,7 @@ def run(P, offline=False, fetch=fetch_autocomplete, deliver=True, pause=1.0):
     topics = topic_hashtags(existing, broad, brand, primary, seo.get('secondary', []), sugg, text_stems, short)
     tags_h = [broad] + topics[:1] + [brand] + topics[1:3] + (['#shorts'] if short and '#shorts' not in title.lower() else [])
     hashtags = cap_hashtags(tags_h)[:5]
+    if seo.get('locked') and existing: hashtags = cap_hashtags(existing)[:5]   # locked SEO keeps the builder's own hashtags (they were rewritten on every run, 19 Dec)
     if short and '#shorts' not in title.lower() and '#shorts' not in [h.lower() for h in hashtags]: hashtags = hashtags[:4] + ['#shorts']
     if len(hashtags) < 3: warns.append('fewer than 3 hashtags')
     reels = cap_hashtags([topics[0] if topics else '', broad] + (ser.get('reels_hashtags') or DISCOVERY.get(key, [])) + topics[1:2])[:5] if short else []

@@ -48,6 +48,15 @@ class TakeChecker(unittest.TestCase):
 
 
 class VoiceQA(unittest.TestCase):
+    def test_max_pause_squeezes_long_pauses_only(self):
+        """2026-12-19: Kokoro/IndicF5 breaks kept voice share at 0.81-0.88; "max_pause" shortens pauses inside a take"""
+        import numpy as np
+        sr = voice.SR; tone = lambda s: 0.5 * np.sin(np.arange(int(s * sr)) * 0.05)
+        x = np.concatenate([tone(1), np.zeros(int(0.8 * sr)), tone(1), np.zeros(int(0.1 * sr)), tone(1)])
+        y = voice.squeeze(x, 0.22)
+        self.assertAlmostEqual(len(y) / sr, len(x) / sr - 0.58, delta=0.05)   # the 0.8 s pause becomes ~0.22 s
+        self.assertFalse([p for p in voice.silences(y) if p[1] - p[0] > 0.25])
+
     def test_indic_engine_spells_acronyms_in_hindi(self):
         """2026-12-15: IndicF5 left "AC" silent in 4 takes; acronyms become Hindi letter names, other Latin words stay for "say\""""
         self.assertEqual(voice.indic_letters('बस, यही है मटके का AC!'), 'बस, यही है मटके का एसी!')
@@ -322,6 +331,24 @@ class HookGate(unittest.TestCase):
         out = engage(S); self.assertIn('HOOK OK', out); self.assertNotIn('FAIL HOOK', out)
         S['lines'][1]['text'] = 'क्योंकि बैंक बाद में हिसाब करते हैं, आप ये जानते हैं।'
         self.assertIn('answers the hook', engage(S))
+
+    def test_hindi_length_test_allows_three_minutes(self):
+        """2026-12-18: the fastest Hindi channel's hits run 140-155 s; a Hindi Short may test up to 180 s with engage.long_test"""
+        words = ' '.join(['शब्द'] * 40)
+        S = short_script(lang='hi', lines=[dict(l, text=words) for l in short_script()['lines']] * 2)
+        self.assertIn('FAIL length', engage(S))
+        S['engage'] = {'long_test': 'FACT RADAR-style 150 s test'}
+        self.assertIn('ok   length', engage(S))
+        S['lang'] = 'en'
+        self.assertIn('FAIL length', engage(S))
+
+    def test_hindi_narration_uses_everyday_words(self):
+        """2026-12-15: the owner, "Even the word is not perfectly like how we people speak in Hindi" (textbook Hindi)"""
+        S = hook_script(); S.update(lang='hi', made='2026-12-18')
+        S['lines'][2]['text'] = 'यदि आप इसका उपयोग करें, तो पानी जल्दी गरम होता है।'
+        out = engage(S); self.assertIn('FAIL spoken Hindi', out); self.assertIn('उपयोग → इस्तेमाल', out)
+        S['lines'][2]['text'] = 'अगर आप इसका इस्तेमाल करें, तो पानी जल्दी गरम होता है।'
+        self.assertIn('ok   spoken Hindi', engage(S))
 
     def test_beat_two_restating_or_dating_fails(self):
         S = hook_script(); S['lines'][1]['text'] = "You spend fifty dollars on gas, you know."
