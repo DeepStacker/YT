@@ -88,5 +88,27 @@
    "photo",
    "question"
   ]
+ },
+ {
+  "video": "whatif-no-monsoon-hi",
+  "channel": "hi",
+  "date": "2026-12-15",
+  "layout": "hotspot",
+  "palette": "orange",
+  "variants": [
+   "number",
+   "question"
+  ]
+ },
+ {
+  "video": "jet-engine",
+  "channel": "en",
+  "date": "2026-12-22",
+  "layout": "number",
+  "palette": "red",
+  "variants": [
+   "cutaway",
+   "photo"
+  ]
  }
 ]

@@ -85,7 +85,7 @@ SR = 24000
 EMOTION = {'calm': 0.3, 'serious': 0.4, 'neutral': 0.5, 'warm': 0.6, 'excited': 0.85, 'dramatic': 1.1, 'intense': 1.4}
 # a voice_ref FOLDER holds one clip per mood (calm/serious/warm/surprise/urgent.wav); each sentence takes the clip whose
 # delivery matches its emotion, because the clone copies the reference's tone as well as its timbre (2026-11-27)
-MOOD_CLIP = {'calm': 'calm', 'serious': 'serious', 'surprise': 'surprise', 'urgent': 'urgent', 'neutral': 'calm', 'warm': 'warm', 'excited': 'surprise', 'dramatic': 'surprise', 'intense': 'urgent'}
+MOOD_CLIP = {'calm': 'calm', 'serious': 'serious', 'surprise': 'surprise', 'urgent': 'urgent', 'talk': 'talk', 'neutral': 'calm', 'warm': 'warm', 'excited': 'surprise', 'dramatic': 'surprise', 'intense': 'urgent'}
 RESTART_EVERY = 20  # emotion engine: generations per process before it restarts itself (MPS memory creep, 2026-12-10)
 EMO_PY = HOME / 'venv-emotion' / 'bin' / 'python'
 INDIC_PY = HOME / 'venv-indicf5' / 'bin' / 'python'

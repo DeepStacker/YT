@@ -322,3 +322,9 @@ Every Short runs 45-150 s whatever its style (Engagement rule 2); the per-style 
   `"max_pause": 0.15` (3.4 words/s, no pause over 0.3 s); the surprise and serious clips are avoided (they garble or bleed).
 - **Rollout:** the scheduled Hindi Shorts not yet public are rewritten and re-voiced one at a time (the voice runs alone),
   earliest slot first, each replacing its scheduled upload; the owner's ear judges the first one.
+- **Update, same day (owner: "Still, the sound feels like anybody is studying word by word... how normal people speaks
+  based on the situation, emotion"):** IndicF5 copies the delivery of its reference clip, and every clip was read from a
+  page. Three samples of the jet opening were compared by ear: the read "urgent" clip (pitch spread 2.8 semitones), a
+  clip of the owner talking to the viewer cut from recording-clean.wav (3.5) and AI4Bharat Indic Parler-TTS, not the
+  owner's voice (4.4). **The owner chose the talking clip.** It is `talk.wav` in the voice folder; Hindi Shorts use
+  `"emotion": "talk"`. The lasting fix is a 2-minute recording of the owner talking unscripted (asked 2026-12-19).

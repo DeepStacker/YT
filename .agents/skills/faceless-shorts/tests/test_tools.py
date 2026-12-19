@@ -71,6 +71,8 @@ class VoiceQA(unittest.TestCase):
             self.assertEqual(voice.mood_clip(Path(d), 'serious'), 'calm')   # no serious.wav
             # 2026-12-19: lines marked "surprise" or "urgent" (the clips' own names) had silently fallen back to calm
             self.assertEqual(voice.mood_clip(Path(d), 'urgent', {'calm': '', 'urgent': ''}), 'urgent')
+            # 2026-12-19: the owner's talking clip, chosen by ear for Hindi Shorts
+            (Path(d) / 'talk.wav').write_bytes(b''); self.assertEqual(voice.mood_clip(Path(d), 'talk', {'calm': '', 'talk': ''}), 'talk')
 
     def test_percent_and_cents_match(self):
         """2026-11-20: '65%' and '$0.59' flagged as missing 'percent' / 'cents'"""
