@@ -315,3 +315,103 @@ Lessons (what changes for us):
 - **Mustafa Najm, "The Man Who Grew Ice in the Desert 🧊" (Xdq0VD5Ow2A): 67 s, 1.21 M views in 6 days.** The ancient Persian yakhchal (domed ice house, shade wall, night-sky cooling), told as a story ("everyone laughed"), with the invented characters disclosed in the description. **This is our film-grammar §0 exactly: a story you watch, where the mechanism is the payoff.** For `invented` (EN and Hindi): old technology that still beats intuition, with a labelled reconstruction. Our own India subjects: Delhi's iron pillar that hasn't rusted in 1,600 years; stepwells (baoli) as natural coolers; how Hawa Mahal keeps cool without AC; how Chola builders put an 80-ton capstone on Brihadeeswarar.
 - Zack D. Films, "If Earth Had Just One Man Left 😳" (LvDEU1G8L-M, Sept 2025): **43 s, 47.8 M views.** One huge "what if" premise, then a fast chain of consequences, one per shot, with no setup. It confirms our `what-if` series rule (Shorts cut from each long video, each telling one link). Keep those Shorts at 40-60 s, open on the premise as a picture, and make each link a visible change.
 - Mind Trail, "kya app isko ekele unlock kar pate ?🤔" (Sgew1FHtHoM): 128 s, 21.7K views in 2 days on a 53-video Hinglish channel (usually 1-45K). The viewer is challenged directly ("could you do it alone?"), which pulls comments. That's a weak signal by reach. It supports our "upload.pin" question rule and suggests a challenge-style line 2 or end ask ("Aap hote to kya karte?"), not a format change.
+
+## 9. Winners teardown 2026-12-19 (scenes, sound, voice, hooks, titles, thumbnails)
+Owner, 19 Dec: "take the interesting part where user can keep engaging... study their scenes, sound, emotion, way of speaking, hooks,
+thumbnail, title." Eight more Shorts measured with `study.py` (labels in `~/.faceless-shorts/study/`), on top of the two FACT RADAR
+ones in `film-grammar.md` §4 (`factradar-heli`, `factradar-tank`, not re-measured). A ninth (Kam Ki Bat Studio, real-footage craft
+videos, not our lane) failed to download and was skipped. Cut counts are hard cuts only: 3D Eye has none but changes the picture
+every 2-4 s by camera swing. Ours = `birdstrike-hi`, `jet-hi`, `wing-hi`, `reverser-hi`, `matka-hi`, `short-why-birds-jet-engine`.
+
+### Measurements
+| Label (views, subs, age) | Len | Words/s | Pitch spread | Pauses >0.3 s | Cuts (mean shot) | Loudness / bed under voice | Likes % / comments |
+|---|---|---|---|---|---|---|---|
+| **hi** FACT RADAR sand city `fr-sand` (4.27 M, 1.06 M, 5 d) | 147 s | 3.58 | 5.8 st | 0 | 41 (3.5 s) | -12.1 LUFS / no separate bed | 2.2 % / 220 |
+| **hi** 3D Eye percent trick `eye-percent` (2.95 M, 254 K) | 97 s | 2.95 | 5.1 st | 3 | 0, one 3D stage, camera swings | -15.6 / 9.9 dB | 4.4 % / 441 |
+| **hi** SCI XRAY fighter-jet fuel `scixray-wing` (213 K, 21 K) | 155 s | 3.46 | 5.2 st | 2 | 41 (3.7 s) | **-6.1 (crushed)** / none | 2.8 % / 14 |
+| **hi** Nirmaan duck-egg palace `nirmaan-palace` (26 K, 9.4 K) | 72 s | 3.26 | **6.4 st** | 3 | 5 (12 s, many in-scene moves) | -14.2 / ~0 | n/a / 7 |
+| **hi** explore with Ali Mumbai sewage `ali-mumbai` (**1.2 K**, 23.6 K) | 131 s | 2.90 | 4.4 st | 1 (a 37 s hole in the transcript) | 62 (2.1 s) | -14.7 / ~0 | 2.6 % / ~0 |
+| **en** OddFrame pipe sand `oddframe-sand` (7.6 M, 224 K, 2 d) | 47 s | 3.33 | **8.4 st** | 21 (all under 0.62 s) | 16 (2.8 s) | -18.0 / **16.6 dB** | 1.1 % / 343 |
+| **en** The Why Side popcorn `whyside-popcorn` (27 K, 91 K) | 31 s | 3.39 | 8.5 st | 9 | 2 (continuous camera) | -16.0 / 12.8 dB | 2.3 % / 11 |
+| **en** DSquare Lab concrete jet `dsquare-concrete` (805 K, 12.7 K) | 37 s | 3.15 | 7.9 st | 7 | 3 (whip-pan blur between beats) | -11.4 / 5.7 dB | 0.9 % / 33 |
+| **Ours, hi (5 videos)** | 57-163 s | 2.66-2.81 | 1.6-2.0 st | 8-30 | 3-6 (8-38 s) | -14.0 / 3-11 dB | none yet |
+| **Ours, en** `short-why-birds-jet-engine` | 58 s | 3.35 | 4.1 st | 4 | 4 (11.5 s) | -13.9 / 6.8 dB | none yet |
+
+### How each one is told (beat by beat, only what we can reuse)
+- **fr-sand (the template, again).** 0 s "सोचो यार" + the viewer's own act (you throw a bucket of sand into the surf) -> "it vanishes in
+  a second" -> 9-13 s the impossible claim (a whole city and airport built from plain sand, no cement) -> 15 s "science says it washes
+  away" -> 21-30 s two wrong guesses voiced by "most people" (trucks of cement; desert sand), each killed in one line ("real truth is
+  different") -> 45 s the villain named (40-ft storm waves) -> 58-76 s fix 1, a rock wall, shown as a person-scale job -> 80-90 s fix 2, dredger
+  spray -> **92 s (62 %) "but the most dangerous twist is hidden here"**: soft sand liquefies in a quake, a 20-storey tower sinks -> 112-137 s
+  fix 3 (vibro compaction) explained by a **kitchen picture, sugar shaken down in a box** -> 141 s close; last words "to know such
+  engineering, subscribe". One long chain of problem -> fix -> new problem; no pause at all (0.99 speech share), a question every ~20 s.
+- **scixray-wing** copies the same script frame (a 21 K-subscriber channel, 213 K views): "सोचकर देखो ब्रो" + 2,000 km/h hook ->
+  "films show a fireball; real war doesn't" (10 %) -> belief, then "truth is the opposite" (13-19 %) -> the secret named in a 3-word
+  line ("not petrol", 23 %) -> a **match dropped in the fuel goes out** (everyday test, 27 %) -> hot bullet in the empty gap would blow the wing (37 %)
+  -> machine 1: nitrogen, with a candle-under-a-glass picture (45-54 %) -> machine 2: foam (58 %) -> **"now the most dangerous question"** (66 %):
+  a leak would empty the tank in 2 minutes and drop a Rs 500 crore jet -> machine 3: self-sealing rubber, tyre-puncture picture (77-90 %) -> subscribe at 99 %.
+  Its weakness vs FACT RADAR: -6.1 LUFS crushed audio, 14 comments, 2.8 % likes: the copy gets reach, not love.
+- **eye-percent.** 3D Eye does a *trick*, not a mechanism: "तुम्हें कब पता चला कि percentage का मतलब दो शून्य हटाना होता है?" in the first 3 s
+  (a question about the viewer's own school years), then 4 examples, each easier-looking and slightly harder than the last (400x5, 80x30, 40x5, 250x3...),
+  the exact trap case ("what if the second zero isn't there?") at 63 %, "learn this smart method, follow" at 97 %. Likes 4.4 %, the best rate of all nine.
+  The picture is the maths itself: big 3D digits on a stage, a zero lifts off and falls when it is cancelled, the answer lands in yellow. No people, no stock.
+- **nirmaan-palace** (72 s, 26 K on a 9 K channel, 2.8x subs, the closest to our own stylised 3D). Hook is an absurd recipe ("mix one duck egg into sticky
+  rice and build a king's palace, funny, right?"), then "it has stood 250 years, and cement did not even exist" (8 s) -> "how can breakfast food hold
+  walls?" (10 s) -> a real Commons photo with credit (14 s) -> "but cooked rice goes soft in the rain" (23 s, the first doubt) -> a lab test shown as
+  split-screen big grains vs rice paste (29-45 s) -> **an unsolved mystery as the ending**: IIT Kanpur radar found no tunnels, "the real answer is still not
+  known" (49-62 s) -> kicker 66 s "next time rice sticks to your fingers, remember this palace", and the last frame **loops to the first** (egg on brick).
+- **ali-mumbai (the control).** Same photoreal AI-clip look as FACT RADAR, 62 cuts, a 23.6 K-subscriber channel: **1.2 K views**. The script is a
+  report: no "you", no wrong belief, no villain, no number, no question that is answered; it tells a process ("water goes to pumps, then screens, then
+  treatment"), the middle has a 37 s hole, the close is "trust stays with regular testing". Conclusion: **picture quality does not carry a Short; the belief-flip and the stake do.**
+- **oddframe-sand (en, 47 s, 7.6 M, 34x subs).** Hook is the failure in 4 s: "Bend an empty steel pipe and it caves in like a drinking straw" (a real straw
+  shown on the word). Then one procedure in steps with exact numbers ("10 cm pipe, 4 hours, one Navy manual") and a **spoken aside** ("Pace yourself.", 21 s);
+  a surprise sub-fact at 52-63 % (dry-looking sand hides water, shown at grain scale, a hole in the plug or it blows out); mechanism in 4 short parallel
+  lines ("outside stretches, inside squeezes") at 70-77 %; payoff and result in the last 6 s. Almost every line is 4-8 words and ends on its noun.
+- **dsquare-concrete (en, 37 s, 805 K, 63x subs).** "What if" question in the first line, then a chain of **"so... but... now you could... but..."**: each fix creates the
+  next failure, and the final image is a dry-humour punchline ("everyone still buckled in for takeoff"). 3D worker mannequin as a constant avatar, giant on-object
+  number labels (1.6 -> 2.4 -> 2.8 kg counting up), whip-pan motion blur between beats, 3-word captions.
+- **whyside-popcorn (en, 31 s, only 27 K on a 91 K channel, the weakest of the eight).** Characters with faces (a kernel with a crack, "his shell", "he never pops"),
+  emotion in the close-ups, ending twist "he's the one who breaks your tooth". Good craft, low reach: the title/first frame names no viewer stake ("The Popcorn Kernel
+  That Never Pops") and it has no wrong belief to overturn. Character cuteness is not the driver.
+
+### Sound and voice (patterns)
+- **Hindi winners speak 3.2-3.6 words/s, nearly pause-free, with 5-6.4 semitones of pitch spread**; the English ones 3.2-3.4 w/s with **8-8.5 st** (+ many sub-0.6 s breaths). We: 2.7 w/s and 1.6-2.0 st
+  (Hindi), 4.1 st (English). The voice is the largest measurable gap; it is the clone's flat delivery plus comma-chopped lines (see `film-grammar.md` §4).
+- **Emotion is placed, not constant:** a drop to a flat "सच बिल्कुल उल्टा है" on the twist, a rise on the number, a question lift on "जानते हो?"; the opening
+  word is sharp ("सोचो यार", "सोचकर देखो ब्रो", "Bend an empty steel pipe") at 0.0 s with 9-12 words in the first 3 s (ours 7).
+- **Music is felt, not heard:** English small-channel winners put the bed **13-17 dB under the voice** (OddFrame 16.6, Why Side 12.8); 3D Eye 9.9; DSquare 5.7 with louder
+  overall level (-11.4 LUFS). FACT RADAR and SCI XRAY show no separable bed and no silent gaps: the voice is the track, loud (-12 / -6 LUFS). Ours: bed 3-5 dB under on 150 s
+  Shorts (too present on the long ones) and 10-11 dB on the 57 s ones (right), at -14 LUFS.
+- **Sound effects (not measured by `study.py`; heard on the sheet timing only, so treat as a hypothesis to A/B):** accents land on picture changes. No winner uses silence as a rest except one
+  7 s gap in the FACT RADAR tank video and OddFrame's 0.3-0.6 s breath after a fact ("Pace yourself." / "Now bend.").
+
+### Scenes and captions (patterns)
+- **Something new every 2.5-4 s in 130-155 s Hindi (41 cuts), every 2-3 s in 31-47 s English.** Our Hindi Shorts change picture every 8-38 s (3-6 hard cuts per 150 s). The continuous-camera winners (3D Eye, Why Side) still
+  change the *state* of the object every 2-4 s (a zero drops, an expression changes).
+- **A human in the frame is the stake carrier:** the man with the bucket (fr-sand), the worker with a helmet watching the waves, the mannequin worker (DSquare), the pipe-fitter (OddFrame). Always one recurring figure, always doing the thing the line says.
+- **The everyday analogy has its own shot:** sugar in a box, a candle under a glass, a tyre puncture, a drinking straw, books squeezed in a row, rice on your fingers. Each takes 3-5 s and sits right after the first technical term.
+- **Captions:** English winners burn in 2-4 words at a time, white with a black outline, lower third, key noun last; Nirmaan (Hindi) one Devanagari word at a time in yellow; FACT RADAR and SCI XRAY use **no burned captions** at all (the picture carries it). Number pills ("250+ साल", "1950 . 8.6") in a yellow rounded box.
+- **Photoreal beats stylised in Hindi, for reach:** FACT RADAR/SCI XRAY/Ali use AI photoreal clips; the stylised 3D of Nirmaan and the 3D stage of 3D Eye also work. A plain model is not the issue; flat script is (ali-mumbai).
+
+### Titles and thumbnails (hqdefault read for all nine; Shorts show the title mostly, and a chosen frame in the shelf)
+- **Hindi hits are a question in Devanagari with Latin tech nouns + 😱 + #shorts:** "X के बीच बिना Y के सिर्फ़ Z से पूरा शहर कैसे बनाते हैं?😱", "...में पायलट सीट... पंखे से कटता क्यों नहीं?😱". Length ~55-70 characters, always a **"how is the impossible thing possible" or "why doesn't the bad thing happen"** claim. 3D Eye: plain "Simple Percentage Trick / 3D Animation" and a 3D % in the thumbnail.
+- **Thumbnails (FACT RADAR, SCI XRAY):** the real picture of the impossible scene, **a 2-line bold Hindi headline** in white/yellow with a red underline on the hook word ("ब्लास्ट क्यों नहीं?"), **1-3 red arrows** onto the mechanism, a cutaway of the object. 5-8 words, i.e. more text than our "0-3 words" rule.
+- **English (OddFrame, DSquare):** plain topic title with the verb "Why/How" ("Why Pipe Fitters Fill Pipes With Sand"), and a thumbnail from the **middle of the video** at its most curious frame (sand grains, "sand can hide water" caption in frame) or 2 words ("CONCRETE JUMBO JET?") over the strange object.
+- Engagement is not what predicts reach: OddFrame 1.1 % likes with 7.6 M, 3D Eye 4.4 % with 2.9 M; comments are 0.005-0.02 % everywhere, so a comment ask is for the pinned question only.
+
+### Apply to our Shorts (numbered; H = Hindi, E = English, B = both; "now" = what we do today)
+1. **B. Open on the viewer, not the object:** word 1 at 0.0 s, 9-12 words in the first 3 s, a "सोचो यार / think about it / imagine" plus something *you* do (throw sand, bend a pipe, board a jet). Now: first word at 0.3-0.6 s, 7 words.
+2. **B. Claim of the impossible by 10-13 s, "science says it should fail" by 15-20 s.** State the contradiction twice (viewer terms, then the physics). Now: mechanism first.
+3. **B. Two wrong guesses ("ज्यादातर लोग सोचते हैं...") killed in one line each by 35 s.** Never explain before the belief is stated. Now: absent.
+4. **B. Name the villain (waves, steam, stretch) by 45 s and make each fix create the next problem (so/but).** Fix 1 by 60 %, twist ("but the most dangerous part") at 62-68 %, last fix and payoff 77-92 %. Now: one problem, one fix.
+5. **B. One kitchen-or-school analogy per mechanism with its own 3-5 s shot** (sugar in a box, candle under a glass, straw). Now: analogy only in the voice.
+6. **H. Speak 3.2-3.5 w/s, at most 1-5 pauses over 0.3 s per Short, pitch spread >= 5 st**; write long spoken sentences that end on the key noun, a lift on questions, a drop on the twist. **E: >= 3.3 w/s, spread >= 7 st with 0.3-0.6 s breaths after facts.** Now 2.7 w/s, 1.6-2.0 st, up to 30 pauses (Hindi). Gate: add `words_per_s`, `pitch_spread_st` floors to `engage.py` from `study.py` output.
+7. **B. A visible change every 2.5-4 s (Hindi long Shorts), 2-3 s (English 30-47 s):** new shot, camera swing or object state. Hard cuts not required; 0 s-gap holds over 5 s need a reason. Now: 8-38 s per shot.
+8. **B. One recurring human figure** (worker, pilot, you) in at least 30 % of shots, reacting to the line (worried at the wave, pulling the cable).
+9. **B. Music bed 12-16 dB under the voice, -14 to -12 LUFS overall; try SFX on camera changes and numbers (A/B, not yet measured).** Now 3-5 dB under on 150 s Shorts: raise the duck there. Never crush to -6 LUFS (SCI XRAY: loud, 14 comments).
+10. **B. On-screen words: key numbers in yellow pills ("250+ साल", "40 ft"); English captions 2-4 words, bottom third, key noun last; no full-sentence captions.** Hindi: either one word at a time (Nirmaan) or none; do not stack both.
+11. **H. Hindi titles:** "<impossible thing> कैसे / क्यों नहीं <bad thing>?😱" with the English noun in Latin, <= 65 characters. **E: "Why/How <odd detail> ..."**; keep the hook word in the first 40 characters.
+12. **H. Thumbnail:** 5-8 words in 2 lines (the question, hook word red-underlined), 1-3 red arrows, a cutaway of the object; **E: the most curious mid-video frame or 2 words over the strange object.** Run `thumbs.py check` as now; raise the Hindi text limit from 3 words to 8 for a Hindi Short only if the first A/B says so (test one pair, not all).
+13. **H. Ending: a loop or an unanswered true question** ("IIT Kanpur found no tunnels; nobody knows") or a "next time you..." personal line, then the one-line subscribe/next-Short promise. English: a darkly funny last image (DSquare) or a "that's the one who breaks your tooth" stake twist. Now: end card question only.
+14. **B. Test the control:** make one Hindi Short as a pure process report and one as the full template on a topic of equal demand; ali-mumbai (1.2 K) vs fr-sand (4.3 M) says the template, not the footage, wins. Keep the fact-check rule (AGENTS.md principle 2): every number still sourced.
+Not copied: scripts, shots and frames stay with their makers; this is structure, timing and numbers only. Thumbnails fetched for reading were deleted.

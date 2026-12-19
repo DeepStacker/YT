@@ -106,6 +106,11 @@ BOOKISH_HI = {'उपयोग': 'इस्तेमाल', 'प्रयोग
               'संपूर्ण': 'पूरा', 'सम्पूर्ण': 'पूरा', 'शीघ्र': 'जल्दी', 'विद्युत': 'बिजली', 'प्रकाश': 'रोशनी', 'ध्वनि': 'आवाज़',
               'प्रत्येक': 'हर', 'अवश्य': 'ज़रूर', 'अधिक': 'ज़्यादा', 'उपलब्ध': 'मिलता'}
 BOOKISH = re.compile(HI_EDGE_L + '(' + '|'.join(sorted(BOOKISH_HI, key=len, reverse=True)) + ')' + HI_EDGE_R)
+# Flowing Hindi (owner, 2026-12-19: "the sentence formation... the pace, that don't suits"): IndicF5 pauses at every comma,
+# so a line chopped into 3-5 word pieces plays as a stop-start voice. FACT RADAR's hits average 8.5-9.4 words per
+# comma-or-stop phrase, our chopped scripts 3-6 (docs/craft/film-grammar.md "Hindi Shorts: a thriller told to a friend").
+FLOW_FROM, FLOW_MIN_WORDS = '2026-12-19', 7.0
+PHRASE_END = re.compile(r'[,،।?!:;.]+')
 TIME_WORD = re.compile(r"\b(\d{4}|\d{1,2}\s?(am|pm)|morning|night|midnight|noon|tonight|today|minutes?|hours?|seconds?)\b", re.I)
 
 
@@ -179,7 +184,7 @@ def main():
     if a.estimate:
         from estimate import estimate
         # Hindi on the emotion engine speaks ~2.8 words/s (gasleak2-hi and brakefail-hi, 2026-12-07); English emotion 4.2
-        wps = a.wps or ((2.8 if S.get('lang') == 'hi' else 4.2) if S.get('engine') == 'emotion' else 2.7 if S.get('engine') == 'indic' else 3.1)   # indic (owner's Hindi voice) ~2.7 words/s at speed 1.0-1.08 (jet, wing, matka, Ferrari Hindi Shorts, 18-19 Dec)
+        wps = a.wps or ((2.8 if S.get('lang') == 'hi' else 4.2) if S.get('engine') == 'emotion' else (3.4 if S.get('max_pause') else 2.7) if S.get('engine') == 'indic' else 3.1)   # indic (owner's Hindi voice): ~2.7 words/s at speed 1.0-1.08 with comma pauses (18 Dec Shorts); ~3.4 at 1.1 with max_pause 0.15 and flowing lines (voice test 19 Dec)
         el, _, ed = estimate(S, wps); L = {'lines': el, 'duration': ed}
     else: L = json.loads((P / 'data/lines.json').read_text())
     lines, dur, E = S['lines'], L['duration'], S.get('engage', {})
@@ -234,6 +239,11 @@ def main():
     if str(S.get('lang', 'en'))[:2] == 'hi' and str(S.get('made', '')) >= SPOKEN_FROM:
         found = sorted({m for ln in lines for m in BOOKISH.findall(ln.get('text', ''))})
         rule(not found, 'spoken Hindi: everyday words, not textbook ones' + (' (' + ', '.join(f'{w} → {BOOKISH_HI[w]}' for w in found) + ')' if found else ''))
+    if str(S.get('lang', 'en'))[:2] == 'hi' and str(S.get('made', '')) >= FLOW_FROM:
+        said = ' '.join(ln.get('text', '') for ln in lines)
+        phrases = [p for p in PHRASE_END.split(said) if p.strip()]
+        per = len(said.split()) / max(len(phrases), 1)
+        rule(per >= FLOW_MIN_WORDS, f'flowing Hindi: whole thoughts, a comma only where a friend breathes ({per:.1f} words per phrase, need {FLOW_MIN_WORDS:g})')
     scenes = [(i, ln.get('scene') or ln['scene3d']) for i, ln in enumerate(lines) if ln.get('scene') or ln.get('scene3d')]   # 2D "scene" or Studio 3D "scene3d"
     if scenes and scenes[0][0] == 0:   # first second: a moving picture stops the swipe, a text card does not (2026-11-20)
         rule(scenes[0][1].get('type') not in TEXT_SCENES, f'first frame: line 0 opens on an illustrated or photo scene, not a text card ({scenes[0][1].get("type")})')

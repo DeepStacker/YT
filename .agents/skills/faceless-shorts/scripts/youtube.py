@@ -13,6 +13,7 @@
   scripts/py scripts/youtube.py thumb <video> <youtube-id>     replace a published thumbnail with renders/<name>.thumb.jpg
   scripts/py scripts/youtube.py meta <video> <youtube-id>      push the current title, description and tags (after deliver.py)
   scripts/py scripts/youtube.py reschedule <youtube-id> --at <UTC>   move a scheduled video's publish time (50 units)
+  scripts/py scripts/youtube.py unschedule <youtube-id>              take a scheduled video off its slot, kept private (50 units)
   scripts/py scripts/youtube.py stats [--days 28] [--out table.json]   per-video numbers for channel/metrics_import.py
   scripts/py scripts/youtube.py retention <youtube-id> [--video videos/<name>]   the steepest audience drops and the line spoken at each
   scripts/py scripts/youtube.py banner [file]                  set the channel banner (default channel/art/banner.jpg)
@@ -419,6 +420,23 @@ def reschedule(a):
     print(f'https://youtu.be/{a.id} now goes public at {a.at}')
 
 
+def unschedule(a):
+    """take a scheduled (not yet public) video off its slot and keep it private, e.g. when a rebuilt version replaces it
+    (50 units); nothing is deleted, its pending pinned question is dropped and its metrics row marked"""
+    from googleapiclient.discovery import build
+    yt = build('youtube', 'v3', credentials=creds())
+    st = yt.videos().list(part='status', id=a.id).execute()['items'][0]['status']
+    if st.get('privacyStatus') == 'public': sys.exit(f'{a.id} is already public: not unscheduled')
+    st.pop('publishAt', None); st['privacyStatus'] = 'private'
+    yt.videos().update(part='status', body={'id': a.id, 'status': st}).execute()
+    P = HOME / f'pending-pins-{CHANNEL}.json'
+    if P.exists(): P.write_text(json.dumps([q for q in json.loads(P.read_text()) if q.get('id') != a.id], ensure_ascii=False, indent=1))
+    f = ROOT / 'docs/video-metrics.csv'
+    if f.exists():
+        f.write_text(''.join(re.sub(r'SCHEDULED public \S+', 'UNSCHEDULED (private, replaced)', l) if a.id in l else l for l in f.read_text().splitlines(True)))
+    print(f'https://youtu.be/{a.id} is private with no publish time')
+
+
 def thumb(a):
     """replace a published video's thumbnail with renders/<name>.thumb.jpg (e.g. after a redesign)"""
     from googleapiclient.discovery import build
@@ -554,6 +572,7 @@ def main():
     cm = sub.add_parser('comments'); cm.add_argument('--days', type=int, default=7); cm.add_argument('--all', action='store_true', help='include threads the channel already answered')
     me = sub.add_parser('meta'); me.add_argument('video'); me.add_argument('id', help='the YouTube video ID')
     t = sub.add_parser('thumb'); t.add_argument('video'); t.add_argument('id', help='the YouTube video ID')
+    us = sub.add_parser('unschedule'); us.add_argument('id', help='the YouTube video ID')
     rs = sub.add_parser('reschedule'); rs.add_argument('id', help='the YouTube video ID'); rs.add_argument('--at', required=True, help='new publish time, UTC ISO 8601')
     rt = sub.add_parser('retention'); rt.add_argument('id', help='the YouTube video ID'); rt.add_argument('--video', help='its videos/<name> folder, to name the line at each drop'); rt.add_argument('--top', type=int, default=5)
     s = sub.add_parser('stats'); s.add_argument('--days', type=int, default=28); s.add_argument('--out', default='youtube-stats.json')
@@ -569,7 +588,7 @@ def main():
     CHANNEL = a.channel
     if CHANNEL != 'en': TOKEN = HOME / f'youtube-token-{CHANNEL}.json'
     {'auth': lambda: auth(), 'upload': lambda: upload(a), 'meta': lambda: meta(a), 'thumb': lambda: thumb(a), 'stats': lambda: stats(a), 'retention': lambda: retention(a), 'banner': lambda: banner(a),
-     'shelve': lambda: shelve(a), 'subs-due': lambda: subs_due(a), 'pins-due': lambda: pins_due(a), 'comments': lambda: comments(a), 'reply': lambda: reply(a), 'watermark': lambda: watermark(a), 'languages': lambda: languages(a), 'finish': lambda: finish(a), 'reschedule': lambda: reschedule(a), 'split-shorts': lambda: split_shorts(a)}[a.cmd]()
+     'shelve': lambda: shelve(a), 'subs-due': lambda: subs_due(a), 'pins-due': lambda: pins_due(a), 'comments': lambda: comments(a), 'reply': lambda: reply(a), 'watermark': lambda: watermark(a), 'languages': lambda: languages(a), 'finish': lambda: finish(a), 'reschedule': lambda: reschedule(a), 'unschedule': lambda: unschedule(a), 'split-shorts': lambda: split_shorts(a)}[a.cmd]()
 
 
 if __name__ == '__main__':

@@ -54,7 +54,7 @@ written form; `"qa_alias"` maps Whisper's Latin back for VOICE OK. Titles, descr
 are Roman-script Hinglish built on what people type ("UPI kaise kaam karta hai"), with one variant mixing Devanagari or
 English. **Spoken Hindi (owner, 2026-12-15):** narration is the Hindi people say to a friend, never textbook Hindi;
 engage.py fails Hindi scripts made from 2026-12-18 that use a bookish word (उपयोग, यदि, केवल, आवश्यक...) and names the
-everyday one (`BOOKISH_HI`); the owner's ear still judges a sample. A **translated
+everyday one (`BOOKISH_HI`); the owner's ear still judges a sample. **Flowing, suspenseful Hindi (2026-12-19):** write the Hindi narration in Hindi (never translated), on the thriller spine in `docs/craft/film-grammar.md` §4 "Hindi Shorts"; engage.py fails scripts under 7 words per comma-or-stop phrase; Hindi Shorts voice with `"emotion": "urgent"`, `"speed": 1.1`, `"gap": 0.05`, `"max_pause": 0.15`. A **translated
 version of an existing video** keeps its shots: copy the project (without `data/ renders/ review/`), replace `script.json`,
 give each line `"keys"` mapping the shot's English cue words to the spoken ones (`{"melatonin": "मेलाटोनिन"}`, used by
 `Wd()`), and `"labels"` translating on-screen text (shots wrap it in `tr('BLUE LIGHT')`). Longer narration re-times

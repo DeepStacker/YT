@@ -307,3 +307,18 @@ Every Short runs 45-150 s whatever its style (Engagement rule 2); the per-style 
      Hindi channel's hits run 140-155 s. Judged on 48-hour views and average view duration against our 30-60 s Hindi
      Shorts at the next Sunday review; the 60 s rule stays for everything else.
   4. The long jet engine video goes public Tue 22 Dec 20:00 UTC and promises the A380 wing-cracks story "next Tuesday".
+
+### 2026-12-19: Hindi narration is a flowing spoken thriller, at FACT RADAR's pace
+- **Owner:** "the way you speak in Hindi, the sentence formation and everything is not good. Even the pace, that don't
+  suits and please make it interesting so highly suspense. So user keep watching."
+- **Measured** (`study.py`): FACT RADAR's hits speak 3.2-3.4 words/s, 1-5 pauses over 0.3 s in 149 s, 8.5-9.4 words per
+  comma-or-stop phrase; our Hindi Shorts 2.66 words/s, 30 such pauses, 3-6 words per phrase, a flat voice. Cause: lines
+  translated from English word order and chopped by commas (IndicF5 pauses at each), and a bug: voice.py's mood table had
+  no "surprise"/"urgent" entries, so those lines were all spoken with the calm clip.
+- **Decided:** Hindi scripts follow film-grammar §4 "Hindi Shorts: a thriller told to a friend" (written in Hindi, the
+  FACT RADAR-style spine of danger sentence, stacked mystery, myth bust, villain, everyday comparison, shock fact, late
+  twist, one-breath climax). engage.py fails Hindi scripts made from 2026-12-19 under 7 words per phrase. Voice settings
+  for Hindi Shorts: `"emotion": "urgent"` (livelier: pitch spread 2.8 vs 1.8 semitones), `"speed": 1.1`, `"gap": 0.05`,
+  `"max_pause": 0.15` (3.4 words/s, no pause over 0.3 s); the surprise and serious clips are avoided (they garble or bleed).
+- **Rollout:** the scheduled Hindi Shorts not yet public are rewritten and re-voiced one at a time (the voice runs alone),
+  earliest slot first, each replacing its scheduled upload; the owner's ear judges the first one.

@@ -231,6 +231,27 @@ A long explainer is a thriller with the explanation inside it, not a lesson with
 6. **The next video is teased as a new mystery** with its day, never as a topic list.
 7. Dramatised, never fabricated: only sourced facts; reconstructions labelled.
 
+### Hindi Shorts: a thriller told to a friend (owner, 2026-12-19: "the way you speak in Hindi, the sentence formation... the pace, that don't suits... make it interesting, highly suspense")
+Measured with `study.py` against FACT RADAR's hits (4.6 M and 1.25 M views, 149 s): they speak 3.2-3.4 words a second with
+1-5 pauses over 0.3 s in 2.5 minutes and a lively voice (pitch spread 5.7-6.1 semitones); our Hindi Shorts spoke 2.66 words
+a second with 30 such pauses and a flat voice (2.0 semitones), because every line was chopped by commas and translated
+from English word order. The Hindi narration is written in Hindi, never translated, and follows this spine:
+1. **Line 1 is one vivid "अगर... तो..." danger sentence** or the paradox itself, spoken in one breath ("अगर पायलट सीट समेत
+   ऊपर उछले, तो सिर के ऊपर घूमता पंखा उसे एक सेकंड में टुकड़े-टुकड़े कर देगा।"). Then the turn: "पर... फिर भी... कैसे?"
+2. **Stack a second mystery** before explaining anything: "ऊपर से...", "इतना ही नहीं...".
+3. **Bust the common belief**: "बहुत से लोग सोचते हैं कि... पर यक़ीन मानिए..."
+4. **Name the villain** (the force or limit that should win): "यहाँ असली विलन है..."
+5. **The engineers' move**: "इस मुसीबत से निपटने के लिए इंजीनियरों ने..."
+6. **Every mechanism gets an everyday comparison, asked first**: "ये कैसे काम करता है, जानते हैं? जैसे... ठीक वैसे ही..."
+7. **A shock fact in the middle**: "आप सुनकर चौंक जाएँगे..."
+8. **A late twist before the payoff**: "पर असली ट्विस्ट तो अब है..." / "पर यहीं छुपा है सबसे ख़तरनाक मोड़..."
+9. **The climax is one chain of "जैसे ही... पलक झपकते ही... होते ही..."** with no full stops, so the voice runs.
+10. **The end ask names the feeling**: "ऐसी रोमांचक इंजीनियरिंग देखनी हो, तो..." then the next Short by name and day.
+
+Sentence rules: Hindi word order (verb at the end), whole thoughts of 8-20 words, a comma only where a friend would take a
+breath (engage.py fails Hindi scripts made from 2026-12-19 that average fewer than 7 words per comma-or-stop phrase; FACT RADAR averages 8.5-9.4), each
+connective device used once per Short, and no stock phrase reused across a week ("आप ही सोचिए" had been in every Short).
+
 ## 5. Sound and music
 
 Principles (sound design guides: Walter Murch, "Dense Clarity - Clear Density"

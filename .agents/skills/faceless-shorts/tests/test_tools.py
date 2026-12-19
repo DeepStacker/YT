@@ -69,6 +69,8 @@ class VoiceQA(unittest.TestCase):
             self.assertEqual(voice.mood_clip(Path(d), 'warm', {'calm': '', 'urgent': ''}), 'calm')
             self.assertEqual(voice.mood_clip(Path(d), 'intense', {'calm': '', 'urgent': ''}), 'urgent')
             self.assertEqual(voice.mood_clip(Path(d), 'serious'), 'calm')   # no serious.wav
+            # 2026-12-19: lines marked "surprise" or "urgent" (the clips' own names) had silently fallen back to calm
+            self.assertEqual(voice.mood_clip(Path(d), 'urgent', {'calm': '', 'urgent': ''}), 'urgent')
 
     def test_percent_and_cents_match(self):
         """2026-11-20: '65%' and '$0.59' flagged as missing 'percent' / 'cents'"""
@@ -349,6 +351,14 @@ class HookGate(unittest.TestCase):
         out = engage(S); self.assertIn('FAIL spoken Hindi', out); self.assertIn('उपयोग → इस्तेमाल', out)
         S['lines'][2]['text'] = 'अगर आप इसका इस्तेमाल करें, तो पानी जल्दी गरम होता है।'
         self.assertIn('ok   spoken Hindi', engage(S))
+
+    def test_hindi_narration_flows_in_whole_thoughts(self):
+        """2026-12-19: the owner, "the sentence formation... the pace, that don't suits" (comma-chopped lines)"""
+        S = hook_script(); S.update(lang='hi', made='2026-12-19')
+        for ln in S['lines']: ln['text'] = 'ये पंखा, तीन मीटर का, फिर भी, नहीं टूटता।'
+        self.assertIn('FAIL flowing Hindi', engage(S))
+        for ln in S['lines']: ln['text'] = 'तीन मीटर चौड़ा ये पंखा पूरी रफ़्तार में भी टूटता क्यों नहीं है?'
+        self.assertIn('ok   flowing Hindi', engage(S))
 
     def test_beat_two_restating_or_dating_fails(self):
         S = hook_script(); S['lines'][1]['text'] = "You spend fifty dollars on gas, you know."

@@ -1,39 +1,209 @@
 {
  "about": "Channels growing fastest in our lanes, read daily by channel/growth_watch.py (docs/research/growth-watch.md). Add a channel when the daily vidIQ breakout scan finds one; drop one that stalls for 30 days. 'why' says what to learn from it.",
- "ours": {"en": "UCIzIsWk8Q87xpJHTaD5DfZA", "hi": "UCKRcTYLekStd6G0171NQVNg"},
+ "ours": {
+  "en": "UCIzIsWk8Q87xpJHTaD5DfZA",
+  "hi": "UCKRcTYLekStd6G0171NQVNg"
+ },
  "en": [
-  {"id": "UCjFTPUCLQucNHkHSTuGxraw", "name": "The Why Side", "since": "2026-09", "why": "3D everyday-object 'why' Shorts, ~54 s, 2/day; 1.5 M avg views"},
-  {"id": "UC87Re_9sXZzkbVJm41Hs_zQ", "name": "OddFrame", "since": "2025-11", "why": "Blender 3D machine 'why' Shorts, real human voice, ~4/day; 1.8 M avg"},
-  {"id": "UCTR8M_VZC83Q3kOBJjdch9Q", "name": "Algo Picks", "since": "2026-11", "why": "3D how-it-works (military, aerospace, accidents), 36 Shorts in 30 days"},
-  {"id": "UCHyRPJnO8IucBwl7CCJCeuQ", "name": "DSquare Lab", "since": "2026-10", "why": "3D survival stories built one fix at a time (our problem-fix skeleton)"},
-  {"id": "UCl5OZ89TBZ6T47-ZxoQbvQw", "name": "Low Poly Films", "since": "2026-10", "why": "low-poly 3D how roads/buildings are built, daily, ~60 s"},
-  {"id": "UC2c2naS9hQ9EPGmLhRCCehA", "name": "Marshal Iron", "since": "2026-02", "why": "3D cutaway stories (famous escapes), 14 videos, 2.1 M avg, 20 h each"},
-  {"id": "UCpzBGCKMx7ZH1csLCg--4tA", "name": "Fact Me? Fact You!", "since": "2026-09", "why": "+2,180 % subs in 30 days; quick animated science/history explainers"},
-  {"id": "UCgec3wY_wJwHlya-lpmg6NQ", "name": "Lens Riddle", "since": "2026-06", "why": "30 s 3D one-question Shorts, 2/day"},
-  {"id": "UC3nXBD-BExCM35Hei5zgaeA", "name": "ExplainForge", "since": "2026-10", "why": "3D military mechanism Shorts, no AI"},
-  {"id": "UC0ysw1nJ65EexddeD4_6cNQ", "name": "AiEngineer", "since": "2026-07", "why": "realistic 3D inside machines and body, ~70 s"},
-  {"id": "UC24DP5BTYt4c6x4Hr73C7hQ", "name": "Who Did This?", "since": "2026-03", "why": "curiosity explainers, 10 Shorts a week"},
-  {"id": "UCX3w88q-osdvkalfFa9SEPw", "name": "Mildly Informed", "since": "", "why": "'How a flatbed becomes X' build-up Shorts, 2.1 M breakout"},
-  {"id": "UCXmVq3tkffR7hGoShbHbJag", "name": "Built From Scraps", "since": "", "why": "'How a dirt track becomes an Olympic stadium' build-up Shorts"},
-  {"id": "UCqAw3TxozS9kJk6VA3M9V8A", "name": "Ducktorate", "since": "", "why": "'Let's build something that...' 3.1 M in 4 days"},
-  {"id": "UCbtcMFuRIpCfgLI9rHwRCXw", "name": "Exploded Works", "since": "", "why": "12-min 3D long explainers (jet engine on the A320neo)"},
-  {"id": "UCpJDeMbKV6Dtt8-_5Q2ou-g", "name": "Wow Theory", "since": "2026-08", "why": "3 strange-science Shorts a day, 99 K subs in 4 months"}
+  {
+   "id": "UCjFTPUCLQucNHkHSTuGxraw",
+   "name": "The Why Side",
+   "since": "2026-09",
+   "why": "3D everyday-object 'why' Shorts, ~54 s, 2/day; 1.5 M avg views"
+  },
+  {
+   "id": "UC87Re_9sXZzkbVJm41Hs_zQ",
+   "name": "OddFrame",
+   "since": "2025-11",
+   "why": "Blender 3D machine 'why' Shorts, real human voice, ~4/day; 1.8 M avg"
+  },
+  {
+   "id": "UCTR8M_VZC83Q3kOBJjdch9Q",
+   "name": "Algo Picks",
+   "since": "2026-11",
+   "why": "3D how-it-works (military, aerospace, accidents), 36 Shorts in 30 days"
+  },
+  {
+   "id": "UCHyRPJnO8IucBwl7CCJCeuQ",
+   "name": "DSquare Lab",
+   "since": "2026-10",
+   "why": "3D survival stories built one fix at a time (our problem-fix skeleton)"
+  },
+  {
+   "id": "UCl5OZ89TBZ6T47-ZxoQbvQw",
+   "name": "Low Poly Films",
+   "since": "2026-10",
+   "why": "low-poly 3D how roads/buildings are built, daily, ~60 s"
+  },
+  {
+   "id": "UC2c2naS9hQ9EPGmLhRCCehA",
+   "name": "Marshal Iron",
+   "since": "2026-02",
+   "why": "3D cutaway stories (famous escapes), 14 videos, 2.1 M avg, 20 h each"
+  },
+  {
+   "id": "UCpzBGCKMx7ZH1csLCg--4tA",
+   "name": "Fact Me? Fact You!",
+   "since": "2026-09",
+   "why": "+2,180 % subs in 30 days; quick animated science/history explainers"
+  },
+  {
+   "id": "UCgec3wY_wJwHlya-lpmg6NQ",
+   "name": "Lens Riddle",
+   "since": "2026-06",
+   "why": "30 s 3D one-question Shorts, 2/day"
+  },
+  {
+   "id": "UC3nXBD-BExCM35Hei5zgaeA",
+   "name": "ExplainForge",
+   "since": "2026-10",
+   "why": "3D military mechanism Shorts, no AI"
+  },
+  {
+   "id": "UC0ysw1nJ65EexddeD4_6cNQ",
+   "name": "AiEngineer",
+   "since": "2026-07",
+   "why": "realistic 3D inside machines and body, ~70 s"
+  },
+  {
+   "id": "UC24DP5BTYt4c6x4Hr73C7hQ",
+   "name": "Who Did This?",
+   "since": "2026-03",
+   "why": "curiosity explainers, 10 Shorts a week"
+  },
+  {
+   "id": "UCX3w88q-osdvkalfFa9SEPw",
+   "name": "Mildly Informed",
+   "since": "",
+   "why": "'How a flatbed becomes X' build-up Shorts, 2.1 M breakout"
+  },
+  {
+   "id": "UCXmVq3tkffR7hGoShbHbJag",
+   "name": "Built From Scraps",
+   "since": "",
+   "why": "'How a dirt track becomes an Olympic stadium' build-up Shorts"
+  },
+  {
+   "id": "UCqAw3TxozS9kJk6VA3M9V8A",
+   "name": "Ducktorate",
+   "since": "",
+   "why": "'Let's build something that...' 3.1 M in 4 days"
+  },
+  {
+   "id": "UCbtcMFuRIpCfgLI9rHwRCXw",
+   "name": "Exploded Works",
+   "since": "",
+   "why": "12-min 3D long explainers (jet engine on the A320neo)"
+  },
+  {
+   "id": "UCpJDeMbKV6Dtt8-_5Q2ou-g",
+   "name": "Wow Theory",
+   "since": "2026-08",
+   "why": "3 strange-science Shorts a day, 99 K subs in 4 months"
+  }
  ],
  "hi": [
-  {"id": "UCwJIZwjvkGdns6XfZVktS6g", "name": "FACT RADAR", "since": "2026-09", "why": "Hindi mega-engineering 3D Shorts ~2.5 min; 1.04 M subs in 3.5 months, +191 % in 30 days"},
-  {"id": "UC77PEgjHoZkdfpxcR3_k89Q", "name": "3D Eye", "since": "2025-11", "why": "simple 3D Hindi explainers of tech and current topics; 250 K subs, 2.2 M avg"},
-  {"id": "UC6ev2hbpJYWJcuSK8rgHH0g", "name": "Kam Ki Bat Studio", "since": "2026-04", "why": "Hindi 3D/CGI how things are made, ~2 min; 391 K subs, 4.1 M avg from 73 videos"},
-  {"id": "UCPdwHh9vSydYP3aeExvrYAA", "name": "Karigar Ai Studio", "since": "2026-08", "why": "Indian products, factory to finished, ~90 s; +371 % subs in 30 days"},
-  {"id": "UCGYlinnEQAiydfV4Gdijp8g", "name": "(निर्माण) Nirmaan", "since": "2026-06", "why": "3D engineering/construction in 60-90 s Hindi, facts sourced; +217 %"},
-  {"id": "UCItVQG-wjfYntt1pPJz9Uuw", "name": "Unknown World by Avinash", "since": "2026-08", "why": "realistic 3D how airplanes/trains/dams work, Hindi"},
-  {"id": "UCEKHgMVnlP2vqfzqdicEDKg", "name": "SCI XRAY", "since": "2026-10", "why": "Hindi science Shorts ~2.5 min, 36 in 30 days"},
-  {"id": "UC7_O2MuM9DZnG64nc55Z3xg", "name": "Nikhil Simplified", "since": "2026-09", "why": "facts and science mysteries as stories, ~55 s"},
-  {"id": "UCx8AFFU52RZinyMt4g3nABw", "name": "Anand Tech Raaz", "since": "2026-09", "why": "Hindi machines and power, 71 Shorts in 30 days"},
-  {"id": "UCJAR-swvigSxojOQVMYE2CQ", "name": "explore with Ali", "since": "2026-11", "why": "+1,356 % in 30 days, 14 videos, 1.3 M avg, ~2.5 min"},
-  {"id": "UCgpD90_m4KkECNMhQ-zzWFw", "name": "Undekhi Cheezein", "since": "2026-10", "why": "dams, planes, factories; 18 videos, 1 M avg"},
-  {"id": "UC9W58wB3VVXa6jgb1Bt9n2A", "name": "BESHORTS", "since": "2025-08", "why": "industrial machines and construction, 79 K subs"},
-  {"id": "UCdqRYXkInIZ3l0D5eUgYDHA", "name": "Mystiqo", "since": "2026-07", "why": "civil engineering and infrastructure facts, 815 K avg"},
-  {"id": "UCBWx1z-MUF1nr9sbAcKOzOA", "name": "Annu Facts 3D", "since": "2026-04", "why": "3D rescue/survival and engineering, ~27 s, 2/day"},
-  {"id": "UCzBPZsYKgKzkMA-PBoLZqYQ", "name": "yash appear", "since": "2026-02", "why": "'why/how' industrial Shorts ~24 s, 493 K avg"}
+  {
+   "id": "UCwJIZwjvkGdns6XfZVktS6g",
+   "name": "FACT RADAR",
+   "since": "2026-09",
+   "why": "Hindi mega-engineering 3D Shorts ~2.5 min; 1.04 M subs in 3.5 months, +191 % in 30 days"
+  },
+  {
+   "id": "UC77PEgjHoZkdfpxcR3_k89Q",
+   "name": "3D Eye",
+   "since": "2025-11",
+   "why": "simple 3D Hindi explainers of tech and current topics; 250 K subs, 2.2 M avg"
+  },
+  {
+   "id": "UC6ev2hbpJYWJcuSK8rgHH0g",
+   "name": "Kam Ki Bat Studio",
+   "since": "2026-04",
+   "why": "Hindi 3D/CGI how things are made, ~2 min; 391 K subs, 4.1 M avg from 73 videos"
+  },
+  {
+   "id": "UCPdwHh9vSydYP3aeExvrYAA",
+   "name": "Karigar Ai Studio",
+   "since": "2026-08",
+   "why": "Indian products, factory to finished, ~90 s; +371 % subs in 30 days"
+  },
+  {
+   "id": "UCGYlinnEQAiydfV4Gdijp8g",
+   "name": "(निर्माण) Nirmaan",
+   "since": "2026-06",
+   "why": "3D engineering/construction in 60-90 s Hindi, facts sourced; +217 %"
+  },
+  {
+   "id": "UCItVQG-wjfYntt1pPJz9Uuw",
+   "name": "Unknown World by Avinash",
+   "since": "2026-08",
+   "why": "realistic 3D how airplanes/trains/dams work, Hindi"
+  },
+  {
+   "id": "UCEKHgMVnlP2vqfzqdicEDKg",
+   "name": "SCI XRAY",
+   "since": "2026-10",
+   "why": "Hindi science Shorts ~2.5 min, 36 in 30 days"
+  },
+  {
+   "id": "UC7_O2MuM9DZnG64nc55Z3xg",
+   "name": "Nikhil Simplified",
+   "since": "2026-09",
+   "why": "facts and science mysteries as stories, ~55 s"
+  },
+  {
+   "id": "UCx8AFFU52RZinyMt4g3nABw",
+   "name": "Anand Tech Raaz",
+   "since": "2026-09",
+   "why": "Hindi machines and power, 71 Shorts in 30 days"
+  },
+  {
+   "id": "UCJAR-swvigSxojOQVMYE2CQ",
+   "name": "explore with Ali",
+   "since": "2026-11",
+   "why": "+1,356 % in 30 days, 14 videos, 1.3 M avg, ~2.5 min"
+  },
+  {
+   "id": "UCgpD90_m4KkECNMhQ-zzWFw",
+   "name": "Undekhi Cheezein",
+   "since": "2026-10",
+   "why": "dams, planes, factories; 18 videos, 1 M avg"
+  },
+  {
+   "id": "UC9W58wB3VVXa6jgb1Bt9n2A",
+   "name": "BESHORTS",
+   "since": "2025-08",
+   "why": "industrial machines and construction, 79 K subs"
+  },
+  {
+   "id": "UCdqRYXkInIZ3l0D5eUgYDHA",
+   "name": "Mystiqo",
+   "since": "2026-07",
+   "why": "civil engineering and infrastructure facts, 815 K avg"
+  },
+  {
+   "id": "UCBWx1z-MUF1nr9sbAcKOzOA",
+   "name": "Annu Facts 3D",
+   "since": "2026-04",
+   "why": "3D rescue/survival and engineering, ~27 s, 2/day"
+  },
+  {
+   "id": "UCzBPZsYKgKzkMA-PBoLZqYQ",
+   "name": "yash appear",
+   "since": "2026-02",
+   "why": "'why/how' industrial Shorts ~24 s, 493 K avg"
+  },
+  {
+   "id": "UCTswlxf78fR4BRHKTLtAl4A",
+   "name": "Vynox",
+   "since": "2026-10",
+   "why": "Hindi machines/engineering facts Shorts ~35 s; 17.7 K subs, avg 521 K views, +377 % in 30 days (vidIQ breakout scan 2026-12-19)"
+  },
+  {
+   "id": "UCollQCHm7JCiEzpPJ_4nUZg",
+   "name": "Zorix",
+   "since": "2026-10",
+   "why": "Hindi heavy-machinery/engineering Shorts ~41 s, 7/week; +458 % in 30 days (scan 2026-12-19)"
+  }
  ]
 }
