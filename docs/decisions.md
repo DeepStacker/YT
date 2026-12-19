@@ -328,3 +328,10 @@ Every Short runs 45-150 s whatever its style (Engagement rule 2); the per-style 
   clip of the owner talking to the viewer cut from recording-clean.wav (3.5) and AI4Bharat Indic Parler-TTS, not the
   owner's voice (4.4). **The owner chose the talking clip.** It is `talk.wav` in the voice folder; Hindi Shorts use
   `"emotion": "talk"`. The lasting fix is a 2-minute recording of the owner talking unscripted (asked 2026-12-19).
+
+## 2026-12-19: unused Hindi Short copies deleted from YouTube (one-time)
+**Owner:** "Please remove those videos which we no longer use or have been uploaded already."
+**Done:** the 12 replaced private copies of the 7 Hindi Shorts were deleted (the wingbreak and reverser copies follow on 20 Dec, once their new versions upload) with the new `youtube.py delete <id>...`, which
+refuses anything public or still scheduled; 17 uploaded folders went through `clean.py --remove` (masters and source to
+~/PeelTheStack-masters). `short-why-engine-oil` stays: the Hindi oil Short reuses it. The standing rule is unchanged: each
+later YouTube deletion still needs the owner's yes.
