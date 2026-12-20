@@ -6,7 +6,7 @@ words and what it replaced are in **`docs/decisions.md`**: read it when a rule i
 and add new decisions there first.
 
 **Focus (owner, 2026-12-07, `docs/decisions.md`): Hindi first.** About 80 % of production goes to @PeeltheStackHindi (2 Shorts a
-day with a stake for the viewer) until a Hindi Short passes 20K views; English flagship paused (2026-12-10): EN 2-3 Shorts a week, Mechanism 1 Short a week; every Short's line 2 shows the threat
+day with a stake for the viewer) until a Hindi Short passes 20K views; English flagship paused (2026-12-10). From 2026-12-21: 2 Hindi Shorts + 1 English Short a day, Mechanism 1 a week; every Short's line 2 shows the threat
 and its end lines promise the next Short by name and day.
 
 ## Read first, by task
@@ -73,7 +73,7 @@ the video explains how the thing physically works, never the news, money or dram
   `LOCKED: <date> preview <path>` line).
 - **Hook:** the most surprising true moment in the first 2-4 s; line 2 raises the stake; no "in this video" list,
   basics or history before the first rehook.
-- **Length:** Shorts 30-60 s, aim 40-55 s (up to 90 s with `engage.long_ok` and the reason; `docs/decisions.md` 2026-12-12: our viewers watch 16-23 s of any Short); a Hindi length test may run to 180 s with `engage.long_test` (decisions 2026-12-18); long videos 12-15 min (never under 8), calm pace
+- **Length:** Shorts 2-3 min, aim 130-170 s, at most 180 s (owner, 2026-12-21, `docs/decisions.md`: the fastest-growing new 3D channels post 2:20-2:55 Shorts); 8-second mechanism loops as a test, 2 a day; long videos 12-15 min (never under 8), calm pace
   (`"speed": 0.93`, `"gap": 0.45`), substance not padding.
 - **Pictures:** each line's picture shows what that line says; a new shot every 2-4 s (Shorts) / a new scene every 9 s (long); the
   line-1 event moving on screen by 1.5 s; problem-fix chain as the default Short skeleton (`docs/decisions.md` 2026-12-07); at least

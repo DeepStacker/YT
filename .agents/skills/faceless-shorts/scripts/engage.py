@@ -6,7 +6,7 @@
 
 The rules come from docs/engagement-research.md (hook, length, calls to action, emotional beats, direct address).
 script.json carries the plan so it can be checked:
-  "engage": { "series": { "part": 1, "of": 3 }, "long_ok": "why this one may run past 60 s (to 90 s)" }
+  "engage": { "series": { "part": 1, "of": 3 } }
   "format": "wide" (a long 16:9 video) lifts the length cap and relaxes the hook to 6 s and the beat gap to 25 s.
   "hook": {pattern, subject, frame0, demand{url,views,checked}, asks}: HOOK-1..8 for vertical scripts made from 2026-11-30 (docs/research/hooks-and-viewers.md §6); prints HOOK OK
   line flags: "hook": true (line 0) · "cta": "mid" | "end" (scripts made from 2026-11-28 also need "upload.pin": the question the channel posts and pins as its first comment) · "beat": "surprise" | "tension" | "relief" | "humour" | "awe"
@@ -53,9 +53,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))   # works under python 
 import aiclip   # the AI-asset rules (stdlib part only)
 from deliver import written   # spoken spelling → the spelling viewers read ("यूपीआई" → UPI)
 
-MAX_S, HOOK_END_S, BEAT_GAP_S = 60.0, 4.0, 16.0          # Shorts (2026-12-12, docs/decisions.md): our viewers watch 16-23 s of any Short, so
-LONG_OK_S = 90.0                                         # a 90-150 s Short shows ~20 % and stalls in YouTube's first test; engage.long_ok can't pass 90 s
-HI_TEST_S = 180.0                                        # Hindi length test (decisions 2026-12-18): FACT RADAR's hits run 140-155 s; engage.long_test lets a Hindi Short reach 180 s
+MAX_S, HOOK_END_S, BEAT_GAP_S = 180.0, 4.0, 16.0         # Shorts up to YouTube's 3-min cap, aim 130-170 s (owner, 2026-12-21, docs/decisions.md):
+                                                         # the fastest-growing new 3D channels post 2:20-2:55 Shorts and our longest Hindi ones held best
 LONG_HOOK_END_S, LONG_BEAT_GAP_S = 6.0, 25.0             # long widescreen videos ("format": "wide"): no length cap
 LONG_MIN_S = 480.0                                       # long videos run 8+ min: YouTube allows mid-roll ads from 8:00 (owner's rule, 2026-11-20)
 YOU = re.compile(r"\b(you|your|you're)\b|आप|तुम|तुम्ह|tú|usted|vous|você", re.I)       # second-person address
@@ -193,8 +192,7 @@ def main():
     wide = S.get('format') == 'wide'; hook_end, beat_gap = (LONG_HOOK_END_S, LONG_BEAT_GAP_S) if wide else (HOOK_END_S, BEAT_GAP_S)
     rule = lambda ok, msg: (notes if ok else fails).append(('ok   ' if ok else 'FAIL ') + msg)
 
-    hi_test = bool(E.get('long_test')) and str(S.get('lang', 'en'))[:2] == 'hi' and dur <= HI_TEST_S
-    rule(wide or dur <= MAX_S or (bool(E.get('long_ok')) and dur <= LONG_OK_S) or hi_test, f'length {dur:.1f} s (max {MAX_S:.0f} s, or up to {LONG_OK_S:.0f} s with engage.long_ok and the reason, or a Hindi test up to {HI_TEST_S:.0f} s with engage.long_test; longer stories become a series)')
+    rule(wide or dur <= MAX_S, f'length {dur:.1f} s (max {MAX_S:.0f} s, YouTube\'s Shorts cap; longer stories become a series)')
     if wide: rule(dur >= LONG_MIN_S or bool(E.get('short_ok')), f'long video length {dur / 60:.1f} min (at least {LONG_MIN_S / 60:.0f} min for mid-roll ads; or set engage.short_ok with the reason)')
     rule(bool(lines[0].get('hook')) and L['lines'][0]['end'] <= hook_end,
          f'hook: line 0 is flagged "hook" and ends by {hook_end:.0f} s (ends at {L["lines"][0]["end"]:.1f} s): open on the most surprising moment')

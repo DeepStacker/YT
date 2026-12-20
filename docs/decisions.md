@@ -335,3 +335,14 @@ Every Short runs 45-150 s whatever its style (Engagement rule 2); the per-style 
 refuses anything public or still scheduled; 17 uploaded folders went through `clean.py --remove` (masters and source to
 ~/PeelTheStack-masters). `short-why-engine-oil` stays: the Hindi oil Short reuses it. The standing rule is unchanged: each
 later YouTube deletion still needs the owner's yes.
+
+## 2026-12-21: Shorts run 2-3 minutes; 8-second loops tested; 2 Hindi + 1 English a day
+**Owner:** "find the viral content... several channels have grown very fast... do something great", then chose: 2-3 min
+Shorts on all channels; 8-second 3D loops, 2 a day as a test; 2 Hindi + 1 English Short a day.
+**Why:** the channels that grew from zero to 30-95 K subscribers in 3-8 weeks (Explorix, ConstrucBIM, CraftToCart, Bhajna
+Curious) all post 2:20-2:55 Shorts, 1-4 a day; our longest Hindi Shorts held viewers best (sinking car 150 s: 82 s
+watched). Mechanical Gyan reached 54.6 M views in 2 months on 7-9 s mechanism loops. Evidence:
+`docs/research/viral-now-2026-12-21.md`, `docs/research/hooks-and-viewers.md` §5.
+**Replaces:** Shorts 30-60 s (2026-12-12) and the Hindi 180 s test (2026-12-18); "EN 2-3 Shorts a week" (2026-12-10).
+The hook by 4 s and end lines of at most 8 s stay. Loops are judged after 2 weeks on views, subscribers and any YouTube
+reused/repetitive-content warning; they stop at the first warning.

@@ -103,7 +103,7 @@ Every plan and script follows these, and `SKILL/scripts/py SKILL/scripts/engage.
 (after voice.py + words.py, before building shots). Flag the lines in script.json so the gate can check them.
 1. **Hook in the first 2-4 s:** open on the most surprising concrete moment (the failure, the result, the twist), then
    rewind to explain. Line 0 gets `"hook": true`. Never open on a title, a logo or a slow build-up.
-2. **Shorts: 30-60 s, aim 40-55 s** (2026-12-12, `docs/decisions.md`: on our channels viewers watch 16-23 s of any Short, so a 90-150 s Short shows them about a fifth and stalls in YouTube's first test of ~1.3K views; up to 90 s with `"engage": { "long_ok": "<why>" }`; a Hindi length test up to 180 s with `"engage": { "long_test": "<why>" }`, decisions 2026-12-18). A longer story becomes a numbered series (`"engage": { "series": { "part": 1, "of": 3 } }`, a small
+2. **Shorts: 2-3 min, aim 130-170 s, at most 180 s** (owner, 2026-12-21, `docs/decisions.md`: the fastest-growing new 3D channels post 2:20-2:55 Shorts, and our longest Hindi Shorts held viewers best; `docs/research/viral-now-2026-12-21.md`). A longer story becomes a numbered series (`"engage": { "series": { "part": 1, "of": 3 } }`, a small
    `PART 1/3` tag on screen), each part ending on an open question the next part answers. **Long videos (`"format": "wide"`):
    12-15 min, never under 8** (mid-roll ads start at 8:00), told as a story: `"open_loop"` in the first 20 %, its `"payoff"` in the last 30 %,
    a `"rehook"` at least every 90 s; calm pace (`"speed": 0.93`, `"gap": 0.45` with the emotion engine).

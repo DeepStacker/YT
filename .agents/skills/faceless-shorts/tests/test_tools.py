@@ -336,14 +336,12 @@ class HookGate(unittest.TestCase):
         S['lines'][1]['text'] = 'क्योंकि बैंक बाद में हिसाब करते हैं, आप ये जानते हैं।'
         self.assertIn('answers the hook', engage(S))
 
-    def test_hindi_length_test_allows_three_minutes(self):
-        """2026-12-18: the fastest Hindi channel's hits run 140-155 s; a Hindi Short may test up to 180 s with engage.long_test"""
-        words = ' '.join(['शब्द'] * 40)
-        S = short_script(lang='hi', lines=[dict(l, text=words) for l in short_script()['lines']] * 2)
-        self.assertIn('FAIL length', engage(S))
-        S['engage'] = {'long_test': 'FACT RADAR-style 150 s test'}
+    def test_shorts_run_up_to_three_minutes(self):
+        """2026-12-21: Shorts default to 2-3 min in every language (the fastest new channels post 2:20-2:55); 180 s is YouTube's cap"""
+        words = ' '.join(['word'] * 40)
+        S = short_script(lines=[dict(l, text=words) for l in short_script()['lines']] * 2)
         self.assertIn('ok   length', engage(S))
-        S['lang'] = 'en'
+        S['lines'] = S['lines'] * 3
         self.assertIn('FAIL length', engage(S))
 
     def test_hindi_narration_uses_everyday_words(self):
