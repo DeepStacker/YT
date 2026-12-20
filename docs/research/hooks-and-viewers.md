@@ -306,3 +306,22 @@ New `script.json` block: `"hook": {"pattern": "build-break|danger-now|impossible
 - Comment categories are hand-coded and approximate (±a few per category).
 - Autocomplete came from an Indian IP.
 - The topic facts in §5 come from general knowledge and must be sourced before scripting.
+
+## 5. What our analytics say (21 Dec, all three channels)
+Public counts plus the Hindi channel's Analytics API (English and Mechanism sign-ins had expired), 21 Nov-21 Dec.
+- **One-day ceiling.** Almost every Hindi Short gets 1,200-1,700 views on its first day and then ~0 (day totals: upload days
+  1,230-1,870, other days 4-300). 95 % of views come from the Shorts feed, 4 % from search. YouTube tests each Short
+  on a ~1.3 K pool and none has passed it yet. English: Ferrari 1,346 and fire door 1,106 hit the same ceiling; most others
+  under 400. Mechanism: FASTag 521, the others 31-282.
+- **Swipe-away.** Engaged views are 55-68 % of views on the Hindi Shorts (39 % on the two weakest). About 4 in 10 swipe
+  away in the first seconds: the hook is the gate.
+- **Longer Hindi stories hold better.** Sinking car (150 s): 82 s watched, 3 subs; tunnels (97 s): 67 % watched, 3 subs.
+  The 55-60 s survival Shorts lose viewers at 17-35 s and gain 0-1 subs. Supports the 2-3 min Hindi test now scheduled.
+- **Long videos get no distribution:** monsoon (10 min) 10 views; English long videos 13-140.
+- **Subscribers:** about 1 per 1,000 views on all three channels (16 HI, 19 EN, 25 Mechanism).
+- **Comments:** the only comment on nearly every video is our own pinned question; viewers have not commented yet.
+- **Audience (Hindi):** 93-100 % India, 70 % aged 25-44, mobile 90 %.
+- **Sign-ins:** the English and Mechanism tokens stop working about 7 days after `auth`, the pattern of a Google Cloud OAuth
+  app left in "Testing" publishing status; publishing the consent screen ("In production") keeps them working.
+Measure the talk-voice Hindi Shorts (from 21 Dec) against this: engaged-view share above 68 % and first-day views above
+1.7 K would mean the voice and hook changes worked.
