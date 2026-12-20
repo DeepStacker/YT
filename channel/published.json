@@ -3220,5 +3220,29 @@
   "format": "short",
   "lang": "en-us",
   "scenes": []
+ },
+ {
+  "name": "short-inside-wingbreak-hi",
+  "title": "Jahaz Ka Pankh 7 Meter Mud Kar Bhi Toot-ta Kyun Nahi? 😱",
+  "hook": "देखिए, आपके जहाज़ का पंख हवा में ऊपर-नीचे हिल रहा है।",
+  "ask": "आपको ये पसंद आ रहा है तो अभी सब्सक्राइब कर लीजिए, क्योंकि अब आता है सबसे ख़तरनाक टेस्ट।",
+  "series": "inside",
+  "date": "2026-12-25",
+  "url": "https://youtube.com/shorts/z-GXolbZAHY",
+  "format": "short",
+  "lang": "hi",
+  "scenes": []
+ },
+ {
+  "name": "short-inside-reverser-hi",
+  "title": "Jahaz Rokne Ke Liye Engine Hawa Ulti Kyun Phenkta Hai? 😱",
+  "hook": "आपका जहाज़ उतरते ही इंजन हवा उल्टी फेंकता है।",
+  "ask": "ऐसी मशीनें पसंद हैं, तो अभी सब्सक्राइब कर लीजिए।",
+  "series": "inside",
+  "date": "2026-12-26",
+  "url": "https://youtube.com/shorts/ePhNCeTthX0",
+  "format": "short",
+  "lang": "hi",
+  "scenes": []
  }
 ]
