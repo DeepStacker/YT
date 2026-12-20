@@ -60,7 +60,8 @@ This week's best: FACT RADAR "Helicopter में Pilot सीट लेकर 
    60 s (90 s with a reason) because *our* viewers watched only 16-23 s (decisions 2026-12-12). This conflicts with what
    the fastest Hindi channel does: **owner's decision needed** before testing a 2-2.5 min Hindi Short.
 5. **Build-up / transformation Shorts** ("How a flatbed becomes a car carrier", "Let's build something that...") are a
-   second English format that is breaking out; it fits our 3D kit.
+   second English format that is breaking out; it fits our 3D kit; 20 Dec it broke out in India too (3D Eye "How to Build a
+   Nuclear Bunker", 6.2 M in 1.2 days, +13 K subs): worth one Hindi build-up Short.
 6. **Real stories in 3D** (Marshal Iron: escapes; DSquare: survival, one fix at a time) reach 2 M per video with few
    uploads: the same thriller spine the owner asked for in long videos.
 7. Engagement on these Shorts is 1-4 % (likes + comments / views); the Hindi ones run higher (3-6 %).
