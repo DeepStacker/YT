@@ -323,5 +323,9 @@ Public counts plus the Hindi channel's Analytics API (English and Mechanism sign
 - **Audience (Hindi):** 93-100 % India, 70 % aged 25-44, mobile 90 %.
 - **Sign-ins:** the English and Mechanism tokens stop working about 7 days after `auth`, the pattern of a Google Cloud OAuth
   app left in "Testing" publishing status; publishing the consent screen ("In production") keeps them working.
+- **English and Mechanism analytics (after the owner re-signed in, 21 Dec):** English engaged share is 43 % across Shorts
+  (fire door 31 %, gas pump 15 %), worse than Hindi's 59 %; Mechanism 61 % (FASTag 68 %). English viewers by country:
+  India 1,350, US 1,293, Philippines 381, UK 209: US/UK are under half, so the English hooks are not yet reaching the
+  US/UK audience they are written for. 92 % of English views come from Shorts; search 6 %.
 Measure the talk-voice Hindi Shorts (from 21 Dec) against this: engaged-view share above 68 % and first-day views above
 1.7 K would mean the voice and hook changes worked.
