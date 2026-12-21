@@ -20,8 +20,9 @@ and its end lines promise the next Short by name and day.
   button is the owner's, never an agent's. `videos/<name>/held.txt` marks a video Held.
 
 ## Channels and brand (One brand per channel)
-Every video keeps its channel's one promise; nothing off-brand is made, however hot. A trending subject is used only when
-the video explains how the thing physically works, never the news, money or drama around it.
+Every video keeps its channel's one promise. The subject is whatever viewers are watching now (owner, 2026-12-21: "we
+follow whatever the viewer want"; strange, shocking, bodily, impossible), never chosen for being useful; it is told
+through how the thing physically works, never the news, money or drama around it.
 - **@PeeltheStack (English): "How things really work."** Machines, buildings, inventions, nature's tricks, surviving
   disasters, cut open and built step by step. Active series in `channel/series.json` "active" (inside, invented,
   survive, what-if: the long "what if" videos, 2026-12-08). Audience US/UK first: US/UK stakes in the title and first line, published in US/UK prime time (Shorts

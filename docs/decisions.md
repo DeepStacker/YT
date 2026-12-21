@@ -353,3 +353,16 @@ those things which is good for people... that will [not always] get viral."
 **Decision:** topic choice starts from the daily "Breaking out anywhere" tables of the growth watch (broad searches in
 channel/growth-watch.json); usefulness is no reason to make a video. The brand promise and true, sourced facts stay: a
 winning subject is told through how it works. Evidence: `docs/research/viral-now-2026-12-21.md` §5.
+
+## 2026-12-21: any subject viewers watch, told through how it works; never risk the channels
+**Owner:** "our ultimate goal is to make lots of money... we follow whatever the viewer want", then on how far: "I just
+want to earn money so do those things which can get us money and make sure we don't get eliminated by any how."
+**Decision (coordinator, delegated by the owner):** each channel keeps its one theme ("how it really works") but takes any
+subject viewers are watching (horror, bodies, pets, fantasy what-ifs, strange things being made) and tells it through
+the mechanism. Why: the YPP review looks at the whole channel, and a mixed channel reads as repetitive or mass-produced
+content; one theme also lets YouTube find the channel's audience for each new Short.
+**Never risk the channels (YouTube rules that end monetisation or channels):** our own script, voice and pictures every
+time (no reused clips, no re-uploads, no copied scripts); true, sourced facts (no medical or harmful misinformation);
+thumbnails and titles the video delivers; altered/synthetic box ticked and AI labelled; no made-for-kids cartoon style;
+only licensed music and effects; no shock gore, no dangerous challenges; each video different in story and scenes
+(no template mass production); loops stop at the first reused or repetitive-content warning.
