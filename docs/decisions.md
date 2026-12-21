@@ -346,3 +346,10 @@ watched). Mechanical Gyan reached 54.6 M views in 2 months on 7-9 s mechanism lo
 **Replaces:** Shorts 30-60 s (2026-12-12) and the Hindi 180 s test (2026-12-18); "EN 2-3 Shorts a week" (2026-12-10).
 The hook by 4 s and end lines of at most 8 s stay. Loops are judged after 2 weeks on views, subscribers and any YouTube
 reused/repetitive-content warning; they stop at the first warning.
+
+## 2026-12-21: topics follow what people watch, not what is good for them
+**Owner:** "keep learning the viral content on which we can get millions of views... check what people likes. Don't put
+those things which is good for people... that will [not always] get viral."
+**Decision:** topic choice starts from the daily "Breaking out anywhere" tables of the growth watch (broad searches in
+channel/growth-watch.json); usefulness is no reason to make a video. The brand promise and true, sourced facts stay: a
+winning subject is told through how it works. Evidence: `docs/research/viral-now-2026-12-21.md` §5.

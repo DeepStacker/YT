@@ -9,6 +9,10 @@ crowds out uploads (docs/research/growth-watch.md).
 
 Writes channel/growth/<date>.md (the day's report) and appends today's numbers to channel/growth/history.json, so each
 report shows subscriber gains since the previous run and over 7 days.
+
+Breakouts: the "searches" in growth-watch.json are also run each day (search.list, newest week, by views: 100 units per
+search, so keep about 12 in all). They find videos blowing up on channels we don't watch yet. The owner's rule
+(2026-12-21): topics follow what people actually watch, not what is good for them, so the searches are broad on purpose.
 """
 import datetime, json, re, sys
 from pathlib import Path
@@ -22,6 +26,8 @@ OUT = HERE / 'growth'
 WATCH = HERE / 'growth-watch.json'
 RECENT_DAYS = 7      # a video counts as new for this many days
 TOP_VIDEOS = 12      # per language, ranked by views per hour since upload
+TOP_BREAKOUTS = 15   # per language, from the "searches"
+REGION = {'en': ('US', 'en'), 'hi': ('IN', 'hi')}
 
 
 def seconds(iso):
@@ -57,7 +63,50 @@ def fetch(yt, ids):
     return chans, out
 
 
-def report(watch, chans, videos, hist, today):
+def breakouts(yt, searches):
+    """the most-viewed videos of the last RECENT_DAYS days for each search, with their channel's size"""
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=RECENT_DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    found = {}
+    for lang, qs in searches.items():
+        region, rel = REGION[lang]
+        for q in qs:
+            r = yt.search().list(part='id', q=q, type='video', order='viewCount', publishedAfter=since, regionCode=region,
+                                 relevanceLanguage=rel, maxResults=25).execute()
+            for it in r.get('items', []): found.setdefault(it['id']['videoId'], (lang, q))
+    vids = []
+    for b in batches(list(found)):
+        for it in yt.videos().list(part='snippet,statistics,contentDetails', id=','.join(b)).execute().get('items', []):
+            sn = it['snippet']; lang, q = found[it['id']]
+            # relevanceLanguage only ranks, so English hits fill the Hindi searches: keep Devanagari titles or Hindi audio
+            if lang == 'hi' and not (re.search('[\u0900-\u097F]', sn['title']) or sn.get('defaultAudioLanguage', '')[:2] == 'hi'): continue
+            vids.append({'id': it['id'], 'lang': lang, 'query': q, 'title': sn['title'], 'channel': sn['channelId'],
+                         'channel_title': sn['channelTitle'], 'published': sn['publishedAt'],
+                         'seconds': seconds(it['contentDetails']['duration']), 'views': int(it['statistics'].get('viewCount', 0))})
+    subs = {}
+    for b in batches(list({v['channel'] for v in vids})):
+        for it in yt.channels().list(part='snippet,statistics', id=','.join(b)).execute().get('items', []):
+            subs[it['id']] = (int(it['statistics'].get('subscriberCount', 0)), it['snippet']['publishedAt'][:10])
+    for v in vids: v['subs'], v['born'] = subs.get(v['channel'], (0, ''))
+    return vids
+
+
+def breakout_lines(vids, lang, now):
+    rows = []
+    for v in vids:
+        if v['lang'] != lang: continue
+        age_h = (now - datetime.datetime.fromisoformat(v['published'].replace('Z', '+00:00'))).total_seconds() / 3600
+        rows.append((v['views'] / max(age_h, 1), v))
+    rows.sort(key=lambda x: -x[0])
+    out = ['', f'**Breaking out anywhere** (top {TOP_BREAKOUTS} from the searches; x subs = views / the channel\'s subscribers):', '',
+           '| Views/h | Views | x subs | Length | Channel (subs, started) | Title | Search |', '|---|---|---|---|---|---|---|']
+    for vph, v in rows[:TOP_BREAKOUTS]:
+        title = v['title'].replace('|', '/')
+        out.append(f"| {vph:,.0f} | {v['views']:,} | {v['views'] / max(v['subs'], 1):,.0f} | {v['seconds']} s | "
+                   f"{v['channel_title'].replace('|', '/')} ({v['subs']:,}, {v['born'][:7]}) | [{title}](https://youtu.be/{v['id']}) | {v['query']} |")
+    return out
+
+
+def report(watch, chans, videos, hist, today, found=()):
     now = datetime.datetime.now(datetime.timezone.utc)
     prev = hist[-1] if hist and hist[-1]['date'] != today else (hist[-2] if len(hist) > 1 else None)
     week = next((h for h in reversed(hist) if h['date'] <= (datetime.date.fromisoformat(today) - datetime.timedelta(days=7)).isoformat()), None)
@@ -85,6 +134,7 @@ def report(watch, chans, videos, hist, today):
             eng = (v['likes'] + v['comments']) / v['views'] if v['views'] else 0
             title = v['title'].replace('|', '/')
             lines.append(f"| {vph:,.0f} | {v['views']:,} | {age_h / 24:.1f} d | {v['seconds']} s | {eng:.1%} | {chans[v['channel']]['title']} | [{title}](https://youtu.be/{v['id']}) |")
+        if found: lines += breakout_lines(found, lang, now)
         lines.append('')
     return '\n'.join(lines)
 
@@ -102,9 +152,10 @@ def main():
     today = datetime.date.today().isoformat()
     hist = [h for h in hist if h['date'] != today] + [{'date': today, 'subs': {cid: c['subs'] for cid, c in chans.items()}}]
     hfile.write_text(json.dumps(hist, indent=0))
-    md = report(watch, chans, videos, hist, today)
+    found = breakouts(yt, watch.get('searches', {}))
+    md = report(watch, chans, videos, hist, today, found)
     (OUT / f'{today}.md').write_text(md + '\n')
-    print(f'{len(chans)} channels, {len(videos)} recent uploads read → channel/growth/{today}.md')
+    print(f'{len(chans)} channels, {len(videos)} recent uploads, {len(found)} search results read → channel/growth/{today}.md')
 
 
 if __name__ == '__main__':
