@@ -65,6 +65,9 @@ This week's best: FACT RADAR "Helicopter में Pilot सीट लेकर 
 6. **Real stories in 3D** (Marshal Iron: escapes; DSquare: survival, one fix at a time) reach 2 M per video with few
    uploads: the same thriller spine the owner asked for in long videos.
 7. Engagement on these Shorts is 1-4 % (likes + comments / views); the Hindi ones run higher (3-6 %).
+8. **"What if" on a machine, in 2 min** (22 Dec): "What If a Jumbo Jet Were 10× Bigger?" 6.1 M in under two days on a
+   4 K-sub channel started this month; "What if two bullets collide head-on inside the barrel" 8.8 M. Fantasy question,
+   real mechanism: our lane and our aviation 3D kit. Next English and Hindi Shorts test it.
 
 ## Daily routine (routine `growth-watch`)
 1. `.agents/skills/faceless-shorts/scripts/py channel/growth_watch.py`
