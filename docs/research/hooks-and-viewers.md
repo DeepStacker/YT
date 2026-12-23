@@ -329,3 +329,18 @@ Public counts plus the Hindi channel's Analytics API (English and Mechanism sign
   US/UK audience they are written for. 92 % of English views come from Shorts; search 6 %.
 Measure the talk-voice Hindi Shorts (from 21 Dec) against this: engaged-view share above 68 % and first-day views above
 1.7 K would mean the voice and hook changes worked.
+
+### 23 Dec check (all videos, all three channels)
+- Totals since launch: English 11,577 views, 70 watch hours, +26/-6 subs; Hindi 16,076 views, 99 watch hours, +17/-1;
+  Mechanism 839 views. 89-96 % of views from the Shorts feed.
+- **Still no breakout.** Every Short tops out at 1,200-1,730 views (best: Hindi lift 1,729; English Ferrari 1,354). The
+  2-3 min Hindi Shorts so far: jet engine 163 s 1,205 in 2 days (most likes per view, 28); LPG 617 in its first 1.5 h
+  (fastest start yet); Ferrari 510 in 3 h; but helmet 167 s only 242 after 25 h and A380 wing 142 s only 108 after 27 h,
+  below the old first-day floor: YouTube's test audience swiped them away early. Judge length on engaged share and
+  average view % when the analytics land (2-3 days late), not on these counts.
+- Best engaged share: English Hoover Dam long video 83 %, Ferrari 69 %; Hindi sinking car 68 %, FASTag 67 %. Worst:
+  English fire door 31 %, gas pump 16 %.
+- English viewers by country: India 4,316, US 1,471, Philippines 526, UK 277: the English channel is watched mostly in India.
+- Pace check for the YPP first tier (500 subs + 3 M Shorts views in 90 days): at ~1,300 views a Short and 3 Shorts a day
+  we reach ~0.35 M in 90 days; the tier needs one or two breakout Shorts, so topic pull (decisions 2026-12-21) matters
+  more than volume.
