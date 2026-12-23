@@ -366,3 +366,14 @@ time (no reused clips, no re-uploads, no copied scripts); true, sourced facts (n
 thumbnails and titles the video delivers; altered/synthetic box ticked and AI labelled; no made-for-kids cartoon style;
 only licensed music and effects; no shock gore, no dangerous challenges; each video different in story and scenes
 (no template mass production); loops stop at the first reused or repetitive-content warning.
+
+## 2026-12-23: follow every hit within 48 hours (subscribers)
+**Owner:** "make sure we keep getting subscriber so you have to work on this part also to see how we can get subscriber
+faster and work on it."
+**Decision:** the daily analytics routine flags any Short at 2x its channel's median views within 48 h; production then
+makes two follow-ups on the same subject family within 48 h, a pinned reply names the next one, and the hit's Related
+video points to it. Why: Shorts-led channels convert only 0.5-1.7 subscribers per 1,000 views
+(`docs/research/breakout-subs-watchtime.md`); the new channels that grew fastest did it by repeating one hit's subject
+quickly, so viewers who liked the hit see that the next video is more of the same. Ours: 2.2 (English) and 1.1 (Hindi)
+subscribers per 1,000 views; the Shorts that earned the most subscribers were the longer stories (sinking car, tunnels,
+fog: 3 each).
