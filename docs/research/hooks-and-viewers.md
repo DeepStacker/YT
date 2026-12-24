@@ -344,3 +344,14 @@ Measure the talk-voice Hindi Shorts (from 21 Dec) against this: engaged-view sha
 - Pace check for the YPP first tier (500 subs + 3 M Shorts views in 90 days): at ~1,300 views a Short and 3 Shorts a day
   we reach ~0.35 M in 90 days; the tier needs one or two breakout Shorts, so topic pull (decisions 2026-12-21) matters
   more than volume.
+
+### 24 Dec check: does the new format help? (analytics to 21 Dec; counts to 24 Dec morning IST)
+- **Watch time per viewer, yes.** Hindi jet engine, 163 s in the talking voice: 68 % engaged, 87 s watched per view, 2 subs.
+  The 49-58 s Hindi Shorts of 18-21 Dec: 52-64 % engaged, 17-21 s watched. Hindi watch hours rose from 99 to 118 in a day.
+- **Reach, not yet.** First-day counts still stop near the old ceiling: LPG 1,370, Hindi Ferrari 1,070, jet 1,205; helmet 357
+  and A380 wing 109 fell below it. English: birds 1,328 and Ferrari 1,355 (both before the change); oil 202 and dig-earth 249
+  a few hours in. The 12-min English jet video: 44 views.
+- **Subscribers:** Hindi 18 → 20, English 20 → 21 in a day; still about 1 per 700 views.
+- Read: the longer Shorts hold people 4x longer, but YouTube has not yet pushed any of them past the test audience. Topics
+  decide that (helmet and wing, the "useful/plain" ones, did worst). Judge the what-if chain (dig, earth-stops, heart, moon)
+  on 27-28 Dec when its analytics land.
