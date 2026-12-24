@@ -153,17 +153,17 @@
    }
   },
   "what-if": {
-   "playlist": "What If?",
+   "playlist": "What If? Earth, Moon & Space",
    "promise": "What would really happen if something we rely on stopped: the chain of consequences, step by step, from real data and past events. Speculation is labelled.",
-   "format": "8-12 min long videos told as a chain of sourced consequences (decision 2026-12-07, docs/decisions.md); Shorts cut from each tell a different link of the chain",
-   "cadence": "1 long a week (Hindi first)",
+   "format": "2-3 min Shorts, each answering one impossible question with real physics and naming the next one (2026-12-21/23, docs/decisions.md); long videos when they earn it",
+   "cadence": "1 English + 1 Hindi Short every 1-2 days, chained",
    "hashtags": "#whatif #science #explained",
    "started": "2026-12-08",
-   "description": "What would really happen if something we depend on stopped: a monsoon, the power grid, the internet. Every step from real data and past events, every guess labelled.",
+   "description": "What if you dug through the Earth, the Earth stopped spinning or the Moon vanished? Each Short follows the last: real physics, real sources, a new impossible question every time. Watch in order.",
    "broad_hashtag": "#Science",
    "hi": {
-    "playlist": "Agar Aisa Ho To? (What If)",
-    "description": "अगर कोई ऐसी चीज़ रुक जाए जिस पर हम रोज़ निर्भर हैं, तो असल में क्या होगा: मानसून, बिजली, इंटरनेट। हर कदम असली आँकड़ों और पुरानी घटनाओं से, हर अनुमान साफ़ लिखा हुआ।",
+    "playlist": "Agar Aisa Ho To? Dharti, Chand aur Space (What If)",
+    "description": "अगर धरती घूमना बंद कर दे, चाँद गायब हो जाए या आप धरती के आर-पार गड्ढा खोद दें तो? हर Short अगले से जुड़ा है: असली विज्ञान, असली स्रोत। क्रम से देखिए।",
     "playlist_id": "PLQvFzxJ4xvQo"
    },
    "playlist_id": "PLXAFpVGoaJBY"

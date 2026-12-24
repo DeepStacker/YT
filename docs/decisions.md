@@ -377,3 +377,13 @@ video points to it. Why: Shorts-led channels convert only 0.5-1.7 subscribers pe
 quickly, so viewers who liked the hit see that the next video is more of the same. Ours: 2.2 (English) and 1.1 (Hindi)
 subscribers per 1,000 views; the Shorts that earned the most subscribers were the longer stories (sinking car, tunnels,
 fog: 3 each).
+
+## 2026-12-24: playlists cleaned up; "What If?" is the lead series
+**Owner:** "we are also running several playlist we need to work on that too", then "go ahead" on the plan.
+**Done:** the playlists of retired series were set private on YouTube (nothing deleted; their videos stay public):
+English dark-files, makes-money (2), ai-unmasked (2), game-money, internet-breakdowns (2), worth-it; Hindi worth-it and
+india-world. The what-if playlists were renamed for search ("What If? Earth, Moon & Space"; "Agar Aisa Ho To? Dharti,
+Chand aur Space (What If)") and channel/series.json follows. Why: a visitor from a what-if Short who sees AI-money and
+gaming playlists has no clear reason to subscribe; one theme per channel page.
+**Next:** What If videos kept in watch order, the series featured first on each channel page, and a "watch the whole
+series" playlist link in each What If description.
