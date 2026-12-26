@@ -336,6 +336,16 @@ class HookGate(unittest.TestCase):
         S['lines'][1]['text'] = 'क्योंकि बैंक बाद में हिसाब करते हैं, आप ये जानते हैं।'
         self.assertIn('answers the hook', engage(S))
 
+    def test_what_if_question_opens_without_you(self):
+        """2026-12-26: the what-if chain borrowed danger-now, whose "you, no past tense" test forced "What if you see the
+        Moon..."; a what-if opens on its own question, subjunctive "were" included, with "you" in line 1"""
+        S = hook_script(pattern='what-if', subject='moon')
+        S['lines'][0]['text'] = 'What if the Moon were as close as the space station?'
+        S['lines'][1]['text'] = 'Your beach would drain and flood again every hour.'
+        out = engage(S); self.assertNotIn('FAIL HOOK-2', out)
+        S['lines'][0]['text'] = 'The Moon could sit as close as the space station.'
+        self.assertIn('FAIL HOOK-2 PATTERN', engage(S))
+
     def test_shorts_run_up_to_three_minutes(self):
         """2026-12-21: Shorts default to 2-3 min in every language (the fastest new channels post 2:20-2:55); 180 s is YouTube's cap"""
         words = ' '.join(['word'] * 40)

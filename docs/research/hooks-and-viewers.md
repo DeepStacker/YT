@@ -275,7 +275,7 @@ best. Two are survival Shorts carrying real safety value, which earns shares ("s
    comments. Every claim is sourced.
 
 ### Proposed engage.py gate (for 3D Shorts made from 2026-12-01; exact wording)
-New `script.json` block: `"hook": {"pattern": "build-break|danger-now|impossible|belief-flip|cold-open", "subject":
+New `script.json` block: `"hook": {"pattern": "build-break|danger-now|impossible|belief-flip|cold-open|what-if", "subject":
 "<the known thing, as named in line 0>", "demand": {"url": "<outlier>", "views": <int>, "checked": "<date>"},
 "asks": "<the viewer question it answers>"}`.
 
@@ -283,7 +283,8 @@ New `script.json` block: `"hook": {"pattern": "build-break|danger-now|impossible
 - `HOOK-2 PATTERN: "<hook.pattern>" not recognised in line 0.` Checks: build-break = line 0 starts "If you" or
   "You" and a line among 0-2 contains "but"; danger-now = contains "you" and no past-tense verb in its first clause;
   impossible = starts "This" or "These"; belief-flip = contains a negation (not, never, no, n't, isn't, doesn't) or
-  "actually"; cold-open = names a place, plus a time word or year.
+  "actually"; cold-open = names a place, plus a time word or year; what-if (2026-12-26) = starts "What if" (Hindi "अगर") and
+  its first sentence is a question, "you" may come in line 1 (the what-if chain had been forced into "What if you see...").
 - `HOOK-3 NUMBER FIRST: line 0 starts with a number ("<word>"). Name the thing first, then the number.`
 - `HOOK-4 LENGTH: line 0's first sentence has <n> words (allowed 6-25) / is spoken by <t> s (limit 5.0 s).`
 - `HOOK-5 JARGON: line 0-1 contain "<token>" (acronym, or a proper noun other than hook.subject). Say it plainly or move

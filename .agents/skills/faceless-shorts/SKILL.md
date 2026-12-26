@@ -117,7 +117,7 @@ Every plan and script follows these, and `SKILL/scripts/py SKILL/scripts/engage.
    or names the next numbered part ("This was Dark File one. ... File two is coming."); a bare "follow so you don't miss
    the next one" gives no reason (2026-11-18). Keep the end line short so it still starts in the last 20 %.
    **Hook gate (2026-11-30, `docs/research/hooks-and-viewers.md` §6; vertical scripts with `"made"` 2026-11-30 or later, or that carry a `hook` block).**
-   script.json `"hook": {"pattern": "build-break|danger-now|impossible|belief-flip|cold-open", "subject": "<the known thing, as named in line 0>",
+   script.json `"hook": {"pattern": "build-break|danger-now|impossible|belief-flip|cold-open|what-if", "subject": "<the known thing, as named in line 0>",
    "frame0": "<what frame 0 shows: the subject mid-action, full screen, at most 3 caption words>", "demand": {"url": "<outlier>", "views": <int>, "subs": <int, optional>,
    "checked": "YYYY-MM-DD"}, "asks": "<the viewer question it answers>"}`. `engage.py` prints `HOOK OK` when all pass: HOOK-1 line 0 names the
    subject in its first 12 words; HOOK-2 the pattern matches line 0 (and "you" in line 0-1 unless impossible/cold-open); HOOK-3 line 0 does not start

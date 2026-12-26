@@ -80,7 +80,9 @@ SUB_ASK = re.compile(r"\b(subscribe|follow)\b|सब्सक्राइब", r
 
 
 HOOK_FROM = '2026-11-30'                                  # hook gate (docs/research/hooks-and-viewers.md §6): vertical scripts "made" on or after this date
-HOOK_PATTERNS = ('build-break', 'danger-now', 'impossible', 'belief-flip', 'cold-open')
+# 'what-if' (2026-12-26): the what-if chain had to borrow danger-now, whose "you, no past tense" test turned "What if the
+# Moon were..." into "What if you see the Moon...". A what-if line 0 is the question itself; "you" may come in line 1.
+HOOK_PATTERNS = ('build-break', 'danger-now', 'impossible', 'belief-flip', 'cold-open', 'what-if')
 HOOK_WORDS, HOOK_SECONDS, HOOK_MIN_VIEWS, HOOK_DEMAND_DAYS = (6, 25), 5.0, 1_000_000, 90
 NUM_WORD = r'(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)'
 NUMBER_FIRST = re.compile(r'^\W*(\d|[$£€]|' + NUM_WORD + r'\b)', re.I)
@@ -135,7 +137,8 @@ def hook_gate(S, lines, L, rule, wide):
               'danger-now': lambda: YOU.search(l0) and not PAST.search(c),
               'impossible': lambda: re.match(r'(this|these)\b', l0.strip(), re.I),
               'belief-flip': lambda: NEGATION.search(l0) or HI_NEGATION.search(l0),
-              'cold-open': lambda: re.search(r'(?<![.!?]\s)(?<!^)\b[A-Z][a-z]+', l0) and TIME_WORD.search(l0)}[pat]()
+              'cold-open': lambda: re.search(r'(?<![.!?]\s)(?<!^)\b[A-Z][a-z]+', l0) and TIME_WORD.search(l0),
+              'what-if': lambda: (re.match(r'\W*what if\b', l0, re.I) or re.match(r'\W*अगर' + HI_EDGE_R, l0.strip())) and '?' in first}[pat]()
     check(bool(ok), f'HOOK-2 PATTERN: "{pat or "<hook.pattern>"}" not recognised in line 0 (use one of {", ".join(HOOK_PATTERNS)}).')
     check(pat in ('impossible', 'cold-open') or bool(YOU.search(l0 + ' ' + l1)),
           'HOOK-2 YOU: line 0 or 1 must speak to "you" (only impossible and cold-open may skip it).')
