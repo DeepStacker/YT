@@ -91,6 +91,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
     <button role="tab" data-v="problems" aria-selected="false">Problems → fixes</button>
     <button role="tab" data-v="limits" aria-selected="false">Pros, cons, limits</button>
     <button role="tab" data-v="team" aria-selected="false">Team &amp; free stack</button>
+    <button role="tab" data-v="adopt" aria-selected="false">Build vs adopt</button>
     <button role="tab" data-v="who" aria-selected="false">Who it's for</button>
   </nav>
 </div></header>
@@ -254,6 +255,28 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
       <li>Us: our own three channels first, then a paid tier once creators ask for it.</li>
       <li>Free forever for users who run everything on their own machine and agent.</li></ul></div>
   </div>
+</section>
+
+<!-- ADOPT -->
+<section id="adopt" class="stack" style="gap:20px" hidden>
+  <div><div class="eyebrow">Decided 27 Dec · repos checked on GitHub the same day</div><h1>Use what exists, build only the core</h1>
+  <p class="lede">We looked at about 60 frameworks and tools. Most of the plumbing exists for free; the agent team, the approval queue, video review, the comment inbox and creator analytics do not, and those are the product.</p></div>
+  <div class="tablebox"><table>
+    <thead><tr><th>Part</th><th>Decision</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Tools for any agent</td><td><span class="pill p-good">adopt</span> MCP: rmcp (Rust), FastMCP for today's scripts</td><td>The one interface Claude Code, Codex and OpenCode all speak</td></tr>
+      <tr><td>Dashboard base</td><td><span class="pill p-good">adopt</span> Next.js + shadcn starter (MIT)</td><td>Fits our web standard</td></tr>
+      <tr><td>Files, login, events</td><td><span class="pill p-good">adopt</span> SeaweedFS, Keycloak, NATS, PostgreSQL</td><td>Our standard, free and self-hosted</td></tr>
+      <tr><td>Tracing</td><td><span class="pill p-good">adopt</span> OpenTelemetry + OpenLLMetry</td><td>Light; Langfuse only for the cloud tier</td></tr>
+      <tr><td>Video and voice</td><td><span class="pill p-good">keep ours</span> + try HyperFrames, Blender MCP, LTX</td><td>Nothing free beats it on a Mac</td></tr>
+      <tr><td>Publishing</td><td><span class="pill p-good">keep ours</span> behind a swappable publisher</td><td>Postiz is AGPL and runs ~5 services; add it later for TikTok, X, LinkedIn</td></tr>
+      <tr><td>Agent team</td><td><span class="pill p-warn">build thin</span> role files + one adapter per coding agent</td><td>No framework drives installed coding agents</td></tr>
+      <tr><td>Workflow engine</td><td><span class="pill p-warn">build thin</span> on PostgreSQL + NATS</td><td>A desktop app can't host Temporal; Hatchet is the fallback</td></tr>
+      <tr><td>Approval queue, video review, comment inbox, analytics advice</td><td><span class="pill p-bad">build</span></td><td>Nothing open-source fits; this is our product</td></tr>
+      <tr><td>Thumbnail A/B</td><td><span class="pill p-acc">skip</span></td><td>YouTube's test has no API and excludes Shorts</td></tr>
+      <tr><td>n8n, Windmill, Inngest, Mixpost, stock-clip generators</td><td><span class="pill p-acc">rejected</span></td><td>Licences ban resale, paid tiers, or mass-produced content</td></tr>
+    </tbody></table></div>
+  <div class="panel"><h3>First step when we start</h3><p>Wrap our existing scripts as one MCP tool server. It helps our three channels the same day, works with any coding agent, and becomes the platform's tool layer.</p></div>
 </section>
 
 <!-- WHO -->
