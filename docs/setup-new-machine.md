@@ -25,7 +25,7 @@ What a normal laptop can and cannot do:
 
 ## Mac or Linux: two commands
 ```
-git clone https://github.com/Syxd09/YT.git ~/WorkSpace/YT && cd ~/WorkSpace/YT
+git clone https://github.com/DeepStacker/YT.git ~/WorkSpace/YT && cd ~/WorkSpace/YT
 bash scripts/bootstrap.sh            # add --hindi for the Hindi voice engine (IndicF5, ~1.4 GB)
 ```
 Bootstrap installs git, Node 22+, ffmpeg, uv and Chrome (Homebrew on a Mac, apt on Linux; Windows uses Git Bash).

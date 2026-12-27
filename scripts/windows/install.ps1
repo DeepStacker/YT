@@ -3,7 +3,7 @@
 # unpacks the owner's private file if it sits next to this script, installs the free coding agents and puts two
 # shortcuts on the Desktop. Steps in words: docs/setup-new-machine.md.
 $ErrorActionPreference = 'Stop'
-$Repo = 'https://github.com/Syxd09/YT.git'
+$Repo = 'https://github.com/DeepStacker/YT.git'
 $Dest = Join-Path $HOME 'YT'
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 function Step($t) { Write-Host "`n== $t" -ForegroundColor Cyan }
