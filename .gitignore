@@ -51,3 +51,6 @@ channel/radar/.cache/
 books/*/interior.pdf
 # Large media kept on disk, not in git.
 channel/studio-offer/*.mp4
+
+# Local link to AGENTS.md for Gemini CLI / Antigravity (scripts/bootstrap.sh makes it)
+GEMINI.md
