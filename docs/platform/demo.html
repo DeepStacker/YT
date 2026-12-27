@@ -241,6 +241,26 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
       <li>Many channels, roles, approval chains.</li>
       <li>Later, after the first two tiers prove out.</li></ul></div>
   </div>
+  <h2>Works with the coding agent you already have</h2>
+  <p class="muted">The agent is the brain; the studio is the hands and the rules. Quality checks live in code, so every agent is held to the same bar.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Layer</th><th>What it is</th><th>Why it is agent-neutral</th></tr></thead>
+    <tbody>
+      <tr><td>Rules</td><td>AGENTS.md + skill folders (SKILL.md)</td><td>Plain files that Claude Code, Codex, OpenCode and others read; one copy for all</td></tr>
+      <tr><td>Tools</td><td>An MCP server: new video, build step, frame sheet, thumbnails, queue upload, comments, analytics</td><td>MCP is supported by the major coding agents; the same tools everywhere</td></tr>
+      <tr><td>Gates</td><td>engage.py, check, render and SEO gates as scripts</td><td>A weaker agent cannot skip a gate; it fails and retries</td></tr>
+      <tr><td>Runs</td><td>Scheduler calls the chosen agent headless (claude -p, codex exec, opencode run)</td><td>Agent is a setting; swap it without touching the studio</td></tr>
+      <tr><td>Dashboard</td><td>Reads the studio's state and queue, not the agent's chat</td><td>The creator never sees which agent did the work</td></tr>
+    </tbody></table></div>
+  <div class="tablebox"><table>
+    <thead><tr><th>Where agents really differ</th><th>Effect</th><th>How we handle it</th></tr></thead>
+    <tbody>
+      <tr><td>Seeing images</td><td>Frame checks need a model that reads pictures well</td><td>Frame review step names a vision-capable model; others get the scripted checks only</td></tr>
+      <tr><td>Unattended permissions</td><td>Each agent has its own allow/deny and sandbox settings</td><td>One allow-list per agent, written by the installer; uploads always wait for the creator's tap</td></tr>
+      <tr><td>Plans and logins</td><td>Subscriptions belong to the user; third-party apps may not resell a Claude login</td><td>Desktop app drives the agent the user installed; hosted tier uses the user's API key</td></tr>
+      <tr><td>Cost and limits</td><td>Long builds use a lot of tokens</td><td>Budget per video and per day, shown on the dashboard</td></tr>
+    </tbody></table></div>
+
   <h2>Order of work we recommend</h2>
   <div class="tablebox"><table><thead><tr><th>Step</th><th>What</th><th>Why first</th></tr></thead><tbody>
     <tr><td class="n">Now</td><td>One lane per channel for 30 days; lane scene kits; daily scheduled routines</td><td>Growth is the proof every later step needs</td></tr>
