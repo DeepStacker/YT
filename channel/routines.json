@@ -1,0 +1,48 @@
+[
+ {
+  "name": "engagement",
+  "cron": "7 11,23 * * *",
+  "tz": "Asia/Kolkata",
+  "updated": "2026-12-05",
+  "prompt": "Engagement routine, every brand and platform (standing duty, AGENTS.md \"Standing duties\"; no owner reminder needed). Reply to EVERY waiting viewer comment: short, warm, on-topic, true to the video, in the commenter's language (Hindi/Hinglish for hi and mirror), ending with a question back; no links except our own content, never investment/medical/legal advice, no personal data, no copy-paste; spam/abuse gets no reply (note it). 1) YouTube: `.agents/skills/faceless-shorts/scripts/py .agents/skills/faceless-shorts/scripts/youtube.py [--channel hi|mirror] comments --days 7` for en, hi and mirror (held-for-review comments are listed with a tag: approve them in Studio first if genuine); answer with `youtube.py [--channel X] reply <thread> \"text\"`. If mirror says comments are turned off, report once (owner must approve setting the channel to \"not made for kids\"). 2) Facebook Page: `scripts/py .../meta.py comments`, reply with `meta.py reply`. 3) (Instagram: account disabled by Instagram 2026-12-05; skip.) 4) Blog: Blogger → Comments. 5) KDP: note any new Amazon review and rating (authors can't reply). 6) Pin question comments posted since the last run (~/.faceless-shorts/logs/pins.log). REPORT as a small table (platform · video · comment · our reply); if nothing new anywhere, one line."
+ },
+ {
+  "name": "analytics",
+  "cron": "47 21 * * *",
+  "tz": "Asia/Kolkata",
+  "updated": "2026-12-23",
+  "prompt": "Daily analytics routine (standing duty). 1) `.agents/skills/faceless-shorts/scripts/py .agents/skills/faceless-shorts/scripts/youtube.py stats --days 7` then `python3 channel/metrics_import.py youtube-stats.json`; the same with `--channel hi` and `--channel mirror` (once it has public videos). Also `youtube.py languages --fix` for each channel. 2) `meta.py stats` for Facebook Reels plays. 3) Compare: which topics, hooks, lengths, slots and languages beat our median on each channel; which uploads stalled (0-10 views after 24 h); retention drop points for the best and worst new video (`youtube.py retention`). 4) Write 5-10 lines into ~/.faceless-shorts/jobs/pending-checks.md under a dated \"ANALYTICS\" line for tomorrow's topic choice. 5) Report in 4-6 lines per channel group: watch hours and subs vs YPP, best and worst video with one reason, the one change we make next. FOLLOW THE HIT (owner 2026-12-23: 'make sure we keep getting subscriber'): if any of our Shorts has at least 2x its channel's median views within 48 h of going public, tell the production routine (pending-checks.md, top line 'HIT:') to make 2 follow-ups on the same subject family within 48 h (the next bigger/stranger version of the same question), name the follow-up in a reply pinned under the hit, and ask the owner to set the hit's Studio 'Related video' to the follow-up once it is public. See docs/decisions.md 2026-12-23."
+ },
+ {
+  "name": "production",
+  "cron": "13 10 * * *",
+  "tz": "Asia/Kolkata",
+  "updated": "2026-12-21",
+  "prompt": "Production routine, all three brands (standing duty; rules: AGENTS.md, docs/decisions.md 2026-12-21, docs/craft/film-grammar.md; what works now: docs/research/viral-now-2026-12-21.md). 0) Read ~/.faceless-shorts/jobs/pending-checks.md; check `uptime` and memory: at most ONE heavy job at a time with `nice -n 15`, nothing heavy if the 1-min load is above ~10 (of 14 cores) or free memory is under ~30%; the Hindi voice always runs alone. 1) News peg first: scan today's India and US/UK headlines for a famous person or event where a machine or engineering decided the outcome (model: 'How airbags saved Khan Sir's life', 4.7 M in days); if one fits a brand, make it today, mechanism only, never the drama. 1b) Topic choice starts from the latest channel/growth/<date>.md 'Breaking out anywhere' tables: the strange, shocking, bodily, impossible subjects people are watching now, told through how they work; never pick a topic because it is useful (owner 2026-12-21). 2) Daily target (owner 2026-12-21): 2 Hindi Shorts + 1 English Short, each 2-3 min (aim 130-170 s), hook by 4 s, paradox or danger in the title about a thing everyone has seen. Hindi lanes: 'फैक्ट्री में X कैसे बनता है' with a stake for the viewer (never a topic CraftToCart or Kam Ki Bat already made), survival/how-it-works, seasonal (fog, cold). English lanes: 'Why X / Never do X' everyday engineering safety with US/UK stakes; 'Could X actually work?' mega-engineering. Mechanism: 1 Short a week. 3) Loops test: 2 eight-second 3D mechanism loops a day from parts we already render, once the loop format exists (stop at the first YouTube reused/repetitive-content warning). 4) One producer agent at a time builds one video in its own folder; the coordinator checks review/all.jpg, uploads finished reviewed videos into their slots, and edits the shared records. 5) Report in a few lines: what is in which stage, next topics and why."
+ },
+ {
+  "name": "reposts",
+  "cron": "37 18 * * *",
+  "tz": "Asia/Kolkata",
+  "updated": "2026-12-05",
+  "prompt": "Reposts routine (standing duty: every public Short also earns on Facebook; winter target in docs/plan/2026-12.md §4b: Hindi Shorts go up as Facebook Reels daily). 1) Facebook: for each public, on-brand Short (Hindi channel Shorts FIRST, then Mechanism, then EN series inside/invented/survive) with no 'facebook' entry in channel/reposts.json, newest first, post up to 2 per run with `.agents/skills/faceless-shorts/scripts/py .agents/skills/faceless-shorts/scripts/meta.py post <name> --fb` (needs renders in videos/<name> or ~/PeelTheStack-masters/<name>); `meta.py due` for scheduled ones. Never repost retired-brand topics (AI/money/dark files). 2) Instagram: skip (account disabled by Instagram 2026-12-05). Report in one line."
+ },
+ {
+  "name": "monetisation-weekly",
+  "cron": "23 10 * * 0",
+  "tz": "Asia/Kolkata",
+  "updated": "2026-12-05",
+  "prompt": "Weekly monetisation check, every outlet (standing duty; owner: \"Facebook is not monetized, even Insta... you need to work on that\"). Measure, compare with last week (~/.faceless-shorts/jobs/pending-checks.md \"MONETISATION\" lines), and take the next action yourself: 1) YouTube en/hi/mirror: subs, long-form watch hours (12 months) and Shorts views (90 days) vs the YPP bar (note the bar doubles for new applicants on 1 Feb 2027), channel monetisation status; the winter checkpoint (a Hindi Short over 20K views by 31 Dec, plan §4b). 2) Facebook Page (Creator Dashboard → Monetisation, `meta.py stats`, follower count via Graph API): followers vs Stars (500 for 30 days) and Subscriptions (5,000); content monetisation (interest \"Notify me\" set 2026-12-05; check for an invite); Reels plays; fix what blocks reach (on-brand reposts, posting slots for India/US, Hindi Reels). 3) Instagram: disabled by Instagram 2026-12-05; nothing to do unless the owner opens a new account. 4) KDP (kdpreports.amazon.com): orders, KENP, royalties, reviews; one improvement (A+ content, keywords, categories, price) when a book has no sales after 30 days. 5) Amazon/Cuelinks clicks and earnings if visible. Write a dated \"MONETISATION\" block in pending-checks.md and report a short table: outlet · where we are · bar · gap · this week's action."
+ },
+ {
+  "name": "pins-loop",
+  "how": "nohup ~/.faceless-shorts/jobs/pins-loop.sh >> ~/.faceless-shorts/logs/pins.log 2>&1 & (14 days per start; restarted 2026-12-03)"
+ },
+ {
+  "name": "growth-watch",
+  "cron": "17 9 * * *",
+  "tz": "Asia/Kolkata",
+  "updated": "2026-12-21",
+  "prompt": "Growth watch (owner 2026-12-18: track the fastest-growing channels in our lanes daily, English for US/UK and Hindi for India). In ~/WorkSpace/dupcq/YT: 1) `.agents/skills/faceless-shorts/scripts/py channel/growth_watch.py`. 2) Read channel/growth/<today>.md, including the 'Breaking out anywhere' tables (owner 2026-12-21: topics follow what people watch, not what is good for them; refine the 'searches' in growth-watch.json when they return tutorials or other noise, about 12 in all at 100 units each): which new videos earn the most views per hour, their question/title pattern, length and topic; note any pattern worth testing in the production routine (never copy a video). 3) If vidIQ has credits (vidiq_balance), one breakout scan alternating English/Hindi (vidiq_channel_search breakoutChannel true, sort subsGrowth30d, our lanes: 3D how/why it works, engineering, survival stories) and add new fast channels to channel/growth-watch.json with a why. 4) Update docs/research/growth-watch.md Lessons only when a lesson changes. 5) Tell the owner one or two lines only when something changes the plan."
+ }
+]

@@ -121,7 +121,7 @@ through how the thing physically works, never the news, money or drama around it
   briefly; the owner's yes is still needed for the items in Core principle 5.
 - **Standing duties, done without being asked (owner, 2026-12-04: "I won't say these all things again"):** every brand
   and every outlet (YouTube en/hi/mirror, Facebook, blog, KDP) is covered by the routines in
-  `~/.faceless-shorts/jobs/routines/active-routines.json`: comments answered everywhere twice a day (held-for-review
+  `channel/routines.json` (on the Mac also linked at `~/.faceless-shorts/jobs/routines/active-routines.json`): comments answered everywhere twice a day (held-for-review
   included), analytics daily, production daily (Hindi and Mechanism included), and a weekly monetisation check per outlet
   (YouTube Partner Programme, Facebook Stars/Subscriptions/content monetisation, KDP sales and reviews) with
   the next action taken. A routine that cannot run (a sign-in, a human check) is reported once with the owner's step.
