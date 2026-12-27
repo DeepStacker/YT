@@ -87,9 +87,10 @@ EMOTION = {'calm': 0.3, 'serious': 0.4, 'neutral': 0.5, 'warm': 0.6, 'excited': 
 # delivery matches its emotion, because the clone copies the reference's tone as well as its timbre (2026-11-27)
 MOOD_CLIP = {'calm': 'calm', 'serious': 'serious', 'surprise': 'surprise', 'urgent': 'urgent', 'talk': 'talk', 'neutral': 'calm', 'warm': 'warm', 'excited': 'surprise', 'dramatic': 'surprise', 'intense': 'urgent'}
 RESTART_EVERY = 20  # emotion engine: generations per process before it restarts itself (MPS memory creep, 2026-12-10)
-EMO_PY = HOME / 'venv-emotion' / 'bin' / 'python'
-INDIC_PY = HOME / 'venv-indicf5' / 'bin' / 'python'
-CLONE_PY = HOME / 'venv-clone' / 'bin' / 'python'
+VENV_PY = ('Scripts', 'python.exe') if os.name == 'nt' else ('bin', 'python')  # Windows venvs keep python in Scripts/
+EMO_PY = HOME.joinpath('venv-emotion', *VENV_PY)
+INDIC_PY = HOME.joinpath('venv-indicf5', *VENV_PY)
+CLONE_PY = HOME.joinpath('venv-clone', *VENV_PY)
 ENH_PY = HOME / 'venv-enhance' / 'bin'
 # What the emotion engine is told to say, when the written form reads wrong: it said "AI" as "eye" and "ChatGPT" as
 # "Chajpee" (Nvidia and AI Shorts, 2026-11-20). Only the speech changes; captions, cues and the transcript keep the text.

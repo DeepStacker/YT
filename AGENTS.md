@@ -131,5 +131,7 @@ through how the thing physically works, never the news, money or drama around it
 ## Machine notes
 - **macOS:** native Node 22+, ffmpeg, Chrome; Python env `~/.faceless-shorts/venv` (emotion engine in `venv-emotion`).
   First-time setup must pass `setup.sh` ("All set") and `selftest.sh` ("SELFTEST PASSED").
+- **New computer:** `scripts/windows/install.cmd` (Windows, double-click) or `bash scripts/bootstrap.sh` (Mac/Linux);
+  private files by hand with `scripts/private-pack.sh` (`docs/setup-new-machine.md`).
 - **Windows (`e:\YT`):** run `.sh` scripts and `scripts/py` with Git Bash, not WSL's bash. Without a GPU, render 3D with
   `SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24` and tell the owner the render time first.

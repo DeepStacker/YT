@@ -59,8 +59,9 @@ fi
 # loader of 5.x breaks it) and datasets 3.x (4+ needs a newer huggingface_hub); torchcodec lets torchaudio read the clips.
 if [ "${1:-}" = "--indic" ] && command -v uv >/dev/null; then
   uv venv -q --python 3.10 "$FH/venv-indicf5" >/dev/null 2>&1
-  uv pip install --python "$FH/venv-indicf5/bin/python" -q "git+https://github.com/ai4bharat/IndicF5.git" "transformers==4.49.0" "datasets==3.3.2" torchcodec soundfile scipy >/dev/null 2>&1
-  "$FH/venv-indicf5/bin/python" -c "import f5_tts, transformers, torchcodec" 2>/dev/null \
+  IPY="$FH/venv-indicf5/bin/python"; [ -x "$IPY" ] || IPY="$FH/venv-indicf5/Scripts/python.exe"   # Windows
+  uv pip install --python "$IPY" -q "git+https://github.com/ai4bharat/IndicF5.git" "transformers==4.49.0" "datasets==3.3.2" torchcodec soundfile scipy >/dev/null 2>&1
+  "$IPY" -c "import f5_tts, transformers, torchcodec" 2>/dev/null \
     && say indic "ok (voice: $FH/voices/owner/hi with refs.json)" || { say indic "FAILED"; ok=0; }
 fi
 if [ "${1:-}" = "--emotion" ]; then

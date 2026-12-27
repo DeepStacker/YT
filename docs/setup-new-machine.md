@@ -5,7 +5,25 @@ Any terminal coding agent works: Claude Code, OpenCode, Codex, Gemini CLI, Antig
 (`build.py` stops at the first failing check) keep the rules the same whatever the agent or model. A weaker free model
 makes more first-try mistakes; the gates catch them, but expect more rebuilds.
 
-## Two commands
+## Windows, for someone who is not a developer
+1. The owner copies two things onto a USB stick: the folder `scripts/windows/` (or just `install.cmd` and `install.ps1`),
+   and the private file made by `bash scripts/private-pack.sh` (see below).
+2. On the Windows laptop, put both in one folder and double-click `install.cmd`. Allow each install Windows asks about.
+   If a GitHub window opens, sign in with the account the owner added to the repo. When asked, type the passphrase the
+   owner gave in person. It takes 20-40 minutes.
+3. Two Desktop shortcuts appear:
+   - **Channel Studio** gets the latest workspace and opens the free coding agent (OpenCode; `STUDIO_AGENT=gemini` for
+     Gemini CLI). On first start, the agent asks you to pick a free model or sign in; that is your own account.
+   - **Channel Dashboard** opens the stats, board and to-dos in Chrome.
+4. In Channel Studio, type plain requests, for example "Run today's routines" or "Make the next Hindi Short from the plan".
+
+What a normal laptop can and cannot do:
+- Research, scripts, comments, analytics, reposts and uploads are light and fine on any laptop.
+- 3D renders without a graphics card are slow (AGENTS.md machine notes: `SOFTWARE_GL=1`, lower resolution).
+- The Hindi voice (IndicF5) needs about 20 GB of memory. On a laptop with 8-16 GB, make the voice on the owner's Mac
+  and copy the video folder over.
+
+## Mac or Linux: two commands
 ```
 git clone https://github.com/Syxd09/YT.git ~/WorkSpace/YT && cd ~/WorkSpace/YT
 bash scripts/bootstrap.sh            # add --hindi for the Hindi voice engine (IndicF5, ~1.4 GB)

@@ -20,19 +20,20 @@ elif command -v apt-get >/dev/null; then
   [ -n "$missing" ] && sudo apt-get install -y $missing
   command -v node >/dev/null || echo "Install Node.js 22+ (https://nodejs.org) and re-run."
   command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
-else
-  echo "Windows: use Git Bash; install Node.js 22+, ffmpeg (winget install ffmpeg), Chrome and uv, then re-run."
+else   # Windows (Git Bash): scripts/windows/install.ps1 installs the tools with winget first
+  for t in git node ffmpeg uv; do command -v "$t" >/dev/null || echo "MISSING $t: run scripts/windows/install.cmd"; done
 fi
 
 step "video engine (Python env, Kokoro voice, Whisper, YouTube client)"
 bash "$SKILL/scripts/setup.sh" || exit 1
 bash "$SKILL/scripts/setup.sh" --youtube | tail -2
-[ "${1:-}" = "--hindi" ] && bash "$SKILL/scripts/setup.sh" --indic | tail -2
+# the Hindi voice is the owner's clone: install its engine when asked, or when the owner's voice has been unpacked here
+{ [ "${1:-}" = "--hindi" ] || [ -d "$FH/voices/owner/hi" ]; } && bash "$SKILL/scripts/setup.sh" --indic | tail -2
 
 step "agent instructions"
 # AGENTS.md is the one rule file. Claude Code, OpenCode and Codex read it as is; Gemini CLI / Antigravity read GEMINI.md,
-# so a local link (git-ignored) points them at the same file. Skills live in .agents/skills and .claude/skills.
-[ -e "$ROOT/GEMINI.md" ] || ln -s AGENTS.md "$ROOT/GEMINI.md"
+# so a local link (a copy on Windows; git-ignored) points them at the same file. Skills live in .agents/skills and .claude/skills.
+case "$(uname -s)" in MINGW*|MSYS*) cp -f "$ROOT/AGENTS.md" "$ROOT/GEMINI.md" ;; *) [ -e "$ROOT/GEMINI.md" ] || ln -s AGENTS.md "$ROOT/GEMINI.md" ;; esac
 echo "AGENTS.md linked for Gemini CLI / Antigravity; open the agent in $ROOT"
 
 step "self-test"
