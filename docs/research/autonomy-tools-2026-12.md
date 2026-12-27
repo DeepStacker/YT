@@ -44,3 +44,28 @@ Before adopting any third-party plugin or MCP: read its code, pin the version, c
 Sources: code.claude.com/docs/en/{desktop-scheduled-tasks, headless, permissions, permission-modes, routines,
 scheduled-tasks, agent-sdk/overview, remote-control, agent-view}; remotion.dev/docs/ai/skills; github.com/ruvnet/ruflo;
 github.com/calesthio/OpenMontage; searchenginejournal.com (YouTube mass-produced content update, July 2025).
+
+## Repos behind the "AI makes the whole video" claims (checked with `gh api`, 27 Dec)
+
+Most "no human" demos are one of three things: Claude writing Remotion/HyperFrames code (2D text and charts only), a
+paid video API (Veo, Kling, Seedance, MiniMax) behind a wrapper with a cherry-picked 10 s demo, or a one-object Blender
+MCP demo. Our pipeline already covers the whole chain they advertise; what none of them solves is our real gap,
+movie-grade 3D picture.
+
+| Repo | Verdict | Reason |
+|---|---|---|
+| heygen-com/hyperframes (Apache-2.0, very active) | TRY | HTML+GSAP to MP4 for agents, same model as our headless Chrome; block catalog (kinetic type, charts, captions) for hooks and stake cards |
+| ahujasid/blender-mcp (GPL-3.0, active) | TRY | The one real route to film-like 3D on this Mac; keep as a tool, not inside our engine |
+| dgrauet/ltx-2-mlx (MIT code; check the LTX weights licence) | TRY | Only credible local AI-video route on Apple Silicon; generic B-roll under our AI rules; download ~10-25 GB needs the owner's yes |
+| Neywa-Labs/mlx-audio + Qwen3-TTS (Apache-2.0) | TRY (English only) | Voice A/B against Kokoro; Qwen3-TTS has no Hindi |
+| ManimCommunity/manim (MIT) | TRY | Diagram/maths Shorts only |
+| ComfyUI + MCP, Draw Things | Maybe | Hosts for local image models; slow on MPS |
+| OpenMontage (AGPL), ViMax, Pixelle-Video, TheoremExplainAgent | Ideas only | Paid APIs or CUDA; borrow storyboard approval and self-critique loops, no code |
+| remotion + remotion-dev/skills | Ideas only | We already render in Chrome; read the skills for animation patterns |
+| anthropics/skills | Ideas only | No video skill; canvas-design / algorithmic-art patterns |
+| MoneyPrinterTurbo, ShortGPT, short-video-maker, n8n "faceless automation" | Skip | Stock-clip mass production, exactly what YouTube demonetises; weaker than ours |
+| Hunyuan3D (licence excludes UK), TRELLIS, Wan2.2, Mochi (CUDA) | Skip | Licence or no workable Mac path |
+| Hindi voice | Keep IndicF5 | No open Hindi model with cloning found that beats it |
+
+Model news: Claude Opus 5.6 and Sonnet 5.6 released 21 Dec 2026 (anthropic.com/news/claude-opus-5-6); gains in
+vision, spatial reasoning and front-end work, the skills our 3D scenes and frame checks use. Switch with `/model`.
