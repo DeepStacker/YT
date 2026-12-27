@@ -28,3 +28,7 @@ stayed-to-watch AND subs/1K. Results go in this file; the winner becomes the def
 Official facts only (government, rescue agency, court and major outlets), no gore, never name or blame anyone not
 convicted, survivors are shown as illustrations (never AI faces of real people), every claim in script.json "sources",
 "3D reconstruction" labelled on screen. Prefer rescues with a happy ending and a clear machine or method at the centre.
+
+## Results
+- S1 EN rescue thriller: short-story-chile-miners, WIFt35eAhQk, public 28 Dec 18:30 UTC; measure 4 Jan (stayed %, avg % viewed, subs/1K, shares) against the what-if control.
+- S2 HI bhai-style: short-why-liveline-hi, upload due 28 Dec, public 30 Dec 14:00 UTC; measure 6 Jan.
