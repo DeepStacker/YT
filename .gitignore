@@ -46,3 +46,8 @@ youtube-stats.json
 
 # Daily trend radar: raw responses (rebuilt on demand)
 channel/radar/.cache/
+
+# KDP book interiors are build outputs (`node src/build.mjs` in each book folder); the uploaded copy lives on KDP.
+books/*/interior.pdf
+# Large media kept on disk, not in git.
+channel/studio-offer/*.mp4
